@@ -56,6 +56,53 @@ real-world problems with Ms. Okafor (teacher), Theo, Ms. Marcia, Mr. Sal (clothi
 
 Works on desktop (WASD/mouse) and phones (touch joystick). Static site — no install, no login; progress saves in the browser.
 
+## What's new (Nov 28, 2026)
+
+Today's update is live at [peakedpd.github.io/levelup-nyc-math](https://peakedpd.github.io/levelup-nyc-math/). All 18 characters are now rigged 3D models, every major area has real 3D detail you can interact with, and the character picker shows the same heroes that walk the street — including a hoodie color you can change.
+
+### 3D characters
+
+The 12 hero avatars, Theo, Ms. Marcia, Ms. Okafor and the Arcade Worker were built in Meshy from the Canva art in `img/characters_3d/`. Mr. Sal and Brock were built the same way from their existing art. Everyone has walk, idle, talk, wave and cheer animations, and close-ups aim at the character's head.
+
+![All 16 Meshy 3D characters](docs/screenshots/characters_3d/meshy_grid.webp)
+
+More stills: [desktop](docs/screenshots/characters_3d/live_desktop/) · [phone](docs/screenshots/characters_3d/live_phone/)
+
+### Street, arcade, school, shops and home
+
+All 24 street buildings have real 3D upper floors (windows, sills, curtains, flower boxes, AC units) and fire escapes with a ladder you can pull down. Looking up at a wall offers a windows-times-rows math moment; opening a trash can swings the camera over the rim.
+
+Thirty Meshy props are placed across the city and load when you enter a room. Each one does something when you press E or tap it, and most offer a short, answer-checked math question.
+
+- **Street:** hot-dog and ice-cream carts, newspaper boxes, a payphone, parking meters
+- **Arcade:** gumball, popcorn, skee-ball, jukebox, claw machine, basketball game, photo booth, plus neon strips, hanging rings and a NEON color switch
+- **School:** a real 3D teacher's desk, globe, bookcase, backpacks, cubbies, hallway bulletin boards and a water fountain, gym lockers and bleachers, cafeteria fridge and lunch-menu TV, lobby couch and trophy case
+- **Clothing store:** mannequins, a rolling rack, folded-shirt table, sneaker wall, register, fitting room and mirror
+- **Theo's apartment:** a rug, wall shelves with books and a toy robot, a floor lamp you can switch, and a plant
+
+While you're inside a room, the street facades and street props are hidden so phones stay smoother.
+
+![Before and after, desktop and phone](docs/screenshots/env3d/final_grid.webp)
+
+More area shots: [desktop](docs/screenshots/env3d/final/desktop/) · [phone](docs/screenshots/env3d/final/phone/). Progress notes: [docs/env3d_progress.md](docs/env3d_progress.md).
+
+### Character select and hoodie color
+
+The picker is a live Three.js preview of the hero's rigged model (idle, drag to spin, Walk / Wave). The hero you pick is the same model that appears in the city.
+
+![Character select](docs/screenshots/charsel/desktop/01_select_default.webp)
+
+The old backdrop-color row is gone. Kids now pick a hoodie color (10 colors plus the original). Only the hoodie changes, the color follows the hero into the world and the portraits, and it is saved with the profile.
+
+![Hoodie colors on all 12 heroes](docs/screenshots/charsel/hoodie/contact_sheet_all_12_heroes.webp)
+
+More: [select, desktop](docs/screenshots/charsel/desktop/) · [phone](docs/screenshots/charsel/phone/) · [hoodie colors](docs/screenshots/charsel/hoodie/)
+
+### Tests
+
+GitHub Actions (`.github/workflows/test.yml`) now runs the browser play-tests as **three parallel jobs** after the math verifiers (core, arcade/rooms, characters/street), each with a 50-minute timeout, so the suite finishes inside GitHub's one-hour job limit. New checks cover the 3D characters (p14), street environment (p15), interactive props (p16) and character select (p17).
+
+
 ## Tests
 
 `.github/workflows/test.yml` (GitHub Actions) runs on every push:

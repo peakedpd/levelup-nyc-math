@@ -1,0 +1,330 @@
+[
+ {
+  "c": "okafor",
+  "t": "Good morning! Class is inside. Come on in!"
+ },
+ {
+  "c": "okafor",
+  "t": "Ready? Here comes a math challenge!"
+ },
+ {
+  "c": "okafor",
+  "t": "Here's your XP — great thinking!"
+ },
+ {
+  "c": "marcia",
+  "t": "Ready? Here comes a math challenge!"
+ },
+ {
+  "c": "marcia",
+  "t": "Here's your XP — great thinking!"
+ },
+ {
+  "c": "theo",
+  "t": "Ready? Here comes a math challenge!"
+ },
+ {
+  "c": "theo",
+  "t": "Here's your XP — great thinking!"
+ },
+ {
+  "c": "sal",
+  "t": "Hey! Mr. Sal here. I used to teach at Level Up Academy. Now I run the Clothing Store. Press E to shop!"
+ },
+ {
+  "c": "sal",
+  "t": "Great choice! Let's find you a new look — spend your City Coins."
+ },
+ {
+  "c": "worker",
+  "t": "Yo. Prize Corner's open. Tickets go here."
+ },
+ {
+  "c": "worker",
+  "t": "What're we getting today? Pick a prize, any prize."
+ },
+ {
+  "c": "brock",
+  "t": "Nobody gets past The Block. Show me what you've got!"
+ },
+ {
+  "c": "brock",
+  "t": "Bonus round? Okay, partner. Let's see that trick again!"
+ },
+ {
+  "c": "brock",
+  "t": "Ha! The Block stays blocked. Come back when you're ready!"
+ },
+ {
+  "c": "brock",
+  "t": "Heh. Looks like it slipped a little. Rematch soon!"
+ },
+ {
+  "c": "brock",
+  "t": "Leaving already? The Block will be right here."
+ },
+ {
+  "c": "muncher",
+  "t": "Roar! I munch numbers for breakfast! Solve my two step problems to stop me!"
+ },
+ {
+  "c": "theo",
+  "t": "Why was 6 afraid of 7? Because 7 8 9! 😂"
+ },
+ {
+  "c": "theo",
+  "t": "Tip: skip counting is a superpower. 4, 8, 12, 16…"
+ },
+ {
+  "c": "theo",
+  "t": "The green machine in the arcade is Ticket Blaster. Shoot the right answer!"
+ },
+ {
+  "c": "theo",
+  "t": "Trade tickets at the Prize Corner. The worker hands you the prize!"
+ },
+ {
+  "c": "theo",
+  "t": "Mr. Sal used to be our teacher. Now he runs the Clothing Store!"
+ },
+ {
+  "c": "marcia",
+  "t": "Hi sweetie! The festival needs a LOT of supplies."
+ },
+ {
+  "c": "marcia",
+  "t": "When things come in equal packs, I multiply. Saves me so much time!"
+ },
+ {
+  "c": "marcia",
+  "t": "Sharing a pile fairly? That's division. Every table gets the same."
+ },
+ {
+  "c": "okafor",
+  "t": "Arrays are just equal rows. 3 rows of 7 is 3 × 7."
+ },
+ {
+  "c": "okafor",
+  "t": "'Times as many' means multiply. 4 times as many as 6 is 4 × 6 = 24."
+ },
+ {
+  "c": "okafor",
+  "t": "Every division fact has a multiplication twin: 42 ÷ 7 = 6 because 6 × 7 = 42."
+ },
+ {
+  "c": "okafor",
+  "t": "Mistakes help your brain grow. Try, check, try again!"
+ },
+ {
+  "c": "worker",
+  "t": "Tickets? Prize Corner. Right here."
+ },
+ {
+  "c": "worker",
+  "t": "Fidget spinners are 80 tickets. Just saying."
+ },
+ {
+  "c": "worker",
+  "t": "Ticket Blaster's the green machine. Streaks get you double tickets."
+ },
+ {
+  "c": "worker",
+  "t": "Buying more than one? Multiply. That's how I ring it up."
+ },
+ {
+  "c": "sal",
+  "t": "I taught at Level Up Academy for years. Ms. Okafor is doing an amazing job!"
+ },
+ {
+  "c": "sal",
+  "t": "Pricing tip: 3 shirts at 12 coins each is 3 × 12 = 36 coins."
+ },
+ {
+  "c": "sal",
+  "t": "There's more than one way to solve a problem — and more than one way to wear a hoodie."
+ },
+ {
+  "c": "sal",
+  "t": "Press E at my counter to try on clothes and spend your City Coins."
+ },
+ {
+  "c": "muncher",
+  "t": "ROAR! I munch numbers for breakfast! Solve my 2-step problems to stop me!"
+ },
+ {
+  "c": "muncher",
+  "t": "Nooo! You out-mathed me! 🫠"
+ },
+ {
+  "c": "theo",
+  "t": "So close! The Muncher burped and ran. Let's try again! 💪"
+ },
+ {
+  "c": "theo",
+  "t": "Nice! Way to clean up."
+ },
+ {
+  "c": "theo",
+  "t": "Hey! You can't just leave food on the floor!"
+ },
+ {
+  "c": "okafor",
+  "t": "Thank you. Good choice."
+ },
+ {
+  "c": "okafor",
+  "t": "Thank you... next time, don't touch."
+ },
+ {
+  "c": "okafor",
+  "t": "Please put that back."
+ },
+ {
+  "c": "okafor",
+  "t": "Are you serious?"
+ },
+ {
+  "c": "theo",
+  "t": "You picked up trash? That's what real heroes do!"
+ },
+ {
+  "c": "theo",
+  "t": "Dude... you didn't pay for that!"
+ },
+ {
+  "c": "okafor",
+  "t": "Watch closely… count everything you see!"
+ },
+ {
+  "c": "marcia",
+  "t": "Watch closely… count everything you see!"
+ },
+ {
+  "c": "theo",
+  "t": "Watch closely… count everything you see!"
+ },
+ {
+  "c": "okafor",
+  "t": "I'll only show you ONE group. Picture the rest in your head!"
+ },
+ {
+  "c": "marcia",
+  "t": "I'll only show you ONE group. Picture the rest in your head!"
+ },
+ {
+  "c": "theo",
+  "t": "I'll only show you ONE group. Picture the rest in your head!"
+ },
+ {
+  "c": "okafor",
+  "t": "No pictures this time. Grab your scrap paper — or press T for the counter tool!"
+ },
+ {
+  "c": "marcia",
+  "t": "No pictures this time. Grab your scrap paper — or press T for the counter tool!"
+ },
+ {
+  "c": "theo",
+  "t": "No pictures this time. Grab your scrap paper — or press T for the counter tool!"
+ },
+ {
+  "c": "okafor",
+  "t": "Mental math challenge! No pictures and no tools. You've got this!"
+ },
+ {
+  "c": "marcia",
+  "t": "Mental math challenge! No pictures and no tools. You've got this!"
+ },
+ {
+  "c": "theo",
+  "t": "Mental math challenge! No pictures and no tools. You've got this!"
+ },
+ {
+  "c": "okafor",
+  "t": "Big numbers! Use scrap paper or press T for tools. Break the numbers into tens and ones."
+ },
+ {
+  "c": "marcia",
+  "t": "Big numbers! Use scrap paper or press T for tools. Break the numbers into tens and ones."
+ },
+ {
+  "c": "theo",
+  "t": "Big numbers! Use scrap paper or press T for tools. Break the numbers into tens and ones."
+ },
+ {
+  "c": "okafor",
+  "t": "Boss level! Big numbers, no tools. Break it apart in your head!"
+ },
+ {
+  "c": "marcia",
+  "t": "Boss level! Big numbers, no tools. Break it apart in your head!"
+ },
+ {
+  "c": "theo",
+  "t": "Boss level! Big numbers, no tools. Break it apart in your head!"
+ },
+ {
+  "c": "brock",
+  "t": "52 − 37? Just take the little digit from the big one: 25! Borrowing is for library books!"
+ },
+ {
+  "c": "brock",
+  "t": "29 kids, 6 per van — that's 4 vans. Leftover kids can walk!"
+ },
+ {
+  "c": "brock",
+  "t": "1/8 is bigger than 1/4 — everybody knows 8 beats 4!"
+ },
+ {
+  "c": "brock",
+  "t": "23 × 14? 2 × 1 and 3 × 4 — boom, 212. Who needs all those boxes?"
+ },
+ {
+  "c": "brock",
+  "t": "3,650 to the nearest hundred? Always round down — 3,600. Five is a scaredy-cat!"
+ },
+ {
+  "c": "brock",
+  "t": "Factors of 12? Easy: 12, 24, 36, 48! I'm the Factor King!"
+ },
+ {
+  "c": "brock",
+  "t": "The 4 in 4,520 is worth... 4. Just 4. Zeros don't count!"
+ },
+ {
+  "c": "brock",
+  "t": "3 times as many as 8? That's 3 + 8 = 11. Times, plus, same thing!"
+ },
+ {
+  "c": "brock",
+  "t": "I did step one, so I'm DONE. Who reads the whole question anyway?"
+ },
+ {
+  "c": "brock",
+  "t": "Sharing 72 stickers with 8 friends? Multiply! Bigger numbers are better!"
+ },
+ {
+  "c": "brock",
+  "t": "6 bags of 4? I counted... 7 bags. Or 5. Close enough!"
+ },
+ {
+  "c": "brock",
+  "t": "Rows, columns, whatever. Just count the edges!"
+ },
+ {
+  "c": "brock",
+  "t": "Bet you can't get past me. Nobody gets past The Block!"
+ },
+ {
+  "c": "brock",
+  "t": "Whoa... you actually know this. Can you show me how you did it?"
+ },
+ {
+  "c": "brock",
+  "t": "Okay, okay — that was really cool. Friends? I'll stop blocking the corner."
+ },
+ {
+  "c": "brock",
+  "t": "Nobody ever beat The Block before. Teach me that trick sometime?"
+ }
+]
