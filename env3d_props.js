@@ -116,7 +116,7 @@ const byArea={};D.forEach(d=>(byArea[d.area]=byArea[d.area]||[]).push(d));PR.byA
 function loadArea(a){if(PR.done[a]||!byArea[a])return Promise.resolve();PR.done[a]=Promise.all(byArea[a].map(place));return PR.done[a]}
 PR.loadArea=loadArea;PR.D=D;
 setTimeout(()=>loadArea("street"),1500);
-/* perf: street props are hidden while you are inside a room */
-let lastA=null;U.anims.push(()=>{if(AREA===lastA)return;lastA=AREA;const on=AREA==="street";PR.list.forEach(p=>{if(p.area==="street")p.g.visible=on})});
+/* perf: street props are hidden while you are inside a room; refresh every frame so a prop that finishes loading after a room change still matches AREA */
+U.anims.push(()=>{const on=AREA==="street";for(const p of PR.list)if(p.area==="street"&&p.g.visible!==on)p.g.visible=on});
 U.anims.push(()=>{if(AREA&&byArea[AREA]&&!PR.done[AREA])loadArea(AREA)});
 })();

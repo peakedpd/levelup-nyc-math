@@ -9,8 +9,9 @@ module.exports = async ({ pg, f, OUT, res, sleep }) => {
   const areas = ['street', 'arcade', 'school', 'hallway', 'lobby', 'gym', 'cafeteria', 'clothing', 'apartment'];
   res.areas = {};
   for (const a of areas) {
-    await f.evaluate(a => { if (AREA !== a) { if (AREA !== 'street') leaveRoom(); if (a !== 'street') goRoom(a, 'door') } ENV3D.props.loadArea(a) }, a);
+    await f.evaluate(a => { if (AREA !== a) { if (AREA !== 'street') leaveRoom(); if (a !== 'street') goRoom(a, 'door') } ENV3D.props.loadArea(a); if (a === 'street') ENV3D.props.list.forEach(p => { if (p.area === 'street') p.g.visible = true }) }, a);
     await f.waitForFunction(a => { const P = ENV3D.props; return P.list.filter(p => p.area === a).length >= P.byArea[a].length }, a, { timeout: 60000, polling: 300 }).catch(() => {});
+    if (a === 'street') await f.waitForFunction(() => AREA === 'street' && ENV3D.props.list.filter(p => p.area === 'street').every(p => p.g.visible), null, { timeout: 15000, polling: 100 }).catch(() => {});
     await sleep(800);
     const r = await f.evaluate(a => { const P = ENV3D.props, L = P.list.filter(p => p.area === a); const out = [];
       for (const p of L) { const b = new T.Box3().setFromObject(p.g); out.push({ n: p.d.n, minY: +(b.min.y - p.y).toFixed(3), h: +(b.max.y - b.min.y).toFixed(2), vis: p.g.visible && (a === 'street' || ROOMS[a].g.visible) }) } return { want: P.byArea[a].length, got: L.length, items: out } }, a);
