@@ -28,10 +28,13 @@ function updOthers(dt,now){const t=ACT.theo;if(t&&TH.chat&&now-TH.chat.t<2500&&!
 /* picked hero -> that hero's 3D model (replaces the old camera-facing sprite for heroes 1-11) */
 function swapHero(o,i){const H=ACT.hero;if(!o||CHARS3D.want!==i)return;if(H===o)return;if(H){o.g.position.copy(H.g.position);o.yaw=H.yaw;o.g.rotation.y=H.yaw;H.g.visible=false;S.remove(H.g)}
   S.add(o.g);o.g.visible=true;ACT.hero=o;CHARS3D.idx=i;CHARS3D.log.push(i)}
-function heroLoad(i){const f=FILES[i]||FILES[0];if(!CHARS3D.heroes[f])CHARS3D.heroes[f]=loadChar(CHAR3D(f),HERO_H).then(o=>{if(o)S.remove(o.g);return o});return CHARS3D.heroes[f]}
+function heroLoad(i){const f=FILES[i]||FILES[0];if(!CHARS3D.heroes[f])CHARS3D.heroes[f]=loadChar(CHAR3D(f),HERO_H).then(o=>{if(o){S.remove(o.g);if(window.HOODIE){HOODIE.attach(o.g,i);HOODIE.set(o.g,CHARS3D.hoodie)}}return o});return CHARS3D.heroes[f]}
 heroSpriteSet=function(i){i=Math.max(0,Math.min(11,i|0));HS.idx=i;if(HS.mesh){S.remove(HS.mesh);HS.mesh=null}CHARS3D.want=i;heroLoad(i).then(o=>swapHero(o,i))};
 window.heroSpriteSet=heroSpriteSet;CHARS3D.idx=0;
 const _ug=updateGame;updateGame=function(dt,now){_ug(dt,now);try{updOkafor(dt,now);updOthers(dt,now);updSalBrock(dt,now)}catch(e){if(!CHARS3D.err){CHARS3D.err=String(e);console.error(e)}}};
 const _gcC=gameCam;gameCam=function(dt){const o=CHARS3D.camOv;if(!o)return _gcC(dt);cam.position.set(o.x,o.y,o.z);cam.lookAt(o.lx,o.ly,o.lz);return true};
+/* hoodie color picked in the creator (-1 = original): applied to the player's model, which is also the one the close-ups film */
+CHARS3D.hoodie=-1;CHARS3D.setHoodie=function(c){c=window.HOODIE&&HOODIE.valid(c)?c:-1;CHARS3D.hoodie=c;if(!window.HOODIE)return;for(const k in CHARS3D.heroes)CHARS3D.heroes[k].then(o=>{if(o)HOODIE.set(o.g,c)})};
+addEventListener("message",e=>{const d=e.data;if(d&&(d.lv3d==="name"||d.lv3d==="hero")&&d.hoodie!==undefined&&d.hoodie!==CHARS3D.hoodie)CHARS3D.setHoodie(d.hoodie)});
 Object.assign(CHARS3D,{heroLoad,FILES});
 })();

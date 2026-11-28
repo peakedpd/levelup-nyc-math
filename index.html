@@ -210,7 +210,7 @@ body.play3d #evt{display:none}
     <div class="copts">
       <h2>Create your character</h2>
       <div class="row"><label>Pick your look</label><div class="heroes" id="o-hero"></div></div>
-      <div class="row"><label>Backdrop color</label><div class="chips" id="o-bg"></div></div>
+      <div class="row"><label id="hoodLbl">Hoodie color</label><div class="chips" id="o-hood" role="group" aria-labelledby="hoodLbl"></div></div>
       <div class="row"><label for="nm">Your display name</label>
         <div class="chips"><input id="nm" type="text" maxlength="14" placeholder="Pick or type a nickname" autocomplete="off">
         <button class="btn alt sm" data-act="randname">🎲 Surprise me</button></div>
@@ -237,6 +237,7 @@ body.play3d #evt{display:none}
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="hoodie.js"></script>
 <script>
 "use strict";
 function sendMissions(){const f=document.getElementById("street3d");if(!f||!f.contentWindow||typeof MISSIONS==="undefined")return;try{f.contentWindow.postMessage({lv3d:"missions",list:MISSIONS.map(m=>({id:m.id,title:m.title,loc:m.loc,items:m.items.map(it=>({t:it.t,q:it.q,a:it.a,o:it.o,h:it.h,e:it.e}))})),prog:JSON.parse(JSON.stringify(S.missions||{}))},"*")}catch(e){console.error(e)}}
@@ -260,7 +261,7 @@ const LV=[0,100,250,450,700,1000,1350,1750,2200,2700];
 const levelOf=xp=>{let l=1;for(let i=0;i<LV.length;i++)if(xp>=LV[i])l=i+1;return l};
 const SKINS=["#ffdbb4","#f1c27d","#d9a066","#b5763e","#8d5524","#5a3a1f"];
 const HAIRC=["#1b1b1b","#4a2c17","#8b5a2b","#d9a441","#c0392b","#6c3fa8"];
-const BGS=["#bfe6ff","#ffd9e6","#d8f5d0","#ffe9b0","#e3d6ff","#ffd2b8"];
+
 const HERO=n=>"hero"+String(n).padStart(2,"0");
 const HERO_NAMES=["Red Puffs","Green Curls","Purple Curls","Blonde Hoodie","Orange Cut","Lavender Hijab","Red Freckles","Teal Ponytail","Afro Phones","Long Braid","Round Glasses","Colorful Locs"];
 const EMO={hoodie:"🧥",jacket:"🧥",sneak:"👟",cap:"🧢",glasses:"👓",pack1:"🎒",pack2:"🎒"};
@@ -273,7 +274,7 @@ const BAD_IN=["fuck","shit","bitch","porn","nazi","fck","sht"],BAD_WORD=["ass","
 function badName(n){const l=String(n).toLowerCase(),flat=l.replace(/[^a-z]/g,""),w=l.split(/[^a-z]+/).filter(Boolean);return BAD_IN.some(b=>flat.includes(b))||w.some(x=>BAD_WORD.includes(x)||BAD_WORD.includes(x.replace(/e?s$/,"")))}
 
 /* ---------- state ---------- */
-function defState(){return{v:1,created:false,name:"",avatar:{hero:0,bg:0},owned:[],eq:{},xp:0,coins:0,missions:{},intro:false,bonusDay:"",finale:false,settings:{read:false,big:false,hc:false,easy:false,nomo:false,sfx:true,music:false}}}
+function defState(){return{v:1,created:false,name:"",avatar:{hero:0,hoodie:-1},owned:[],eq:{},xp:0,coins:0,missions:{},intro:false,bonusDay:"",finale:false,settings:{read:false,big:false,hc:false,easy:false,nomo:false,sfx:true,music:false}}}
 let S=defState();
 function lvXP(){return S.xp|0} /* read by the 3D arcade's claw XP wager (same-origin iframe) */
 let memSave=null;
@@ -392,7 +393,9 @@ function drawAvatar(c,x,y,s,L){
 
 function portrait(cv,L,key){const c=cv.getContext("2d");const draw=()=>{c.clearRect(0,0,cv.width,cv.height);const k=key||L.pic;if(k){const im=loadImg(PIC[k]);if(im.ok){const s=cv.width/im.naturalWidth;c.drawImage(im,0,0,im.naturalWidth,Math.min(im.naturalHeight,cv.height/s),0,0,cv.width,Math.min(im.naturalHeight*s,cv.height));return}loadImg(PIC[k],draw)}drawAvatar(c,cv.width/2,cv.height+66,1.55,L)};draw()}
 
-function drawHero(c,x,y,hh,idx){const n=HERO(idx);const im=loadImg(n);if(im.ok){const w=im.naturalWidth*hh/im.naturalHeight;c.drawImage(im,x-w/2,y-hh,w,hh)}else{c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(x,y-4,hh*.12,6,0,0,7);c.fill()}}
+let _hs=0;function hudSoon(){if(_hs)return;_hs=setTimeout(()=>{_hs=0;try{hud()}catch(_){}},60)}
+function heroImgTinted(idx){const hc=S&&S.avatar&&idx===S.avatar.hero?S.avatar.hoodie:-1;return HOODIE.valid(hc)?HOODIE.tinted(idx,hc,hudSoon):null}
+function drawHero(c,x,y,hh,idx){const n=HERO(idx);const tc=heroImgTinted(idx);if(tc){const w=tc.width*hh/tc.height;c.drawImage(tc,x-w/2,y-hh,w,hh);return}const im=loadImg(n);if(im.ok){const w=im.naturalWidth*hh/im.naturalHeight;c.drawImage(im,x-w/2,y-hh,w,hh)}else{c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(x,y-4,hh*.12,6,0,0,7);c.fill()}}
 /* ---------- math visuals ---------- */
 function vGroups(g,n){
   const cols=Math.min(g,4),rows=Math.ceil(g/cols),gw=140,gh=100,W=cols*gw+10,H=rows*gh+10;
@@ -495,7 +498,7 @@ const doneCount=()=>MISSIONS.filter(m=>mdone(m.id)).length;
 /* ---------- utils ---------- */
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2600)}
 function speak(t){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/×/g,"times").replace(/÷/g,"divided by").replace(/−/g,"minus").replace(/\+/g,"plus"));u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-function setScreen(n){$$(".screen").forEach(s=>s.classList.remove("active"));$("#s-"+n).classList.add("active");document.body.classList.toggle("play3d",n==="map");document.body.classList.remove("drawer");if(n==="map"){hud();const f=document.getElementById("street3d");if(f)setTimeout(()=>{try{f.focus();f.contentWindow.focus();f.contentWindow.postMessage({lv3d:"name",name:S.name,hero:(S.avatar&&S.avatar.hero)|0},"*");sendMissions()}catch(_){}},60)}}
+function setScreen(n){$$(".screen").forEach(s=>s.classList.remove("active"));$("#s-"+n).classList.add("active");document.body.classList.toggle("play3d",n==="map");document.body.classList.remove("drawer");if(n==="map"){hud();const f=document.getElementById("street3d");if(f)setTimeout(()=>{try{f.focus();f.contentWindow.focus();f.contentWindow.postMessage({lv3d:"name",name:S.name,hero:(S.avatar&&S.avatar.hero)|0,hoodie:HOODIE.valid(S.avatar&&S.avatar.hoodie)?S.avatar.hoodie:-1},"*");sendMissions()}catch(_){}},60)}}
 function go3d(id){const f=document.getElementById("street3d");try{f.contentWindow.postMessage({lv3d:"goto",id},"*")}catch(_){}focus3d()}
 addEventListener("message",e=>{if(e.data&&e.data.lv3d==="nogl"){const n=document.getElementById("nogl");n.hidden=false;n.innerHTML='<div class="nogl-card"><h2>🏙️ The 3D city needs a little help</h2><p>Your browser couldn\'t start 3D graphics (WebGL), so the city street can\'t open right now.</p><ul><li>Turn on <b>hardware acceleration</b> in your browser settings, then reload.</li><li>Or try the latest Chrome, Edge, Safari or Firefox.</li></ul><p>You can still play: open <b>My Path</b>, <b>Missions</b> or <b>⚔️ Challenge</b> from the top bar.</p></div>';document.getElementById("street3d").style.display="none"}});
 function modalOpen(){return $("#modal").classList.contains("open")}
@@ -521,11 +524,15 @@ function dnext(){if(!DQ)return;DQ.i++;if(DQ.i>=DQ.lines.length){const cb=DQ.cb;D
 
 /* ---------- title / creator ---------- */
 let CR=null;
+let _tt=0;function tintThumbsSoon(){if(_tt)return;_tt=setTimeout(()=>{_tt=0;tintThumbs()},40)}
+function tintThumbs(){const c=HOODIE.valid(CR.hoodie)?CR.hoodie:-1;$$("#o-hero button").forEach(b=>{const i=+b.dataset.hero,im=b.querySelector("img");if(c<0){im.src=im.dataset.src;return}const cv=HOODIE.tinted(i,c,tintThumbsSoon);if(cv)im.src=cv.toDataURL("image/webp",.85)})}
 function buildCreator(){
   const hs=$("#o-hero");hs.innerHTML="";
-  for(let i=0;i<12;i++){const b=document.createElement("button");b.setAttribute("aria-pressed",CR.hero===i);b.setAttribute("aria-label",HERO_NAMES[i]);b.dataset.hero=i;b.innerHTML=`<img src="img/hero_portraits3d/${HERO(i)}.webp" alt="" loading="lazy" style="object-fit:contain">`;b.onclick=()=>{CR.hero=i;buildCreator()};hs.appendChild(b)}
-  const bs=$("#o-bg");bs.innerHTML="";BGS.forEach((col,i)=>{const b=document.createElement("button");b.className="sw";b.style.background=col;b.setAttribute("aria-label","Backdrop "+(i+1));b.setAttribute("aria-pressed",CR.bg===i);b.onclick=()=>{CR.bg=i;buildCreator()};bs.appendChild(b)});
-  $("#cStage").style.background=`radial-gradient(ellipse at 50% 70%,#fff,${BGS[CR.bg]} 75%)`;CHARSEL3D.mount($("#cPrev3d"),CR.hero);$("#cName").textContent=HERO_NAMES[CR.hero];
+  for(let i=0;i<12;i++){const b=document.createElement("button");b.setAttribute("aria-pressed",CR.hero===i);b.setAttribute("aria-label",HERO_NAMES[i]);b.dataset.hero=i;b.innerHTML=`<img src="img/hero_portraits3d/${HERO(i)}.webp" data-src="img/hero_portraits3d/${HERO(i)}.webp" alt="" loading="lazy" style="object-fit:contain">`;b.onclick=()=>{CR.hero=i;buildCreator()};hs.appendChild(b)}
+  tintThumbs();
+  const hw=$("#o-hood");hw.innerHTML="";const hb=(c,label,css)=>{const b=document.createElement("button");b.className=c<0?"chip":"sw";b.dataset.hood=c;b.setAttribute("aria-label",c<0?"Original hoodie color":"Hoodie color: "+label);b.setAttribute("aria-pressed",c<0?!HOODIE.valid(CR.hoodie):CR.hoodie===c);if(c<0)b.textContent="Original";else{b.style.background=css;b.title=label}b.onclick=()=>{CR.hoodie=c;buildCreator()};hw.appendChild(b)};
+  hb(-1,"Original");HOODIE.colors.forEach((k,c)=>hb(c,k.n,k.hex));
+  $("#cStage").style.background="radial-gradient(ellipse at 50% 70%,#fff,#bfe6ff 75%)";CHARSEL3D.setHoodie(CR.hoodie);CHARSEL3D.mount($("#cPrev3d"),CR.hero);$("#cName").textContent=HERO_NAMES[CR.hero]+(HOODIE.valid(CR.hoodie)?" · "+HOODIE.colors[CR.hoodie].n+" hoodie":"");
 }
 function cleanName(v){return v.replace(/[^A-Za-z0-9 ]/g,"").trim().slice(0,14)}
 function nameOk(n){if(n.length<2)return"Pick a nickname with at least 2 letters.";const l=n.toLowerCase().replace(/\s/g,"");if(badName(n))return"Let's pick a different nickname.";return""}
@@ -1131,7 +1138,7 @@ document.addEventListener("pointerdown",()=>{if(!AC){ac();musicStart()}},{once:t
 document.addEventListener("click",e=>{if(e.target.closest("button"))sfx("tap")});
 
 /* ---- confetti / celebration ---- */
-function prizeScene(p){const o=document.createElement("div");o.className="pz";const hs=IM(HERO(S.avatar.hero));o.innerHTML=`<div class="pzc"><div class="pzs"><div class="pzw"><canvas width="96" height="96" data-npc="arcade"></canvas><div class="pzcl">Arcade Worker</div></div><div class="pzarm"><i class="pzsl"></i><i class="pzhand"></i><span class="pzgift">${p.e}</span></div><div class="pzh"><img src="${hs}" alt="You"><div class="pzcl">You</div></div></div><div class="pzb">Here you go! Enjoy your <b>${p.n}</b>!</div><div class="pzn">🎉 You got the ${p.n}! 🎉</div><button class="btn" id="pzok">Awesome!</button></div>`;document.body.appendChild(o);paintNpcs(o);setTimeout(confetti,2600);setTimeout(confetti,3300);setTimeout(()=>{try{sfx("level")}catch(e){}},2500);const done=()=>{o.remove();openArcade()};o.querySelector("#pzok").onclick=done;o.querySelector("#pzok").focus()}
+function prizeScene(p){const o=document.createElement("div");o.className="pz";const tcv=heroImgTinted(S.avatar.hero),hs=tcv?tcv.toDataURL("image/webp",.9):IM(HERO(S.avatar.hero));o.innerHTML=`<div class="pzc"><div class="pzs"><div class="pzw"><canvas width="96" height="96" data-npc="arcade"></canvas><div class="pzcl">Arcade Worker</div></div><div class="pzarm"><i class="pzsl"></i><i class="pzhand"></i><span class="pzgift">${p.e}</span></div><div class="pzh"><img src="${hs}" alt="You"><div class="pzcl">You</div></div></div><div class="pzb">Here you go! Enjoy your <b>${p.n}</b>!</div><div class="pzn">🎉 You got the ${p.n}! 🎉</div><button class="btn" id="pzok">Awesome!</button></div>`;document.body.appendChild(o);paintNpcs(o);setTimeout(confetti,2600);setTimeout(confetti,3300);setTimeout(()=>{try{sfx("level")}catch(e){}},2500);const done=()=>{o.remove();openArcade()};o.querySelector("#pzok").onclick=done;o.querySelector("#pzok").focus()}
 function confetti(){if(S.settings.nomo)return;const w=document.createElement("div");w.className="confetti";w.setAttribute("aria-hidden","true");for(let i=0;i<26;i++){const s=document.createElement("i");s.textContent=pick(["⭐","🎉","✨","🪙","🎈"]);s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.5+"s";w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}
 
 /* ---- badges ---- */

@@ -6,7 +6,7 @@ const FILES=Array.from({length:12},(_,i)=>"hero"+String(i).padStart(2,"0"));
 const URLS=FILES.map(f=>"models/characters/"+f+".glb");
 const H=2.0;
 const ST=window.CHARSEL3D={state:{hero:-1,url:"",loaded:false,mode:"none",anim:"idle",spin:true,yaw:0,loads:0},urls:URLS,files:FILES};
-let libP=null,R=null,scene=null,cam=null,cv=null,GL=null,shadow=null;const cache=new Map();let cur=null,raf=0,last=0,spin=true,drag=null,want=-1;
+let libP=null,R=null,scene=null,cam=null,cv=null,GL=null,shadow=null;const cache=new Map(),done=new Map();let frozen=false,cur=null,raf=0,last=0,spin=true,drag=null,want=-1;
 const rm=()=>{try{return !!window.__rm&&__rm()}catch(_){return false}};
 function lib(){if(window.THREE&&window.GLTFLoader)return Promise.resolve();if(libP)return libP;libP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="three-lib.js";s.onload=()=>window.THREE&&window.GLTFLoader?ok():no(new Error("three-lib"));s.onerror=()=>no(new Error("three-lib load"));document.head.appendChild(s)});return libP}
 function glOk(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(_){return false}}
@@ -27,7 +27,7 @@ function loadModel(i){if(cache.has(i))return cache.get(i);const T=THREE;
   const mix=new T.AnimationMixer(m),acts={};gl.animations.forEach(a=>{acts[a.name.toLowerCase()]={a:mix.clipAction(a),dur:a.duration}});
   const idle=acts.idle||acts[Object.keys(acts)[0]];if(idle){idle.a.play();mix.setTime(0)}m.updateMatrixWorld(true);
   const bb=new T.Box3().setFromObject(m,true),h=(bb.max.y-bb.min.y)||1.8,s=H/h;const wrap=new T.Group();m.scale.setScalar(s);m.position.y=-bb.min.y*s;wrap.add(m);
-  ST.state.loads++;ok({i,g:wrap,mix,acts,idle,yaw:0,walk:false,wave:0,url:URLS[i]})},no))).catch(e=>{cache.delete(i);throw e});
+  ST.state.loads++;const o={i,g:wrap,mix,acts,idle,yaw:0,walk:false,wave:0,url:URLS[i]};if(window.HOODIE){HOODIE.attach(wrap,i);HOODIE.set(wrap,ST.state.hoodie)}done.set(i,o);ok(o)},no))).catch(e=>{cache.delete(i);throw e});
  cache.set(i,p);return p}
 function sync(){const sp=document.querySelector('[data-act="c3spin"]'),wk=document.querySelector('[data-act="c3walk"]');if(sp)sp.setAttribute("aria-pressed",!!spin);if(wk)wk.setAttribute("aria-pressed",!!(cur&&cur.walk));const l=document.getElementById("cPrevLab");if(l)l.textContent=(cur&&cur.walk?"Walking · ":"")+(spin?"Turning slowly · drag to spin":"Drag to spin")}
 function crossTo(o,name){const to=o.acts[name]||o.idle;if(!to||o.now===to)return;const from=o.now||o.idle;to.a.reset().play();to.a.setEffectiveWeight(1);if(from&&from!==to){from.a.crossFadeTo(to.a,.25,false)}o.now=to;ST.state.anim=name}
@@ -35,7 +35,7 @@ function frame(now){raf=requestAnimationFrame(frame);if(!cv||!cv.isConnected||cv
  const dt=Math.min(.1,(now-last)/1000);last=now;if(!cur)return;
  if(spin&&!drag)cur.yaw+=dt*.55;cur.g.rotation.y=cur.yaw;ST.state.yaw=cur.yaw;
  if(cur.wave>0){cur.wave-=dt;if(cur.wave<=0)crossTo(cur,cur.walk?"walk":"idle")}
- cur.mix.update(dt);R.render(scene,cam)}
+ if(!frozen)cur.mix.update(dt);R.render(scene,cam)}
 function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
 function show(i){const fb=document.getElementById("cPrevImg"),c3=document.getElementById("cPrev3d");
  if(fb){fb.src="img/hero_portraits3d/"+FILES[i]+".webp";fb.alt=(window.HERO_NAMES&&HERO_NAMES[i])||FILES[i]}
@@ -54,8 +54,11 @@ ST.rotate=function(d){if(!cur)return;spin=false;ST.state.spin=false;cur.yaw+=d;s
 ST.toggleSpin=function(){spin=!spin;ST.state.spin=spin;sync()};
 ST.toggleWalk=function(){if(!cur)return;cur.walk=!cur.walk;cur.wave=0;crossTo(cur,cur.walk?"walk":"idle");sync()};
 ST.wave=function(){if(!cur||!cur.acts.wave)return;cur.wave=Math.max(1.4,cur.acts.wave.dur);crossTo(cur,"wave");sync()};
+ST.setHoodie=function(c){c=window.HOODIE&&HOODIE.valid(c)?c:-1;ST.state.hoodie=c;done.forEach(o=>HOODIE.set(o.g,c))};
+ST.setYaw=function(y){if(cur){cur.yaw=y;cur.g.rotation.y=y;ST.state.yaw=y}};
+ST.freeze=v=>{frozen=!!v};
 ST.useSpin=v=>{spin=v;ST.state.spin=v};
 /* used by tools/render_hero_portraits.js: render hero i to a transparent PNG data URL */
-ST.snap=async function(i,w,h){await lib();if(!R){const c=document.createElement("canvas");setup(c)}const o=await loadModel(i);if(cur)scene.remove(cur.g);scene.add(o.g);cur=o;o.yaw=0;o.g.rotation.y=0;o.mix.setTime(.2);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();R.render(scene,cam);const u=R.domElement.toDataURL("image/png");scene.remove(o.g);cur=null;return u};
+ST.snap=async function(i,w,h,opt){opt=opt||{};await lib();if(!R){const c=document.createElement("canvas");setup(c)}const o=await loadModel(i);if(cur)scene.remove(cur.g);scene.add(o.g);cur=o;o.yaw=0;o.g.rotation.y=0;o.mix.setTime(.2);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(o.g.userData.hood)await o.g.userData.hood.ready;if(opt.mask){HOODIE.maskOut(o.g,true);shadow.visible=false}R.render(scene,cam);if(opt.mask){HOODIE.maskOut(o.g,false);shadow.visible=true}const u=R.domElement.toDataURL("image/png");scene.remove(o.g);cur=null;return u};
 spin=!rm();ST.state.spin=spin;
 })();
