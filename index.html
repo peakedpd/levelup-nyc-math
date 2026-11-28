@@ -128,6 +128,7 @@ input[type=text],input[type=number],select{font:inherit;padding:.55rem .7rem;bor
 .look{width:100%;border-radius:16px;border:3px solid var(--navy);display:block;margin:.4rem 0;max-height:340px;object-fit:cover}
 #s-title{background:linear-gradient(160deg,rgba(29,43,100,.82),rgba(58,42,134,.7) 55%,rgba(232,69,44,.75)),url(img/ls_ts_cam_goldenhour.webp) center/cover}
 #s-mission{background:linear-gradient(rgba(233,243,255,.93),rgba(255,248,234,.97)),url(img/lua_classroom.webp) center/cover}
+#cStage{position:relative;width:300px;max-width:100%;aspect-ratio:300/480;margin:0 auto;border-radius:14px;overflow:hidden}@media(max-width:700px){#cStage{width:min(100%,230px)}}
 .heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.4rem}
 .heroes button{border:3px solid var(--line);background:#fff3d9;border-radius:14px;padding:0;overflow:hidden;height:96px;position:relative}
 .heroes button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 3px #9db4ff}
@@ -204,8 +205,8 @@ body.play3d #evt{display:none}
   </section>
 
   <section id="s-create" class="screen">
-    <div class="cprev"><canvas id="cPrev" width="300" height="480" style="touch-action:none;cursor:grab;max-width:100%" aria-label="Your character preview. Use the turn buttons or drag to see every side."></canvas><div class="small" id="cName">This is you!</div><div class="small" id="cPrevLab" aria-live="polite"></div>
-      <div class="chips" style="justify-content:center;margin-top:.35rem"><button class="chip" data-act="tl" data-c="cPrev" aria-label="Turn left">⟲</button><button class="chip" data-act="tspin" data-c="cPrev" aria-pressed="true">🔄 Spin</button><button class="chip" data-act="twalk" data-c="cPrev" aria-pressed="false">🚶 Walk</button><button class="chip" data-act="tr" data-c="cPrev" aria-label="Turn right">⟳</button></div></div>
+    <div class="cprev"><div id="cStage"><canvas id="cPrev3d" width="300" height="480" style="touch-action:none;cursor:grab;width:100%;height:100%;display:block" aria-label="Your 3D character. Drag to spin it, or use the turn buttons."></canvas><img id="cPrevImg" alt="" hidden style="width:100%;height:100%;object-fit:contain;display:block"></div><div class="small" id="cName">This is you!</div><div class="small" id="cPrevLab" aria-live="polite"></div>
+      <div class="chips" style="justify-content:center;margin-top:.35rem"><button class="chip" data-act="c3l" aria-label="Turn left">⟲</button><button class="chip" data-act="c3spin" aria-pressed="true">🔄 Spin</button><button class="chip" data-act="c3walk" aria-pressed="false">🚶 Walk</button><button class="chip" data-act="c3wave" aria-label="Wave">👋 Wave</button><button class="chip" data-act="c3r" aria-label="Turn right">⟳</button></div></div>
     <div class="copts">
       <h2>Create your character</h2>
       <div class="row"><label>Pick your look</label><div class="heroes" id="o-hero"></div></div>
@@ -300,7 +301,7 @@ const cat=id=>CAT.find(c=>c.id===id);
 
 /* ---------- image assets ---------- */
 const IMGS=["lua_exterior", "lua_lobby","lua_classroom","lua_hallway","lua_cafeteria","lua_gym","lua_rooftop", "characters_arcade_worker_arcade_worker", "characters_customer_miss_marcia_angry", "characters_customer_miss_marcia_arms_crossed", "characters_customer_miss_marcia_confident", "characters_customer_miss_marcia_excited", "characters_customer_miss_marcia_hand_on_hip", "characters_customer_miss_marcia_hands_on_hips", "characters_customer_miss_marcia_laughing", "characters_customer_miss_marcia_peace_sign", "characters_customer_miss_marcia_pointing", "characters_customer_miss_marcia_sad", "characters_customer_miss_marcia_shy", "characters_customer_miss_marcia_sitting", "characters_customer_miss_marcia_surprised", "characters_customer_miss_marcia_thinking", "characters_customer_miss_marcia_walking", "characters_customer_miss_marcia_waving", "characters_customer_miss_marcia_worried", "characters_jalen_jalen_confident_hands_on_hips", "characters_jalen_jalen_jumping_cheer", "characters_jalen_jalen_laughing_lean", "characters_jalen_jalen_pointing", "characters_jalen_jalen_surprised_armsout", "characters_jalen_jalen_thinking", "characters_mr_sal_mrsal_closeup_transparent", "characters_mr_sal_mrsal_confused", "characters_mr_sal_mrsal_hands_on_hips_full", "characters_mr_sal_mrsal_laughing", "characters_mr_sal_mrsal_pointing_up_full", "characters_mr_sal_mrsal_sad", "characters_mr_sal_mrsal_smirking", "characters_mr_sal_mrsal_thinking_full", "characters_mr_sal_mrsal_waving_full", "characters_theo_cropped_theo_arms_folded", "characters_theo_cropped_theo_explaining", "characters_theo_cropped_theo_hands_at_side", "characters_theo_cropped_theo_i_have_an_idea", "characters_theo_cropped_theo_jumping", "characters_theo_cropped_theo_sitting", "characters_theo_cropped_theo_thinking", "characters_theo_emotions_theo_angry", "characters_theo_emotions_theo_excited", "characters_theo_emotions_theo_happy", "characters_theo_emotions_theo_proud", "characters_theo_emotions_theo_sad", "characters_theo_emotions_theo_scared", "characters_theo_emotions_theo_surprised", "characters_theo_emotions_theo_thinking_emotion", "characters_theo_emotions_theo_worried", "characters_theo_poses_theo_arms_folded", "characters_theo_poses_theo_confused", "characters_theo_poses_theo_explaining", "characters_theo_poses_theo_hands_at_side", "characters_theo_poses_theo_i_have_an_idea", "characters_theo_poses_theo_jumping", "characters_theo_poses_theo_peace_sign", "characters_theo_poses_theo_sitting", "characters_theo_poses_theo_thinking", "characters_theo_poses_theo_waving", "ls_ts_cam_goldenhour", "ls_ts_loc_clothing", "ls_ts_loc_theos_apartment", "ls_ts_panorama_wide", "settings_arcade_bg_arcade_wide_interior", "settings_characters_at_the_arcade_scene_ep1_p1_worker_counter", "settings_characters_at_the_arcade_scene_ep1_p2_celebrate_jump", "settings_characters_at_the_arcade_scene_ep1_p2_fistbump_tickets", "settings_characters_at_the_arcade_scene_ep1_p2_highfive", "settings_characters_at_the_arcade_scene_ep1_p2_shooting_closeup", "settings_characters_at_the_arcade_scene_ep1_p2_shooting_letsgo"];
-const IM=n=>"img/"+n+".webp";
+const IM=n=>/^hero\d\d$/.test(n)?"img/hero_portraits3d/"+n+".webp":"img/"+n+".webp";
 const _ic={};
 function loadImg(n,cb){let i=_ic[n];if(!i){i=_ic[n]=new Image();i.cbs=[];i.onload=()=>{i.ok=true;i.cbs.forEach(f=>f());i.cbs=[]};i.src=IM(n)}if(cb){if(i.ok)cb();else i.cbs.push(cb)}return i}
 Object.values?0:0;
@@ -522,9 +523,9 @@ function dnext(){if(!DQ)return;DQ.i++;if(DQ.i>=DQ.lines.length){const cb=DQ.cb;D
 let CR=null;
 function buildCreator(){
   const hs=$("#o-hero");hs.innerHTML="";
-  for(let i=0;i<12;i++){const b=document.createElement("button");b.setAttribute("aria-pressed",CR.hero===i);b.setAttribute("aria-label",HERO_NAMES[i]);b.innerHTML=`<img src="img/characters_3d/thumbs/${HERO(i)}.webp" onerror="this.onerror=null;this.src='${IM(HERO(i))}'" alt="" style="object-fit:contain">`;b.onclick=()=>{CR.hero=i;buildCreator()};hs.appendChild(b)}
+  for(let i=0;i<12;i++){const b=document.createElement("button");b.setAttribute("aria-pressed",CR.hero===i);b.setAttribute("aria-label",HERO_NAMES[i]);b.dataset.hero=i;b.innerHTML=`<img src="img/hero_portraits3d/${HERO(i)}.webp" alt="" loading="lazy" style="object-fit:contain">`;b.onclick=()=>{CR.hero=i;buildCreator()};hs.appendChild(b)}
   const bs=$("#o-bg");bs.innerHTML="";BGS.forEach((col,i)=>{const b=document.createElement("button");b.className="sw";b.style.background=col;b.setAttribute("aria-label","Backdrop "+(i+1));b.setAttribute("aria-pressed",CR.bg===i);b.onclick=()=>{CR.bg=i;buildCreator()};bs.appendChild(b)});
-  turnView("cPrev",()=>HERO(CR.hero),c=>{const g=c.createRadialGradient(150,330,10,150,330,260);g.addColorStop(0,"#fff");g.addColorStop(1,BGS[CR.bg]);c.fillStyle=g;c.fillRect(0,0,300,480)});$("#cName").textContent=HERO_NAMES[CR.hero];
+  $("#cStage").style.background=`radial-gradient(ellipse at 50% 70%,#fff,${BGS[CR.bg]} 75%)`;CHARSEL3D.mount($("#cPrev3d"),CR.hero);$("#cName").textContent=HERO_NAMES[CR.hero];
 }
 function cleanName(v){return v.replace(/[^A-Za-z0-9 ]/g,"").trim().slice(0,14)}
 function nameOk(n){if(n.length<2)return"Pick a nickname with at least 2 letters.";const l=n.toLowerCase().replace(/\s/g,"");if(badName(n))return"Let's pick a different nickname.";return""}
@@ -1232,7 +1233,8 @@ function turnView(id,name,bg){const T=TURNS[id]||(TURNS[id]={o:0,spin:!__rm(),wa
   const c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);if(T.bg)T.bg(c,cv);
   const v=OCT[T.o],nm=T.name();if(!walkSprite(nm,v[0],cv.width/2,cv.height-14,cv.height*.86,T.walk?T.g:null,v[1],c)&&v[0]!=="front")walkSprite(nm,"front",cv.width/2,cv.height-14,cv.height*.86,null,1,c);
   requestAnimationFrame(f)})}
-Object.assign(ACT,{tl(d){const T=TURNS[d.c];if(!T)return;T.spin=false;T.o=(T.o+7)%8;turnSync(d.c)},tr(d){const T=TURNS[d.c];if(!T)return;T.spin=false;T.o=(T.o+1)%8;turnSync(d.c)},
+Object.assign(ACT,{c3l(){CHARSEL3D.rotate(-Math.PI/4)},c3r(){CHARSEL3D.rotate(Math.PI/4)},c3spin(){CHARSEL3D.toggleSpin()},c3walk(){CHARSEL3D.toggleWalk()},c3wave(){CHARSEL3D.wave()},
+ tl(d){const T=TURNS[d.c];if(!T)return;T.spin=false;T.o=(T.o+7)%8;turnSync(d.c)},tr(d){const T=TURNS[d.c];if(!T)return;T.spin=false;T.o=(T.o+1)%8;turnSync(d.c)},
  tspin(d){const T=TURNS[d.c];if(!T)return;T.spin=!T.spin;T.acc=0;turnSync(d.c)},twalk(d){const T=TURNS[d.c];if(!T)return;T.walk=!T.walk;turnSync(d.c)},
  turn360(d){openModal(`<div class="phead"><h2>🔄 ${esc(d.l)}</h2><button class="btn alt sm" data-act="gallery">← Gallery</button></div><canvas id="tv" width="340" height="440" style="display:block;margin:0 auto;max-width:100%;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 72%,#fff,#dfe9ff);border-radius:18px" aria-label="${esc(d.l)}, turnaround view. Use the turn buttons or drag to spin."></canvas><div class="small" id="tvLab" style="text-align:center" aria-live="polite"></div>${turnCtl("tv")}<p class="small" style="text-align:center">Drag left or right to spin. Every character can face 8 directions, all the way around.</p>`);
   if(TURNS.tv){TURNS.tv.o=0;TURNS.tv.walk=false;TURNS.tv.spin=!__rm()}turnView("tv",()=>d.n,null)}});
@@ -1385,6 +1387,6 @@ setInterval(mapEvent,38000);
   v2init();CR=Object.assign({},S.avatar);
 })();
 </script>
-<script src="learn_core.js"></script><script src="learn_assess.js"></script><script src="learn_mastery.js"></script><script src="learn_ui.js"></script><script src="learn_diag.js"></script><script src="learn_depth.js"></script><script src="learn_depth_ui.js"></script><script src="learn_classroom.js"></script><script src="learn_reteach.js"></script><script src="learn_classroom_ui.js"></script><script src="learn_challenge.js"></script><script src="learn_challenge_ui.js"></script>
+<script src="charsel3d.js"></script><script src="learn_core.js"></script><script src="learn_assess.js"></script><script src="learn_mastery.js"></script><script src="learn_ui.js"></script><script src="learn_diag.js"></script><script src="learn_depth.js"></script><script src="learn_depth_ui.js"></script><script src="learn_classroom.js"></script><script src="learn_reteach.js"></script><script src="learn_classroom_ui.js"></script><script src="learn_challenge.js"></script><script src="learn_challenge_ui.js"></script>
 </body>
 </html>
