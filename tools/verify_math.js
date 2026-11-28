@@ -10,7 +10,7 @@ const KEY = {1:[12,'mc1',24,15,27,'mc0',40,54],2:[21,20,'mc1',42,36,'mc0',92,102
   await pg.goto(URL + 'index.html'); await pg.waitForFunction(() => typeof MISSIONS !== 'undefined');
   const list = await pg.evaluate(() => MISSIONS.map(m => ({ id: m.id, title: m.title, loc: m.loc, items: m.items.map(it => ({ t: it.t, q: it.q, a: it.a, o: it.o, h: it.h, e: it.e })) })));
   const p2 = await b.newPage(); p2.on('pageerror', e => errs.push('street:' + e));
-  await p2.goto(URL + 'street3d.html?embed=1'); await p2.waitForFunction(() => typeof makeQ === 'function' && typeof PRIZES !== 'undefined', null, { timeout: 120000 });
+  await p2.goto(URL + 'street3d.html?embed=1', { timeout: 120000, waitUntil: 'domcontentloaded' }); await p2.waitForFunction(() => typeof makeQ === 'function' && typeof PRIZES !== 'undefined', null, { timeout: 120000 });
   const out = await p2.evaluate(({ list, KEY }) => {
     MS = list; PROG = {}; const fails = []; let checked = 0, scaledChecked = 0, l6div = 0;
     const F = (m, s) => { if (fails.length < 60) fails.push(m + ': ' + s) };

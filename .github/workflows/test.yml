@@ -55,7 +55,14 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.1
       - name: Serve the site
-        run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/street3d.html && exit 0
+            sleep 1
+          done
+          echo "http.server did not become ready on :8765" >&2
+          exit 1
       - name: Mission answer-key verification (independent key)
         run: node tools/verify_math.js
       - name: Placement Quest e2e (desktop)
@@ -97,7 +104,14 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.1
       - name: Serve the site
-        run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/street3d.html && exit 0
+            sleep 1
+          done
+          echo "http.server did not become ready on :8765" >&2
+          exit 1
       - name: Ticket Blaster VR e2e (sit in the pod, goggles on, 4.NF.A.1 start screen, blast right/wrong targets, tickets by accuracy, exit and walk)
         run: TAG=ci_vr HOOK=./p12vr.js node test/play.js
       - name: Ticket Blaster VR on a phone (390x844, touch taps)
@@ -135,7 +149,14 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.1
       - name: Serve the site
-        run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/street3d.html && exit 0
+            sleep 1
+          done
+          echo "http.server did not become ready on :8765" >&2
+          exit 1
       - name: Meshy 3D characters e2e (12 heroes + Theo, Marcia, Okafor x2, Arcade Worker, Mr. Sal, Brock; rigged models, idle/talk/wave/cheer clips, feet on ground, no flat cards, close-ups frame the face)
         run: TAG=ci_chars3d HOOK=./p14chars.js node test/play.js
       - name: Meshy 3D characters on a phone (390x844, touch)
