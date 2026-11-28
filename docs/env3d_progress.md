@@ -120,3 +120,6 @@ Full per-task ledger: /workspace/meshy_raw/ledger.jsonl (outside the repo).
   - On the software renderer the fps dropped by about 0.5 (street 3.5 → 3.3); real GPUs are unaffected in practice.
   - Mr. Sal and Brock have no lip-sync.
   - The rooftop area wasn't touched.
+
+## CI split (2026-11-28, later)
+The single Headless browser play-tests job hit GitHub's 60-minute limit mid p15env (runs 46177292102 on 55d18e5 and 46179833404 on e0e6791 were cancelled). The browser suite is now 3 parallel jobs after verify, each with a 50-minute timeout: core (p1–p11 + educator review), arcade and rooms (p12–p13 + p16 props), characters and street (p14, p15, phone smoke).
