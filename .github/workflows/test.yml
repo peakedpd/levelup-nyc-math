@@ -140,6 +140,10 @@ jobs:
         run: TAG=ci_chars3d HOOK=./p14chars.js node test/play.js
       - name: Meshy 3D characters on a phone (390x844, touch)
         run: TAG=ci_chars3d_phone W=390 H=844 TOUCH=1 HOOK=./p14chars.js node test/play.js
+      - name: Character select e2e (12 3D hero thumbnails, live GLB preview, drag spin, walk/wave, pick maps to the spawned model)
+        run: TAG=ci_charsel node test/p17charsel.js
+      - name: Character select on a phone (390x844, touch)
+        run: TAG=ci_charsel_phone W=390 H=844 TOUCH=1 node test/p17charsel.js
       - name: Street 3D environment e2e (24 buildings with real 3D windows and fire escapes, no painted upper floors, ladder, look-up windows math moment, trash-can peek camera)
         run: TAG=ci_env_street HOOK=./p15env.js node test/play.js
       - name: Street 3D environment on a phone (390x844, touch)
