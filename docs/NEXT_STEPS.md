@@ -17,7 +17,11 @@
 ## Still open
 
 1. **Test on real student devices** (John). Check the Chromebook/iPad frame rate with and without "Low graphics".
-2. **Teaching videos.** Concepts 02 to 10 are not made yet. Plan: alternate the two pilot styles, play as a "watch first" step before a mission and as reteaching when a standard is missed. The AI-clip style needs Higgsfield credits (about 25 left, 20 per clip).
+2. **Teaching videos: done for all 10 concepts (Nov 30).** Files and the mapping are in `Level Up Videos/README.md`; the game hookup is `videos.js` (`LUVID`): "watch first" before a skill lesson or story mission, reteach after a practice set of 2 or fewer out of 5, and a library in My Path. Left to do:
+   - **AI intro clips.** Only video 1 opens with a Higgsfield clip. A place value clip is generated (Higgsfield job `230c267f-0c47-4d22-8330-158e9f08d963`) but could not be downloaded from the build sandbox; download it and prepend it to video 3 the same way as video 1. Clips for 5, 7, 9 are not made (20 credits each).
+   - The voice is Piper TTS. A recorded teacher voice would be warmer.
+   - No closed-caption track (captions are burned into the picture). No Spanish version.
+   - The automatic "watch first" is off under `navigator.webdriver` unless `window.__vidTest` is set, so there is no CI browser test for it yet.
 3. **Rooftop**: on hold by John's choice.
 4. **Swinging doors on the Meshy lockers and cafeteria fridge** (single meshes; needs a clip-plane door or new models).
 5. **Hero 08's portrait thumbnail** (`img/hero_portraits3d/hero08.webp`) was rendered before the headphones; re-render with `tools/render_hero_portraits.js`.
