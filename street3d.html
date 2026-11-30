@@ -122,7 +122,8 @@ const TAXIS=[{x:-40,z:-2,v:7},{x:10,z:-2,v:6},{x:30,z:2,v:-7.5},{x:-20,z:2,v:-6}
 /* ---------- characters (3D GLB) ---------- */
 const GL=new GLTFLoader();
 function b64buf(u){const b=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
-function charBuf(url){if(/^data:/.test(url))return Promise.resolve(b64buf(url));return fetch(url).then(r=>{if(!r.ok)throw new Error(url+" "+r.status);return r.arrayBuffer()})}
+const CBUF={};function charBuf(url){if(/^data:/.test(url))return Promise.resolve(b64buf(url));return CBUF[url]||(CBUF[url]=charBuf0(url))}
+function charBuf0(url){return fetch(url).then(r=>{if(!r.ok)throw new Error(url+" "+r.status);return r.arrayBuffer()})}
 function loadChar(url,targetH){return new Promise(res=>{if(!url)return res(null);charBuf(url).then(buf=>GL.parse(buf,"",g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
   const mix=new T.AnimationMixer(m),AN=g.animations,clip=AN.find(a=>/walk/i.test(a.name))||AN[0],act=clip?mix.clipAction(clip):null;act&&act.play();mix.setTime(0);m.updateMatrixWorld(true);
   const bb=new T.Box3().setFromObject(m,true),h=bb.max.y-bb.min.y||1.8;const s=targetH/h;const wrap=new T.Group();m.scale.setScalar(s);m.position.y=-bb.min.y*s;wrap.add(m);S.add(wrap);const o={g:wrap,mix,act,dur:clip?clip.duration:1,t:0,yaw:0};calibrate(o,m);mix.setTime(0);if(AN.length>1){o.clips={};AN.forEach(a=>{if(a===clip)return;const x=mix.clipAction(a);x.play();x.setEffectiveWeight(0);o.clips[a.name.toLowerCase()]={a:x,dur:a.duration,t:0}})}res(o)},e=>{console.error(e);res(null)})).catch(e=>{console.error(e);res(null)})})}
@@ -544,7 +545,9 @@ function step(o,mv,dt,speed=4.2,air=false){if(!o)return;if(o.clips)return step2(
 function turn(o,y,dt){let d=y-o.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;o.yaw+=d*Math.min(1,dt*16);o.g.rotation.y=o.yaw}
 function clampPos(p){p.x=Math.max(-58,Math.min(58,p.x));p.z=Math.max(-8.9,Math.min(8.9,p.z));if(Math.abs(p.z)>7.2){const d=DOORS.find(d=>Math.abs(d.x-p.x)<1.8&&Math.sign(d.z)===Math.sign(p.z)&&(d.kind==="apartment"||d.kind==="school"));if(d)p.z=Math.sign(p.z)*Math.min(Math.abs(p.z),Math.abs(p.z))}}
 const TH={x:-50,z:-6,fy:.12},MA={x:-10,z:-7.6,d:1};
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+/* when the main game shows a menu/mission screen instead of the city it posts {lv3d:"vis",on:false}: idle at ~5 fps instead of full speed */
+let OFFSCR=false,offT=0;addEventListener("message",e=>{const d=e.data;if(d&&d.lv3d==="vis")OFFSCR=!d.on});
+function frame(now){if(OFFSCR&&now-offT<200){requestAnimationFrame(frame);return}offT=now;const dt=Math.min(.05,(now-last)/1000);last=now;
   if(K.arrowleft)camYaw+=dt*2.2;if(K.arrowright)camYaw-=dt*2.2;
   let ix=(K.d?1:0)-(K.a?1:0)+JOY.x,iz=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0)+JOY.z;if(BLOCKIN()){ix=0;iz=0}
   if(QG&&QG.lock){ix=0;iz=0;target=null}
@@ -592,4 +595,5 @@ window.__dbg={P,ACT,K};
  setTimeout(()=>{if(!locked)LK.style.opacity=".0";LK.style.transition="opacity 1s"},9000)}
 </script>
 <script src="hoodie.js"></script><script src="hero_sprites.js"></script><script src="learn_scenes.js"></script><script src="world2.js"></script><script src="classroom3d.js"></script><script src="chars3d.js"></script><script src="env3d_street.js"></script><script src="env3d_props.js"></script><script src="env3d_rooms.js"></script><script src="cine_lines.js"></script><script src="voice/manifest.js"></script><script src="cine3d.js"></script>
+<script src="acting3d.js"></script>
 </body></html>

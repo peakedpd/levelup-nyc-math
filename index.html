@@ -222,7 +222,7 @@ body.play3d #evt{display:none}
   <section id="s-map" class="screen">
     <div id="hud"></div>
     <div id="mapwrap">
-      <iframe id="street3d" onload="setTimeout(sendMissions,300);try{if(this.contentWindow.NOGL)postMessage({lv3d:'nogl'},'*')}catch(_){}" src="street3d.html?embed=1" title="3D city street. Use arrow keys or WASD to walk, drag to look around, E at a door to go in." allow="fullscreen; pointer-lock"></iframe>
+      <iframe id="street3d" onload="setTimeout(sendMissions,300);setTimeout(sendVis,50);try{if(this.contentWindow.NOGL)postMessage({lv3d:'nogl'},'*')}catch(_){}" src="street3d.html?embed=1" title="3D city street. Use arrow keys or WASD to walk, drag to look around, E at a door to go in." allow="fullscreen; pointer-lock"></iframe>
       <canvas id="map" width="960" height="540" hidden aria-hidden="true" style="display:none"></canvas><div id="nogl" hidden></div>
       <button class="btn" id="actBtn" data-act="interact" hidden></button>
       
@@ -498,7 +498,7 @@ const doneCount=()=>MISSIONS.filter(m=>mdone(m.id)).length;
 /* ---------- utils ---------- */
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2600)}
 function speak(t){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/×/g,"times").replace(/÷/g,"divided by").replace(/−/g,"minus").replace(/\+/g,"plus"));u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-function setScreen(n){$$(".screen").forEach(s=>s.classList.remove("active"));$("#s-"+n).classList.add("active");document.body.classList.toggle("play3d",n==="map");document.body.classList.remove("drawer");if(n==="map"){hud();const f=document.getElementById("street3d");if(f)setTimeout(()=>{try{f.focus();f.contentWindow.focus();f.contentWindow.postMessage({lv3d:"name",name:S.name,hero:(S.avatar&&S.avatar.hero)|0,hoodie:HOODIE.valid(S.avatar&&S.avatar.hoodie)?S.avatar.hoodie:-1},"*");sendMissions()}catch(_){}},60)}}
+function setScreen(n){$$(".screen").forEach(s=>s.classList.remove("active"));$("#s-"+n).classList.add("active");sendVis();document.body.classList.toggle("play3d",n==="map");document.body.classList.remove("drawer");if(n==="map"){hud();const f=document.getElementById("street3d");if(f)setTimeout(()=>{try{f.focus();f.contentWindow.focus();f.contentWindow.postMessage({lv3d:"name",name:S.name,hero:(S.avatar&&S.avatar.hero)|0,hoodie:HOODIE.valid(S.avatar&&S.avatar.hoodie)?S.avatar.hoodie:-1,shoes:(S.eq&&S.eq.shoes)||"",lowgfx:!!(S.settings&&S.settings.lowgfx)},"*");sendMissions()}catch(_){}},60)}}
 function go3d(id){const f=document.getElementById("street3d");try{f.contentWindow.postMessage({lv3d:"goto",id},"*")}catch(_){}focus3d()}
 addEventListener("message",e=>{if(e.data&&e.data.lv3d==="nogl"){const n=document.getElementById("nogl");n.hidden=false;n.innerHTML='<div class="nogl-card"><h2>🏙️ The 3D city needs a little help</h2><p>Your browser couldn\'t start 3D graphics (WebGL), so the city street can\'t open right now.</p><ul><li>Turn on <b>hardware acceleration</b> in your browser settings, then reload.</li><li>Or try the latest Chrome, Edge, Safari or Firefox.</li></ul><p>You can still play: open <b>My Path</b>, <b>Missions</b> or <b>⚔️ Challenge</b> from the top bar.</p></div>';document.getElementById("street3d").style.display="none"}});
 function modalOpen(){return $("#modal").classList.contains("open")}
@@ -869,7 +869,11 @@ function openShop(sel){BANNER="ls_ts_loc_clothing";
     if(it&&it.kind==="decor"){pc.save();pc.translate(190,220);drawDecor(pc,it.id,.5);pc.restore()}
   });
 }
-function equipItem(id){const it=cat(id);if(S.eq[it.slot]===id)delete S.eq[it.slot];else S.eq[it.slot]=id;save()}
+function equipItem(id){const it=cat(id);if(S.eq[it.slot]===id)delete S.eq[it.slot];else S.eq[it.slot]=id;save();sendLook()}
+/* tell the 3D city what the hero is wearing (boots) and the graphics setting */
+/* the 3D city keeps running behind the menus; tell it when it is not on screen so it can idle (saves battery and keeps menus smooth on Chromebooks) */
+function sendVis(){try{const f=document.getElementById("street3d"),m=document.getElementById("s-map");if(f&&f.contentWindow)f.contentWindow.postMessage({lv3d:"vis",on:!!(m&&m.classList.contains("active"))},"*")}catch(_){}}
+function sendLook(){try{const f=document.getElementById("street3d");if(f&&f.contentWindow)f.contentWindow.postMessage({lv3d:"look",shoes:(S.eq&&S.eq.shoes)||"",lowgfx:!!(S.settings&&S.settings.lowgfx)},"*")}catch(_){}}
 /* apartment */
 function drawRoom(c,w,h){
   const bg=loadImg("ls_ts_loc_theos_apartment");if(!bg.ok&&!bg.rq){bg.rq=1;bg.cbs.push(()=>{const e=document.getElementById("room");if(e)drawRoom(e.getContext("2d"),w,h)})}
@@ -987,7 +991,7 @@ function leaveMission(){
 /* ---------- settings ---------- */
 function openSettings(){
   openModal(`<div class="phead"><h2>⚙️ Settings</h2><button class="btn alt sm" data-act="closem">✕ Close</button></div>
-  <div class="row"><div class="chips"><button class="chip" aria-pressed="${S.settings.read}" data-act="setread">🔊 Read dialogue and questions aloud automatically</button><button class="chip" aria-pressed="${S.settings.big}" data-act="setbig">🔠 Larger text</button><button class="chip" aria-pressed="${!!S.settings.easy}" data-act="seteasy">📖 Easier-to-read font</button><button class="chip" aria-pressed="${!!S.settings.hc}" data-act="sethc">◐ High contrast</button><button class="chip" aria-pressed="${!!S.settings.nomo}" data-act="setnomo">⏸ Reduce motion</button><button class="chip" aria-pressed="${!!S.settings.sfx}" data-act="setsfx">🔔 Sound effects</button><button class="chip" aria-pressed="${!!S.settings.music}" data-act="setmusic">🎵 Music</button></div></div>
+  <div class="row"><div class="chips"><button class="chip" aria-pressed="${S.settings.read}" data-act="setread">🔊 Read dialogue and questions aloud automatically</button><button class="chip" aria-pressed="${S.settings.big}" data-act="setbig">🔠 Larger text</button><button class="chip" aria-pressed="${!!S.settings.easy}" data-act="seteasy">📖 Easier-to-read font</button><button class="chip" aria-pressed="${!!S.settings.hc}" data-act="sethc">◐ High contrast</button><button class="chip" aria-pressed="${!!S.settings.nomo}" data-act="setnomo">⏸ Reduce motion</button><button class="chip" aria-pressed="${!!S.settings.sfx}" data-act="setsfx">🔔 Sound effects</button><button class="chip" aria-pressed="${!!S.settings.music}" data-act="setmusic">🎵 Music</button><button class="chip" aria-pressed="${!!S.settings.lowgfx}" data-act="setlowgfx">⚡ Low graphics (smoother on slower devices)</button></div></div>
   <div class="card"><b>About this build</b><span class="small">Playable slice: 5 locations, 5 NPCs, 5 missions, 40 items, 10 rewards. Math items, standards tags, and coin/XP values are <b>draft</b> and need Grade 4 educator review before classroom use. Progress is saved only in this browser. No data is sent anywhere.</span></div>
   <div class="card" style="margin-top:.6rem"><b>For grown-ups</b><div class="ans"><button class="btn alt sm" data-act="teacher">👩‍🏫 Teacher & parent view</button><button class="btn alt sm" data-act="reset">Reset all progress</button></div></div>`);
 }
@@ -1032,6 +1036,7 @@ const ACT={
    sec("Level Up Academy",n=>n.startsWith("lua_"))+sec("Times Square: Locations",n=>n.startsWith("ls_ts_loc")||n.startsWith("ls_ts_pano"))+sec("Times Square: Sunset",n=>n.startsWith("ls_ts_cam"))+sec("Arcade",n=>n.startsWith("settings_")));
  },
  setread(){S.settings.read=!S.settings.read;save();openSettings()},
+ setlowgfx(){S.settings.lowgfx=!S.settings.lowgfx;save();sendLook();openSettings()},
  seteasy(){S.settings.easy=!S.settings.easy;document.body.classList.toggle("easy",S.settings.easy);save();openSettings()},
  sethc(){S.settings.hc=!S.settings.hc;document.body.classList.toggle("hc",S.settings.hc);save();openSettings()},
  setnomo(){S.settings.nomo=!S.settings.nomo;document.body.classList.toggle("nomo",S.settings.nomo);save();openSettings()},
@@ -1051,7 +1056,7 @@ const ACT={
  buy(d){CONF=d.id;openShop(d.id)},
  buyno(d){CONF=null;openShop(d.id)},
  buyyes(d){const it=cat(d.id);if(bal(it)<it.price||levelOf(S.xp)<it.lvl||S.owned.includes(it.id)){CONF=null;openShop(d.id);return}
-  if(isXP(it))S.xp-=it.price;else S.coins-=it.price;S.owned.push(it.id);S.eq[it.slot]=it.id;save();CONF=null;toast(`You bought ${it.name}! 🎉`);openShop(d.id)},
+  if(isXP(it))S.xp-=it.price;else S.coins-=it.price;S.owned.push(it.id);S.eq[it.slot]=it.id;save();sendLook();CONF=null;toast(`You bought ${it.name}! 🎉`);openShop(d.id)},
  equip(d){equipItem(d.id);openShop(d.id)},
  equip2(d){equipItem(d.id);openApt()}
 };

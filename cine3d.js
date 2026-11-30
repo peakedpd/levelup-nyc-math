@@ -76,6 +76,9 @@ function segDist(p,a,c){const d=c.clone().sub(a),t=Math.max(0,Math.min(1,p.clone
 function frame(subject,other,o){o=o||{};const B=bounds(subject),L=solids(),skip=[{x:subject.x,z:subject.z},{x:other.x,z:other.z}];
   const f=new V3(subject.x-other.x,0,subject.z-other.z);let D=f.length();if(D<.05){f.set(Math.sin(P.yaw),0,Math.cos(P.yaw));D=.05}f.normalize();const r=new V3(-f.z,0,f.x);
   const low=o.low?-.32:.1,cands=[];
+  /* reaction beats ("Please put that back." / "Are you serious?"): a face close-up from just off the listener's shoulder line comes first */
+  if(o.face){const d0=o.face;for(const s of[1,-1])for(const ang of[.5,.85,.25]){const c=Math.cos(s*ang),sn=Math.sin(s*ang),dx=-(f.x*c-f.z*sn),dz=-(f.x*sn+f.z*c);
+    cands.push({kind:"face",pos:new V3(subject.x+dx*d0,subject.y+(o.low?-.1:.04),subject.z+dz*d0),look:subject.clone().add(new V3(0,.03,0))})}}
   for(const s of(o.side>0?[1,-1]:[-1,1])){cands.push({kind:"ots",pos:other.clone().addScaledVector(f,-.9).addScaledVector(r,s*.85).add(new V3(0,low+.05,0)),look:subject.clone()});}
   for(const s of[1,-1])for(const k of[1.3,1])cands.push({kind:"ots",pos:other.clone().addScaledVector(f,-.6*k).addScaledVector(r,s*.75*k).add(new V3(0,low*.6,0)),look:subject.clone()});
   const mid=subject.clone().lerp(other,.5);
@@ -84,7 +87,8 @@ function frame(subject,other,o){o=o||{};const B=bounds(subject),L=solids(),skip=
   cands.push({kind:"close",pos:subject.clone().addScaledVector(f,-.75).add(new V3(0,.05,0)),look:subject.clone()});
   const okB=p=>!B||(p.x>B.x0&&p.x<B.x1&&p.z>B.z0&&p.z<B.z1&&p.y>B.y0&&p.y<B.y1);
   for(const c of cands){if(!okB(c.pos)||inSolid(c.pos,L)||segHits(c.pos,c.look,L,skip))continue;
-    if(segDist(other,c.pos,subject)<.42&&c.kind!=="close")continue;               // the other person's head would block the face
+    if(segDist(other,c.pos,subject)<.42&&c.kind!=="close")continue;
+    if(o.block&&o.block.some(b=>segDist(b,c.pos,c.look)<.45))continue;                // a bystander (Theo follows you everywhere) would stand in the shot               // the other person's head would block the face
     if(c.pos.distanceTo(subject)<.55)continue;return c}
   const c=cands[cands.length-1];if(B){c.pos.x=Math.min(B.x1,Math.max(B.x0,c.pos.x));c.pos.z=Math.min(B.z1,Math.max(B.z0,c.pos.z));c.pos.y=Math.min(B.y1,Math.max(B.y0,c.pos.y))}return c}
 
@@ -146,7 +150,8 @@ function lineDone(c,t){const l=c.line;if(CINE.hold&&!l.ms)return false;/* tests:
 function aim(c){if(!c||!c.shot)return;const sub=c.shotFor==="hero"?heroHead():c.n.head(),oth=c.shotFor==="hero"?c.n.head():heroHead();const look=sub.clone();if(c.shotFor==="npc"&&c.shot.kind==="two"&&innerWidth>=innerHeight)look.lerp(oth,.15);cam.lookAt(look)}
 const _gc=gameCam;gameCam=function(dt){const c=CUR;if(!c||!(c.cam||c.aim))return _gc(dt);c.frames=(c.frames||0)+1;
   const sub=c.shotFor==="hero"?heroHead():c.n.head(),oth=c.shotFor==="hero"?c.n.head():heroHead();
-  if(!c.shot||now()-(c.shotT||0)>700){const s=frame(sub,oth,{low:c.kind==="confront",side:c.kind==="confront"?(c.shotFor==="hero"?1:-1):1});if(!c.shot||s.kind!==c.shot.kind||s.pos.distanceTo(c.shot.pos)>.4){c.shot=s;c.cut=true}else{c.shot.pos.lerp(s.pos,.3)}c.shotT=now()}
+  if(!c.shot||now()-(c.shotT||0)>700){const blk=[];if(c.n!==NPC.theo&&ACT.theo&&ACT.theo.g.visible){const th=NPC.theo.head();if(th.distanceTo(sub)>.3&&th.distanceTo(oth)>.3)blk.push(th,th.clone().add(new V3(0,-.45,0)))}
+    const s=frame(sub,oth,{low:c.kind==="confront",side:c.kind==="confront"?(c.shotFor==="hero"?1:-1):1,block:blk,face:c.shotFor==="npc"&&c.o.face?c.o.face:0});if(!c.shot||s.kind!==c.shot.kind||s.pos.distanceTo(c.shot.pos)>.4){c.shot=s;c.cut=true}else{c.shot.pos.lerp(s.pos,.3)}c.shotT=now()}
   const s=c.shot,t=now(),k=Math.min(1,(t-c.lt0)/3500),e=1-Math.pow(1-k,3);
   const back=s.pos.clone().sub(s.look).normalize();const want=s.pos.clone().addScaledVector(back,ST.motion?(1-e)*.35:0);
   if(c.shake&&t-c.shake<420){const a=(1-(t-c.shake)/420)*.05;want.x+=(Math.random()-.5)*a;want.y+=(Math.random()-.5)*a;want.z+=(Math.random()-.5)*a}
@@ -209,11 +214,11 @@ const _ss=salShop;salShop=function(){if(!enabled())return _ss.apply(this,argumen
 if(typeof bossStart==="function"){const _bs=bossStart;bossStart=function(){if(!enabled()||QG||W2.boss)return _bs.apply(this,arguments);
   play({npc:NPC.muncher,lines:[line(L.muncher.roar)],kind:"confront",onEnd:()=>{QUIET=now()+700;_bs()}})}}
 // Ms. Okafor / Theo reactions (desk items, litter, fruit, shoplifting) — same scene system, fixes the back-of-the-head camera
-const _ok=okaforSays;okaforSays=function(t){if(!enabled()||AREA!=="school")return _ok.apply(this,arguments);play({npc:NPC.okafor,lines:[line(t)],kind:"react"})};
-const _th=theoSays;theoSays=function(t){if(!enabled())return _th.apply(this,arguments);if(Math.hypot(TH.x-P.x,TH.z-P.z)>6){TH.x=P.x+1.3;TH.z=P.z+.9}play({npc:NPC.theo,lines:[line(t)],kind:"react"})};
+const _ok=okaforSays;okaforSays=function(t){if(!enabled()||AREA!=="school")return _ok.apply(this,arguments);play({npc:NPC.okafor,lines:[line(t)],kind:arguments[1]?"confront":"react",face:arguments[1]?.72:.9})};
+const _th=theoSays;theoSays=function(t){if(!enabled())return _th.apply(this,arguments);if(Math.hypot(TH.x-P.x,TH.z-P.z)>6){TH.x=P.x+1.3;TH.z=P.z+.9}play({npc:NPC.theo,lines:[line(t)],kind:arguments[1]?"confront":"react",face:arguments[1]?.7:.85})};
 
 const CINE={play,end,next,voice,stopVoice,frame,NPC,npcFor,heroHead,settings:ST,saveST,paintST,enabled,count:0,log:[],lastVoice:null,last:null,
-  get active(){return !!CUR},get cur(){return CUR&&{npc:CUR.n.key,i:CUR.i,kind:CUR.kind,frames:CUR.frames||0,shot:CUR.shot&&CUR.shot.kind,text:CUR.line&&CUR.line.text}},
+  get active(){return !!CUR},get cur(){return CUR&&{who:CUR.line&&CUR.line.who,lt0:CUR.lt0,vdone:!!CUR.vdone,npc:CUR.n.key,i:CUR.i,kind:CUR.kind,frames:CUR.frames||0,shot:CUR.shot&&CUR.shot.kind,text:CUR.line&&CUR.line.text}},
   register(key,d){NPC[key]=d},talk(who,lines,onEnd){const n=typeof who==="string"?(NPC[who]||npcFor(who)):who;return play({npc:n,lines:lines.map(x=>typeof x==="string"?line(x):x),onEnd})}};
 window.CINEMA=CINE;
 })();

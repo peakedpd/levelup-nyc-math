@@ -50,5 +50,12 @@
  kit.build(S,{name:"u_clothing_doors"})}
 /* perf: adaptive quality. Soft shadows are the single biggest per-frame cost on software GL / low-end phones (measured 2.75 -> 5.75 fps
    on the street with shadows off). If the game runs under ~12 fps for 3 s, shadows switch off once (everything else stays). Uses wall-clock time: the frame dt is capped at 50 ms. */
-{let t0=0,n=0,slow=0;U.lowFx=false;U.anims.push(()=>{if(U.lowFx||document.hidden)return;const now=performance.now();if(!t0){t0=now;n=0;return}n++;const el=(now-t0)/1000;if(el<1)return;const fps=n/el;t0=now;n=0;slow=fps<12?slow+1:0;
-  if(slow>=3){U.lowFx=true;R.shadowMap.enabled=false;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});try{console.info("LevelUp: low-FPS mode (shadows off)")}catch(_){}}})}
+{let t0=0,n=0,slow=0,stage=0;U.lowFx=false;U.lowGfx=false;
+ const shadows=on=>{R.shadowMap.enabled=on;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})};
+ const pr=()=>Math.min(U.lowGfx||stage>=2?1:2,devicePixelRatio||1);
+ /* U.gfx(low): the "Low graphics" setting (Settings in the main menu). Low = no shadows + 1x pixel ratio. Turning it off restores full quality. */
+ U.gfx=function(low){low=!!low;if(low===U.lowGfx)return;U.lowGfx=low;if(low){if(!U.lowFx){U.lowFx=true;shadows(false)}}else{stage=0;slow=0;t0=0;U.lowFx=false;shadows(true)}R.setPixelRatio(pr())};
+ addEventListener("message",e=>{const d=e.data;if(d&&(d.lv3d==="name"||d.lv3d==="look")&&d.lowgfx!==undefined)U.gfx(d.lowgfx)});
+ U.anims.push(()=>{if(U.lowGfx||stage>=2||document.hidden)return;const now=performance.now();if(!t0){t0=now;n=0;return}n++;const el=(now-t0)/1000;if(el<1)return;const fps=n/el;t0=now;n=0;slow=fps<12?slow+1:0;
+  if(slow>=3){slow=0;stage++;if(stage===1){U.lowFx=true;shadows(false);try{console.info("LevelUp: low-FPS mode (shadows off)")}catch(_){}}
+   else{R.setPixelRatio(pr());try{console.info("LevelUp: low-FPS mode 2 (1x pixels)")}catch(_){}}}})}
