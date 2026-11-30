@@ -27,7 +27,7 @@ function loadModel(i){if(cache.has(i))return cache.get(i);const T=THREE;
   const mix=new T.AnimationMixer(m),acts={};gl.animations.forEach(a=>{acts[a.name.toLowerCase()]={a:mix.clipAction(a),dur:a.duration}});
   const idle=acts.idle||acts[Object.keys(acts)[0]];if(idle){idle.a.play();mix.setTime(0)}m.updateMatrixWorld(true);
   const bb=new T.Box3().setFromObject(m,true),h=(bb.max.y-bb.min.y)||1.8,s=H/h;const wrap=new T.Group();m.scale.setScalar(s);m.position.y=-bb.min.y*s;wrap.add(m);
-  ST.state.loads++;const o={i,g:wrap,mix,acts,idle,yaw:0,walk:false,wave:0,url:URLS[i]};if(window.HOODIE){HOODIE.attach(wrap,i);HOODIE.set(wrap,ST.state.hoodie)}done.set(i,o);ok(o)},no))).catch(e=>{cache.delete(i);throw e});
+  ST.state.loads++;const o={i,g:wrap,mix,acts,idle,yaw:0,walk:false,wave:0,url:URLS[i]};if(window.HOODIE){HOODIE.attach(wrap,i);HOODIE.set(wrap,ST.state.hoodie);if(i===8)HOODIE.headphones(wrap)}done.set(i,o);ok(o)},no))).catch(e=>{cache.delete(i);throw e});
  cache.set(i,p);return p}
 function sync(){const sp=document.querySelector('[data-act="c3spin"]'),wk=document.querySelector('[data-act="c3walk"]');if(sp)sp.setAttribute("aria-pressed",!!spin);if(wk)wk.setAttribute("aria-pressed",!!(cur&&cur.walk));const l=document.getElementById("cPrevLab");if(l)l.textContent=(cur&&cur.walk?"Walking · ":"")+(spin?"Turning slowly · drag to spin":"Drag to spin")}
 function crossTo(o,name){const to=o.acts[name]||o.idle;if(!to||o.now===to)return;const from=o.now||o.idle;to.a.reset().play();to.a.setEffectiveWeight(1);if(from&&from!==to){from.a.crossFadeTo(to.a,.25,false)}o.now=to;ST.state.anim=name}

@@ -502,7 +502,7 @@ const _gameCam=gameCam;gameCam=function(dt){const b=W2.boss;if(b&&AREA==="roofto
 const _blk2=BLOCKIN;BLOCKIN=()=>_blk2()||!!W2.boss;
 const _int2=interactions;interactions=function(){if(W2.boss)return [];let L=_int2();if(AREA==="rooftop"&&!QG&&Math.hypot(P.x-RF.cx,P.z-(BZ-2.6))<3.2){L=L.filter(d=>d.type!=="talk");L.unshift({type:"boss",x:RF.cx,z:BZ-2.6,r:3.2,label:"Press E — wake the 👾 Number Muncher (BOSS)!"})}return L};
 const _try2=tryDoor;tryDoor=function(){if(W2.boss)return;if(nearDoor&&nearDoor.type==="boss")return bossStart();_try2()};
-function camHide(){const th=ACT.theo&&ACT.theo.g;if(th){const near=Math.hypot(cam.position.x-TH.x,cam.position.y-(TH.fy||0)-1.2,cam.position.z-TH.z)<1.4;th.visible=!near}const bz=!!(QG||W2.boss||W2.blaster||W2.ui);if(bz!==W2.busy){W2.busy=bz;try{parent.postMessage({lv3d:"busy",on:bz},"*")}catch(_){}}}
+function camHide(){const th=ACT.theo&&ACT.theo.g;if(th){const near=Math.hypot(cam.position.x-TH.x,cam.position.y-(TH.fy||0)-1.2,cam.position.z-TH.z)<1.4;/* ...but never while Theo himself is being filmed in a scene close-up */const film=window.CINEMA&&CINEMA.cur&&CINEMA.cur.npc==="theo";th.visible=film||!near}const bz=!!(QG||W2.boss||W2.blaster||W2.ui);if(bz!==W2.busy){W2.busy=bz;try{parent.postMessage({lv3d:"busy",on:bz},"*")}catch(_){}}}
 const _ug2=updateGame;updateGame=function(dt,now){_ug2(dt,now);camHide();updateBoss(dt,now);if(QG)powerBadge();if(QG&&QG.phase==="ask"&&!QG.pwrDone){QG.pwrDone=true;powerAsk(QG)}if(W2.boss)TC.style.visibility="hidden";if(W2.aura&&W2.aura.parent&&STREAK<7)legendGlow()};
 const _ok2=window.OVERLAY_KEYS;window.OVERLAY_KEYS=e=>{if(W2.boss){if(e.key==="Escape")bossEnd(false,true);const n=+e.key;if(n>=1&&n<=4&&W2.boss.phase==="fight"){const bt=BCD.querySelectorAll("[data-v]")[n-1];if(bt&&!bt.disabled)bossAnswer(+bt.dataset.v,bt)}return true}return _ok2(e)};
 Object.assign(window,{bossProblem,stepChoices,bossStart,bossAnswer,bossEnd,BOSS,PWR,powerAfter});
@@ -660,7 +660,7 @@ const _ug13=updateGame;updateGame=function(dt,now){_ug13(dt,now);
 /* 14. MS. OKAFOR'S DESK: items can be picked up, but you never touch a teacher's desk. Put it back within 4 s = no penalty; keep it longer = -10 XP. */
 const DESKI=[];{const g=ROOMS.school.g;[["mug",0xffffff,-1.1,new T.CylinderGeometry(.09,.08,.18,14)],["apple",0xd92b2b,-.5,new T.SphereGeometry(.09,12,10)],["stapler",0x222222,.9,new T.BoxGeometry(.32,.08,.1)],["grade book",0x3d7be0,1.4,new T.BoxGeometry(.4,.05,.3)]].forEach(([n,c,x,geo])=>{const m=new T.Mesh(geo,M(c));m.position.set(x,1.06,-5.2);g.add(m);DESKI.push({n,m,home:m.position.clone()})})}
 let DH=null;const dskD=()=>Math.hypot(P.x,P.z-(ROOMS.school.cz-5.2));
-function deskE(){if(DH){if(dskD()<2.4){DH.it.m.position.copy(DH.it.home);if(!DH.pen){okaforSays("Thank you. Good choice.");}else okaforSays("Thank you... next time, don't touch.");DH=null}else say("✋","Put it back on Ms. Okafor's desk!",P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}return}
+function deskE(){if(DH){if(dskD()<2.4){DH.it.m.position.copy(DH.it.home);try{ACTING.mood("okafor","")}catch(_){}if(!DH.pen){okaforSays("Thank you. Good choice.");}else okaforSays("Thank you... next time, don't touch.");DH=null}else say("✋","Put it back on Ms. Okafor's desk!",P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}return}
   let b=null,bd=1.6;for(const it of DESKI){const d=Math.hypot(P.x-it.home.x,P.z-(it.home.z+ROOMS.school.cz));if(d<bd){bd=d;b=it}}if(b){DH={it:b,t:performance.now(),pen:false};okaforSays("Please put that back.")}}
 const _int14=interactions;interactions=function(){const L=_int14();if(AREA!=="school"||QG)return L;
   if(DH)return [{type:"deskitem",x:P.x,z:P.z,r:9,label:"Press E to put Ms. Okafor's "+DH.it.n+" back"}].concat(L);
@@ -668,7 +668,7 @@ const _int14=interactions;interactions=function(){const L=_int14();if(AREA!=="sc
 const _try14=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="deskitem")return deskE();_try14()};
 const _ug14=updateGame;updateGame=function(dt,now){_ug14(dt,now);if(!DH)return;
   if(AREA!=="school"){DH.it.m.position.copy(DH.it.home);if(!DH.pen)xpMsg("🚫 You walked off with a teacher's things! -10 XP",-10);DH=null;return}
-  DH.it.m.position.set(P.x+.35,P.fy+1.1,P.z-ROOMS.school.cz);if(!DH.pen&&now-DH.t>4000){DH.pen=true;okaforSays("Are you serious?",true);xpMsg("🚫 Never take things from a teacher's desk! -10 XP",-10)}};
+  DH.it.m.position.set(P.x+.35,P.fy+1.1,P.z-ROOMS.school.cz);if(!DH.pen&&now-DH.t>4000){DH.pen=true;okaforSays("Are you serious?",true);try{ACTING.mood("okafor","upset",9000)}catch(_){}xpMsg("🚫 Never take things from a teacher's desk! -10 XP",-10)}};
 /* 15. MORE INTERACTIVES across the Universe.
    CARRY: pick up with E, bring to the right spot, E again. TAP: press E for a reaction (some pay a one-time XP find). */
 const CARRY=[],TAPS=[];let CH=null;const ONCE=new Set(JSON.parse(localStorage.getItem("lu3d_once")||"[]"));
@@ -730,7 +730,11 @@ function nearTap(){let b=null,bd=9;for(const t of TAPS){if(t.area!==AREA)continu
 const _int15=interactions;interactions=function(){const L=_int15();if(QG||HELD||DH)return L;
   if(CH)return [{type:"carry",x:P.x,z:P.z,r:9,label:atTarget(CH)?"Press E to put the "+CH.name+" in the "+CH.tlabel:"Carrying a "+CH.name+" — find the "+CH.tlabel+" (E to set it down)"}].concat(L);
   // Don't let street/room props (mailbox, litter, cabinets) steal E from Brock, NPCs, or doors already in range.
-  if(L.some(d=>d.type==="brock"||d.type==="talk"||d.type==="game"||d.type==="station"||d.type==="door"||d.type==="boss"))return L;
+  /* ...but only when that NPC/door is really in range AND closer than the object: Theo follows the player everywhere, so a blanket rule hid every prop prompt. */
+  const near=d=>Math.hypot(d.x-P.x,d.z-P.z);const inR=L.filter(d=>near(d)<d.r);if(inR.some(d=>d.type==="door"||d.type==="boss"||d.type==="brock"))return L;/* doors, the boss and Brock always keep E */
+  const blk=inR.filter(d=>d.type==="talk"||d.type==="game"||d.type==="skill"||d.type==="station").reduce((m,d)=>Math.min(m,near(d)),1e9);
+  const objD=(()=>{const c=nearCarry();if(c){const p=c.m.position;return Math.hypot(P.x-(c.R.cx+p.x),P.z-(c.R.cz+p.z))}const t=nearTap();return t?Math.hypot(P.x-t.x,P.z-t.z):1e9})();
+  if(blk<=objD)return L;
   const c=nearCarry();if(c)return [{type:"carry",c,x:P.x,z:P.z,r:9,label:"Press E to pick up the "+c.name}].concat(L);
   const t=nearTap();if(t)return [{type:"tap",t,x:P.x,z:P.z,r:9,label:t.label}].concat(L);return L};
 const _try15=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="tap")return d.t.fn();
@@ -1943,5 +1947,12 @@ function binLid(g,x,z,col,label,area,what){const grp=new T.Group();grp.position.
  kit.build(S,{name:"u_clothing_doors"})}
 /* perf: adaptive quality. Soft shadows are the single biggest per-frame cost on software GL / low-end phones (measured 2.75 -> 5.75 fps
    on the street with shadows off). If the game runs under ~12 fps for 3 s, shadows switch off once (everything else stays). Uses wall-clock time: the frame dt is capped at 50 ms. */
-{let t0=0,n=0,slow=0;U.lowFx=false;U.anims.push(()=>{if(U.lowFx||document.hidden)return;const now=performance.now();if(!t0){t0=now;n=0;return}n++;const el=(now-t0)/1000;if(el<1)return;const fps=n/el;t0=now;n=0;slow=fps<12?slow+1:0;
-  if(slow>=3){U.lowFx=true;R.shadowMap.enabled=false;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});try{console.info("LevelUp: low-FPS mode (shadows off)")}catch(_){}}})}
+{let t0=0,n=0,slow=0,stage=0;U.lowFx=false;U.lowGfx=false;
+ const shadows=on=>{R.shadowMap.enabled=on;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})};
+ const pr=()=>Math.min(U.lowGfx||stage>=2?1:2,devicePixelRatio||1);
+ /* U.gfx(low): the "Low graphics" setting (Settings in the main menu). Low = no shadows + 1x pixel ratio. Turning it off restores full quality. */
+ U.gfx=function(low){low=!!low;if(low===U.lowGfx)return;U.lowGfx=low;if(low){if(!U.lowFx){U.lowFx=true;shadows(false)}}else{stage=0;slow=0;t0=0;U.lowFx=false;shadows(true)}R.setPixelRatio(pr())};
+ addEventListener("message",e=>{const d=e.data;if(d&&(d.lv3d==="name"||d.lv3d==="look")&&d.lowgfx!==undefined)U.gfx(d.lowgfx)});
+ U.anims.push(()=>{if(U.lowGfx||stage>=2||document.hidden)return;const now=performance.now();if(!t0){t0=now;n=0;return}n++;const el=(now-t0)/1000;if(el<1)return;const fps=n/el;t0=now;n=0;slow=fps<12?slow+1:0;
+  if(slow>=3){slow=0;stage++;if(stage===1){U.lowFx=true;shadows(false);try{console.info("LevelUp: low-FPS mode (shadows off)")}catch(_){}}
+   else{R.setPixelRatio(pr());try{console.info("LevelUp: low-FPS mode 2 (1x pixels)")}catch(_){}}}})}
