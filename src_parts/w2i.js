@@ -126,7 +126,8 @@ const _int15=interactions;interactions=function(){const L=_int15();if(QG||HELD||
   if(CH)return [{type:"carry",x:P.x,z:P.z,r:9,label:atTarget(CH)?"Press E to put the "+CH.name+" in the "+CH.tlabel:"Carrying a "+CH.name+" — find the "+CH.tlabel+" (E to set it down)"}].concat(L);
   // Don't let street/room props (mailbox, litter, cabinets) steal E from Brock, NPCs, or doors already in range.
   /* ...but only when that NPC/door is really in range AND closer than the object: Theo follows the player everywhere, so a blanket rule hid every prop prompt. */
-  const near=d=>Math.hypot(d.x-P.x,d.z-P.z),blk=L.filter(d=>(d.type==="brock"||d.type==="talk"||d.type==="game"||d.type==="skill"||d.type==="station"||d.type==="door"||d.type==="boss")&&near(d)<d.r).reduce((m,d)=>Math.min(m,near(d)),1e9);
+  const near=d=>Math.hypot(d.x-P.x,d.z-P.z);const inR=L.filter(d=>near(d)<d.r);if(inR.some(d=>d.type==="door"||d.type==="boss"||d.type==="brock"))return L;/* doors, the boss and Brock always keep E */
+  const blk=inR.filter(d=>d.type==="talk"||d.type==="game"||d.type==="skill"||d.type==="station").reduce((m,d)=>Math.min(m,near(d)),1e9);
   const objD=(()=>{const c=nearCarry();if(c){const p=c.m.position;return Math.hypot(P.x-(c.R.cx+p.x),P.z-(c.R.cz+p.z))}const t=nearTap();return t?Math.hypot(P.x-t.x,P.z-t.z):1e9})();
   if(blk<=objD)return L;
   const c=nearCarry();if(c)return [{type:"carry",c,x:P.x,z:P.z,r:9,label:"Press E to pick up the "+c.name}].concat(L);
