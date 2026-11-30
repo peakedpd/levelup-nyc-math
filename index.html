@@ -900,8 +900,10 @@ function openApt(){BANNER=null;
 
 /* ---------- missions ---------- */
 let M=null;
-function startMission(id){
+function startMission(id,seen){
   const def=MISSIONS[id-1],sv=S.missions[id]||{},pr=sv.progress;
+  /* watch first: a brand-new mission opens with its video lesson (videos.js) */
+  if(!seen&&!pr&&!sv.done&&window.LUVID&&LUVID.mission(id,()=>startMission(id,true)))return;
   M={id,def,idx:pr?pr.idx:0,res:pr?pr.res.slice():[],tries:0,hintN:0,ans:false,fin:false};
   closeModal();setScreen("mission");renderItem(true);
 }
@@ -1399,6 +1401,6 @@ setInterval(mapEvent,38000);
   v2init();CR=Object.assign({},S.avatar);
 })();
 </script>
-<script src="charsel3d.js"></script><script src="learn_core.js"></script><script src="learn_assess.js"></script><script src="learn_mastery.js"></script><script src="learn_ui.js"></script><script src="learn_diag.js"></script><script src="learn_depth.js"></script><script src="learn_depth_ui.js"></script><script src="learn_classroom.js"></script><script src="learn_reteach.js"></script><script src="learn_classroom_ui.js"></script><script src="learn_challenge.js"></script><script src="learn_challenge_ui.js"></script>
+<script src="charsel3d.js"></script><script src="learn_core.js"></script><script src="videos.js"></script><script src="learn_assess.js"></script><script src="learn_mastery.js"></script><script src="learn_ui.js"></script><script src="learn_diag.js"></script><script src="learn_depth.js"></script><script src="learn_depth_ui.js"></script><script src="learn_classroom.js"></script><script src="learn_reteach.js"></script><script src="learn_classroom_ui.js"></script><script src="learn_challenge.js"></script><script src="learn_challenge_ui.js"></script>
 </body>
 </html>
