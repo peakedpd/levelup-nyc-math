@@ -7,7 +7,7 @@ def L(text, at=0.0, color="navy", size=38): return (text, at, color, size)
 LESSONS = [
  {"id": 1, "slug": "times_as_many", "title": "Times As Many", "std": "4.OA.A.1–2 · Multiplicative comparison", "scenes": [
   {"type": "title", "title": "Times As Many", "std": "4.OA.A.1–2 · Multiplicative comparison",
-   "say": "Hi friends! I'm Ms. Okafor. Today we're learning what times as many means."},
+   "say": "Today we're learning what times as many means."},
   {"type": "groups", "head": "Kai has 3 marbles", "n": 1, "k": 3, "p0": .3, "cap": ("3 marbles", .7, "purple"),
    "say": "Kai has 3 marbles. Let's count them. One, two, three."},
   {"type": "groups", "head": "Theo has 4 times as many", "n": 4, "k": 3, "p0": .3, "dp": .13, "cap": ("4 groups, 3 in each group", .85, "purple"),
