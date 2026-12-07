@@ -8,7 +8,7 @@ Ms. Okafor's teaching videos for the 10 major Grade 4 math concepts in Level Up 
 
 | # | File | Standard | Length | Skill (My Path) | Story mission |
 |---|---|---|---|---|---|
-| 1 | `01_times_as_many.mp4` | 4.OA.A.1–2 | 81 s | groups (2nd video) | 3 School Supply Store |
+| 1 | `01_times_as_many.mp4` | 4.OA.A.1–2 | 78 s | groups (2nd video) | 3 School Supply Store |
 | 2 | `02_equal_groups_and_arrays.mp4` | 4.OA.A.1 | 79 s | groups | 1 Equal Groups, 2 Array Alley |
 | 3 | `03_place_value.mp4` | 4.NBT.A.1–2 | 103 s | placevalue | |
 | 4 | `04_rounding.mp4` | 4.NBT.A.3 | 104 s | rounding | |

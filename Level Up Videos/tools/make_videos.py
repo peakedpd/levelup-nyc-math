@@ -83,7 +83,7 @@ def v_groups(d, v, p, t):
         gx = x0 + g * (gw + 14); hl = v.get("count") and p >= at + .02
         d.rounded_rectangle([gx, 190, gx + gw, 190 + 60 + rows * (r * 2 + 10)], 18, fill=(255, 240, 170) if hl else WHITE, outline=NAVY, width=4)
         for i in range(k_):
-            dot(d, gx + gw // 2 - (per - 1) * (r + 4) + (i % per) * (r * 2 + 8), 230 + (i // per) * (r * 2 + 10), r, MC[(g + i) % 6] if not v.get("one") else MC[g % 6])
+            dot(d, gx + gw // 2 - (per - 1) * (r + 4) + (i % per) * (r * 2 + 8), 230 + (i // per) * (r * 2 + 10), r, MC[i % 6] if not v.get("one") else MC[g % 6])
         if v.get("count"): ctext(d, (gx + gw // 2, 190 + 60 + rows * (r * 2 + 10) + 34), str(k_ * (g + 1)), F(36), PINK)
     caption_line(d, v, p)
 
