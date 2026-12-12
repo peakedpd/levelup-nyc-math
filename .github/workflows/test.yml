@@ -39,6 +39,8 @@ jobs:
         run: node tools/verify_cabinets.js
       - name: Universe math moments (13 generators x 3000 seeds, independent key)
         run: node tools/verify_universe.js
+      - name: Ms. Okafor lessons (every problem kind in the game maps to a lesson; every lesson video + poster exists)
+        run: node tools/verify_lessons.js
       - name: Shipped build consistency
         run: node tools/check_dist.js
   e2e-core:
@@ -130,6 +132,10 @@ jobs:
         run: TAG=ci_classroom HOOK=./p13classroom.js node test/play.js
       - name: Classroom 3D on a phone (390x844, touch)
         run: TAG=ci_classroom_phone W=390 H=844 TOUCH=1 HOOK=./p13classroom.js node test/play.js
+      - name: Lesson TV + lesson buttons e2e (3D TV in the classroom plays a lesson on its screen, walking stops it; Lesson button on a cabinet, math moment and My Path question)
+        run: TAG=ci_lessons HOOK=./p18lessons.js node test/play.js
+      - name: Lesson TV + lesson buttons on a phone (390x844, touch)
+        run: TAG=ci_lessons_phone W=390 H=844 TOUCH=1 HOOK=./p18lessons.js node test/play.js
       - name: Meshy 3D props e2e (30 hero props load in street, arcade, school, hallway, lobby, gym, cafeteria, clothing, apartment; on the floor; every prop interactive; math moments answer-checked)
         run: TAG=ci_props HOOK=./p16props.js node test/play.js
       - uses: actions/upload-artifact@v4
