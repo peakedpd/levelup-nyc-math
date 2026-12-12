@@ -4,7 +4,8 @@ import json, os, re, sys, hashlib, subprocess, tempfile
 import soundfile as sf
 from kokoro_onnx import Kokoro
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-K = Kokoro('/workspace/tts/kokoro-v1.0.onnx', '/workspace/tts/voices-v1.0.bin')
+KD = os.environ.get('LU_KOKORO', '/workspace/tts')
+K = Kokoro(os.path.join(KD, 'kokoro-v1.0.onnx'), os.path.join(KD, 'voices-v1.0.bin'))
 # voice casting: kokoro voice, language, speed, pitch factor (formant+pitch shift), loudness target (LUFS), extra ffmpeg filter
 CAST = {
  'okafor': dict(v='af_heart', lang='en-us', speed=.93, pitch=.97, lufs=-16, fx=''),
