@@ -165,6 +165,10 @@ jobs:
         run: TAG=ci_charsel node test/p17charsel.js
       - name: Character select on a phone (390x844, touch)
         run: TAG=ci_charsel_phone W=390 H=844 TOUCH=1 node test/p17charsel.js
+      - name: Gallery 3D characters e2e (all 18 game models as 3D thumbnails, live GLB viewer for Theo, Marcia, Okafor, Mr. Sal, Brock, Arcade Worker, character select still live after)
+        run: TAG=ci_gallery3d node test/p18gallery3d.js
+      - name: Gallery 3D characters on a phone (390x844, touch)
+        run: TAG=ci_gallery3d_phone W=390 H=844 TOUCH=1 node test/p18gallery3d.js
       - name: Street 3D environment e2e (24 buildings with real 3D windows and fire escapes, no painted upper floors, ladder, look-up windows math moment, trash-can peek camera)
         run: TAG=ci_env_street HOOK=./p15env.js node test/play.js
       - name: Street 3D environment on a phone (390x844, touch)
