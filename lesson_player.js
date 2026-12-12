@@ -42,6 +42,10 @@ const css=document.createElement("style");css.textContent=`
 @media (max-width:520px){#luPlayer .hd h2{font-size:16px}#luPlayer .list{grid-template-columns:1fr 1fr}}`;
 document.head.appendChild(css);
 const EL=document.createElement("div");EL.id="luPlayer";EL.setAttribute("role","dialog");EL.setAttribute("aria-modal","true");EL.setAttribute("aria-label","Ms. Okafor's video lessons");
+/* ghost-tap guard: on phones the tap that opens the player (E button, a 🎬 button) is followed by a click on whatever now sits
+   under the finger, which picked a random lesson. Ignore pointer clicks whose press started before the player opened. */
+let openAt=0,downAt=0;EL.addEventListener("pointerdown",()=>{downAt=performance.now()},true);
+EL.addEventListener("click",e=>{if(e.detail!==0&&downAt<openAt){e.stopPropagation();e.preventDefault()}},true);
 const mount=()=>{if(!EL.parentNode)document.body.appendChild(EL)};if(document.body)mount();else addEventListener("DOMContentLoaded",mount);
 const st={open:false,n:0,o:null,vd:null};
 const ft=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
@@ -52,7 +56,7 @@ function open(n,o){const v=LL.V[n];if(!v)return false;mount();stopVid();o=o||{};
    <video playsinline preload="auto" src="${LL.url(n)}" poster="${LL.poster(n)}"></video>
    <div class="bar"><button data-p="pp" aria-label="Play or pause">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Video position"><span class="tm">0:00 / 0:00</span><button data-p="fs" aria-label="Full screen">⛶</button></div>
    <div class="tip">Pause at “Your turn” and try it, then press ✕ to go back${o.from?" to "+esc(o.from):""}.</div></div>`;
-  EL.classList.add("open");
+  EL.classList.add("open");openAt=performance.now();
   const vd=EL.querySelector("video"),pp=EL.querySelector("[data-p=pp]"),sk=EL.querySelector("input"),tt=EL.querySelector(".tm");st.vd=vd;
   const tick=()=>{tt.textContent=ft(vd.currentTime)+" / "+ft(vd.duration);if(vd.duration&&!sk.matches(":active"))sk.value=Math.round(1000*vd.currentTime/vd.duration);pp.textContent=vd.paused?"▶":"❚❚"};
   ["timeupdate","play","pause","loadedmetadata"].forEach(e=>vd.addEventListener(e,tick));
@@ -68,7 +72,7 @@ function pick(o){mount();stopVid();o=o||{};st.open=true;st.o=o;const s=seen();
   EL.innerHTML=`<div class="lp"><div class="hd"><h2>🎬 Ms. Okafor's video lessons</h2><button class="gold" data-p="x" aria-label="Close the lesson list">✕ ${esc(o.backLabel||"Back")}</button></div>
    <div class="tip">${LL.count} lessons, one for every kind of problem in LevelUp. Tap one to watch.</div>
    <div class="list">${LL.V.slice(1).map((v,i)=>{const n=i+1,r=s[n]||{};return `<button class="card" data-n="${n}"><img src="${LL.poster(n)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>${r.done?"✅ ":r.w?"▶️ ":""}${n}. ${esc(v.t)}<small>${esc(v.std)}${r.done?" · watched":r.w?" · started":""}</small></span></button>`}).join("")}</div></div>`;
-  EL.classList.add("open");EL.querySelector("[data-p=x]").onclick=close;
+  EL.classList.add("open");openAt=performance.now();EL.querySelector("[data-p=x]").onclick=close;
   EL.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(o.onPick){const keep=o.onPick(n);if(keep===false)return}open(n,{onClose:o.onClose,backLabel:o.backLabel,from:o.from})});
   setTimeout(()=>{try{EL.querySelector("[data-n]").focus()}catch(_){}},30);return true}
 /* keyboard: swallow everything while open so the game behind does not move or answer */
