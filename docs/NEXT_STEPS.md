@@ -20,6 +20,7 @@
 2. **Teaching videos: done for all 15 kinds of problems (Dec 12).** Files and the mapping are in `Level Up Videos/README.md`; the game hookup is `videos.js` (`LUVID`): "watch first" before a skill lesson or story mission, reteach after a practice set of 2 or fewer out of 5, and a library in My Path. Left to do:
    - **AI intro clips: retired (Dec 12).** John asked that Ms. Okafor always sound the same, so video 1 no longer opens with the Higgsfield clip (it had its own voice). Don't add clips unless their audio is her Kokoro voice.
    - The voice is Kokoro (af_heart), the same voice Ms. Okafor has in the game.
+   - Ms. Okafor has one voice everywhere (Dec 12): recorded lines in `voice/okafor/`, the 15 lessons, and her changing challenge lines made live in the browser by `okafor_voice.js` (same Kokoro af_heart casting; one-time ~90 MB model download from Hugging Face, cached). Test: `test/p19okvoice.js` (stub) and the `e2e-okvoice-real` CI job (real model).
    - No closed-caption track (captions are burned into the picture). No Spanish version.
    - The automatic "watch first" is off under `navigator.webdriver` unless `window.__vidTest` is set, so there is no CI browser test for it yet.
 3. **Rooftop**: on hold by John's choice.
