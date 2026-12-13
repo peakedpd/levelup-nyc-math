@@ -33,7 +33,7 @@ function clean(t){t=String(t||"");
   return t.replace(/\s+/g," ").trim()}
 function warm(){if(ready)return ready;if(!window.WebAssembly){st="failed";err="no WebAssembly";return ready=Promise.resolve(false)}
   /* automated test browsers keep the old behaviour (no 90 MB download, no CPU load) unless a test asks for her live voice */
-  if(navigator.webdriver&&!OKVOICE._engine&&!window.OKVOICE_FORCE){st="failed";err="test browser";return ready=Promise.resolve(false)}
+  if(navigator.webdriver&&!OKVOICE._engine&&!window.OKVOICE_FORCE){st="off";err="test browser";return Promise.resolve(false)}/* not kept: a test can still turn it on later */
   st="loading";
   ready=(OKVOICE._engine?Promise.resolve(OKVOICE._engine):import(new URL("vendor/kokoro.web.js",location.href).href).then(m=>m.KokoroTTS.from_pretrained(MODEL,{dtype:"q8",device:"wasm"})))
     .then(e=>{tts=e;st="ready";return true}).catch(e=>{st="failed";err=String(e&&e.message||e);return false});
@@ -53,7 +53,7 @@ const sentences=t=>(t.match(/[^.!?]+[.!?]*/g)||[t]).map(s=>s.trim()).filter(Bool
 /* "audio" when she said it, "stopped" when cut off, "none" when her voice was not ready in time (show the text only),
    "fail" when her voice cannot load here (cine3d then uses the computer's voice) */
 async function say(text){const my=++tok;const t=clean(text);if(!t)return "none";
-  if(st==="idle")warm();if(st==="failed")return "fail";
+  if(st==="idle"||st==="off")warm();if(st==="failed"||st==="off")return "fail";
   if(st!=="ready"){const ok=await Promise.race([ready,new Promise(r=>setTimeout(()=>r("wait"),WAIT_MS))]);if(my!==tok)return "stopped";if(ok===false)return "fail";if(ok==="wait")return "none"}
   try{const parts=sentences(t);let next=make(parts[0]);
     for(let i=0;i<parts.length;i++){const b=await next;if(my!==tok)return "stopped";if(i+1<parts.length)next=make(parts[i+1]);if(!(await playBuf(b,my)))return "stopped"}
