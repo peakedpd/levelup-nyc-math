@@ -39,6 +39,8 @@ jobs:
         run: node tools/verify_cabinets.js
       - name: Universe math moments (13 generators x 3000 seeds, independent key)
         run: node tools/verify_universe.js
+      - name: Ms. Okafor lessons (every problem kind in the game maps to a lesson; every lesson video + poster exists)
+        run: node tools/verify_lessons.js
       - name: Shipped build consistency
         run: node tools/check_dist.js
   e2e-core:
@@ -130,11 +132,44 @@ jobs:
         run: TAG=ci_classroom HOOK=./p13classroom.js node test/play.js
       - name: Classroom 3D on a phone (390x844, touch)
         run: TAG=ci_classroom_phone W=390 H=844 TOUCH=1 HOOK=./p13classroom.js node test/play.js
+      - name: Lesson TV + lesson buttons e2e (3D TV in the classroom plays a lesson on its screen, walking stops it; Lesson button on a cabinet, math moment and My Path question)
+        run: TAG=ci_lessons HOOK=./p18lessons.js node test/play.js
+      - name: Lesson TV + lesson buttons on a phone (390x844, touch)
+        run: TAG=ci_lessons_phone W=390 H=844 TOUCH=1 HOOK=./p18lessons.js node test/play.js
+      - name: Ms. Okafor's live voice e2e (her changing challenge lines are made in her own voice, never the computer voice; casting, cache, stop, recorded lines untouched)
+        run: TAG=ci_okvoice HOOK=./p19okvoice.js node test/play.js
       - name: Meshy 3D props e2e (30 hero props load in street, arcade, school, hallway, lobby, gym, cafeteria, clothing, apartment; on the floor; every prop interactive; math moments answer-checked)
         run: TAG=ci_props HOOK=./p16props.js node test/play.js
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-world, path: shots/, retention-days: 7, if-no-files-found: ignore }
+  e2e-okvoice-real:
+    name: Ms. Okafor live voice, real model (downloads ~90 MB from Hugging Face)
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 25
+    continue-on-error: true
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.1
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8765/street3d.html && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Real Kokoro model in Chrome speaks a changing Ms. Okafor line
+        run: TAG=ci_okvoice_real REALVOICE=1 HOOK=./p19okvoice.js node test/play.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-okvoice, path: shots/, retention-days: 7, if-no-files-found: ignore }
   e2e-chars:
     name: Browser play-tests, characters and street
     runs-on: ubuntu-latest

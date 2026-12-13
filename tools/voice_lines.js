@@ -18,5 +18,7 @@ const st = fs.readFileSync(R('street3d.html'), 'utf8'); const im = st.match(/opt
 if (im) for (const m of im[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)) if (m[1]) for (const c of ['okafor', 'marcia', 'theo']) add(c, m[1]);
 // Brock: every trick taunt + redemption line
 for (const k in CH.TRICK) add('brock', CH.TRICK[k]); for (const t of CH.REDEEM) add('brock', t);
+// Ms. Okafor's "next mission" talk line, one per story mission (titles from index.html MISSIONS)
+{ const ix = fs.readFileSync(R('index.html'), 'utf8'); for (const m of ix.matchAll(/\{id:\d+,title:"([^"]+)",loc:/g)) add('okafor', 'Your next mission is ' + m[1] + '. You can do it!'); }
 const list = [...out.values()]; fs.writeFileSync(R('tools/voice_lines.json'), JSON.stringify(list, null, 1));
 const by = {}; list.forEach(l => by[l.c] = (by[l.c] || 0) + 1); console.log(JSON.stringify({ lines: list.length, by }));

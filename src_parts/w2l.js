@@ -52,8 +52,8 @@ function close(){if(!st.open)return;UI.style.display="none";st.open=false;st.pha
 function ask(){const c=st.c;st.it=CABQ.make(c.kind,getLv(c.kind));st.tries=0;st.phase="ask";
   UI.innerHTML=`<div class="cc">${header(c)}${c.wager?`<div class="fb">Bet: <b>${st.stake?st.stake+" XP":"practice (no bet)"}</b></div>`:`<div class="dots">${[...Array(ROUND)].map((_,k)=>`<i class="${k<st.log.length?(st.log[k]?"ok":"no"):k===st.i?"now":""}"></i>`).join("")}</div>`}
     <div class="q" id="cabq">${st.it.text}</div><div class="ch">${st.it.choices.map((v,k)=>`<button data-i="${k}" aria-label="Answer ${k+1}: ${v}"><small style="opacity:.6;font-size:13px">${k+1}</small> ${v}</button>`).join("")}</div>
-    <div class="fb" id="cabfb"></div><div id="cabhint"></div><div class="ft"><button class="x" data-x>✕ Close</button></div></div>`;
-  UI.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>answer(+b.dataset.i));UI.querySelector("[data-x]").onclick=close}
+    <div class="fb" id="cabfb"></div><div id="cabhint"></div><div class="ft">${window.LUPLAYER?LUPLAYER.button({kind:st.it.kind,std:st.it.std,text:st.it.text},"🎬 Lesson"):""}<button class="x" data-x>✕ Close</button></div></div>`;
+  UI.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>answer(+b.dataset.i));UI.querySelector("[data-x]").onclick=close;if(window.LUPLAYER)LUPLAYER.wire(UI,{from:"the game"})}
 function answer(k){if(st.phase!=="ask")return;const it=st.it,b=UI.querySelectorAll("[data-i]")[k];if(!b||b.disabled)return;const v=it.choices[k],ok=v===it.ans;st.tries++;
   const fb=UI.querySelector("#cabfb"),hint=UI.querySelector("#cabhint");
   if(st.c.wager)return settleClaw(ok,b);

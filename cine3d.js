@@ -26,8 +26,10 @@ let VCACHE=null;function sysVoice(g){try{const vs=speechSynthesis.getVoices().fi
   if(!VCACHE)VCACHE={f:vs.find(v=>FEM.test(v.name)&&!/male/i.test(v.name.replace(/female/i,"")))||vs[0],m:vs.find(v=>MAL.test(v.name)&&!/female/i.test(v.name))||vs[0]};return VCACHE[g]}catch(_){return null}}
 const ttsText=t=>String(t).replace(/×/g," times ").replace(/÷/g," divided by ").replace(/−/g," minus ").replace(/=/g," equals ").replace(/\bMs\./g,"Miz").replace(/\bMr\./g,"Mister").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/[“”"]/g,"");
 let AUD=null,VTOK=0;
-function stopVoice(){VTOK++;if(AUD){try{AUD.pause()}catch(_){}AUD=null}try{speechSynthesis.cancel()}catch(_){}}
-function tts(key,text,tok){return new Promise(res=>{let done=false;const fin=how=>{if(!done){done=true;res(how)}};
+function stopVoice(){VTOK++;if(window.OKVOICE)try{OKVOICE.stop()}catch(_){}if(AUD){try{AUD.pause()}catch(_){}AUD=null}try{speechSynthesis.cancel()}catch(_){}}
+/* Ms. Okafor's lines that change every time are made live in her own voice (okafor_voice.js); the computer's voice only if hers cannot load */
+function tts(key,text,tok){if(key==="okafor"&&window.OKVOICE)return OKVOICE.say(text).then(how=>how==="fail"&&tok===VTOK?sysTts(key,text,tok):how);return sysTts(key,text,tok)}
+function sysTts(key,text,tok){return new Promise(res=>{let done=false;const fin=how=>{if(!done){done=true;res(how)}};
   try{if(!window.speechSynthesis)return fin("none");const u=new SpeechSynthesisUtterance(ttsText(text)),p=TTSP[key]||TTSP.narrator,v=sysVoice(p.g);if(v)u.voice=v;u.pitch=Math.min(2,p.pitch);u.rate=p.rate;
     u.onend=()=>fin("tts");u.onerror=()=>fin("none");speechSynthesis.speak(u);setTimeout(()=>fin(tok===VTOK?"tts":"stopped"),String(text).length*85+2500)}catch(_){fin("none")}})}
 function findLine(key,text){const M=window.VOICE_MAN||{},n=voiceNorm(text);if(M[key]&&M[key][n])return{key,f:M[key][n]};for(const k in M)if(M[k][n])return{key:k,f:M[k][n]};return null}
