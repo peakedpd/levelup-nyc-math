@@ -63,6 +63,7 @@ LevelUp is growing into an "educational GTA": a bigger map, a story with mission
 - **Market Street**: walk off the east end of your block onto a second NYC block. It has traffic and a working crosswalk, pedestrians, Marcia's Deli, Toy Town, Theo's family food cart and the Block Party stage.
 - **Side jobs**: work the register at the deli, the food cart, Toy Town and Mr. Sal's clothing store. Ring up the order, then count back the change with bills and coins. Sale prices (½ and ¼ off) come in at Mr. Sal's. There are 6 levels per job. Pay is Block Bucks and XP. Answer key: `tools/verify_hustle.js`.
 - **Chapter 1, "Block Party"**: 8 missions with cutscenes to raise $60 for the DJ's new speaker. It ends with a word problem about the money jar and a party.
+- **Spend Block Bucks**: at the Pizza, Bakery and Sneakers shops you're the customer. You add up your own total and check your change.
 - **HUD**: minimap, mission marker, objective line, Block Bucks, Block Rep stars, and a 📱 phone (J) with missions, jobs and a wallet.
 - **Kid-safe rules**: jaywalking or opening a register that isn't yours costs XP and Rep. Cars always stop for you.
 

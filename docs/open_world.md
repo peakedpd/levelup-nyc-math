@@ -13,7 +13,7 @@ All of it lives in `city3d.js` (world, story, HUD) and `hustle_core.js` (the mat
 
 ### Market Street (a second block)
 - Walk off the east end of your block (under the red **MARKET ST →** arch) and you are on Market Street. Walk off its west end to go back. There is no loading screen. In code it is the area `market`, a 98 m × 38 m block at z = 1000 (`ROOMS.market`).
-- 16 buildings: Marcia's Deli, Toy Town, pizza, bakery, laundromat, sneakers, apartments. The storefronts are drawn until the Canva AI facades are added. To add them, put `tex/mk_<name>.webp` in place and list the name in `CANVA_FAC`.
+- 16 buildings: Marcia's Deli, Toy Town, pizza, bakery, laundromat, sneakers, apartments. The six shop facades are Canva AI art (`tex/mk_<name>.webp`, listed in `CANVA_FAC`). They are 512 px, made from Canva's preview; replace them with full-size downloads when possible.
 - Traffic (4 cars) with a real crosswalk signal (WALK / STOP, 16 s cycle). Cars stop at the line on WALK, and they always stop for a person in front of them.
 - Pedestrians are 4 hero models, loaded the first time you visit. They become customers.
 - Shopkeepers: Ms. Marcia runs the deli, the Arcade Worker runs Toy Town, and Theo's family runs the food cart. The Block Party stage is in a plaza on the north side. The east end is fenced off: "UPTOWN · OPENS IN CHAPTER 2".
@@ -45,6 +45,11 @@ All of it lives in `city3d.js` (world, story, HUD) and `hustle_core.js` (the mat
 
 Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face close-ups and voices. A yellow GTA-style mission marker (ring, beam and arrow) always shows the next place to go. If the target is in another area, it points to the way there.
 
+### Spending Block Bucks (you are the customer)
+- The Pizza, Bakery and Sneakers shops on Market Street sell things for Block Bucks.
+- Pick up to 3 items. Then you tell the cashier your total, and say how much change you should get back from the bill you pay with.
+- You can't spend more than you have: the store tells you what you can afford. What you buy shows in the phone under **My stuff**.
+
 ### HUD
 - A minimap that turns with the camera: roads, buildings, you, Theo, cars and the mission marker, with an arrow on the rim when the marker is off the map.
 - A Block Bucks + Block Rep chip, and the current objective line.
@@ -67,8 +72,8 @@ Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face clo
 
 | Next | What | Math |
 |---|---|---|
-| Canva storefronts | Six facades are generated (deli, Toy Town, pizza, bakery, laundromat, sneakers). They need John's OK to download through Chrome, then go in `tex/mk_*.webp`. | — |
-| Spend Block Bucks | Buy outfits, hoodies and room decorations for Theo's apartment, with a budget (the store checks your math) | 4.MD.A.2, 4.OA.A.3 |
+| Full-size Canva storefronts | The six facades are in at 512 px. Full-size files need a Canva login in Chrome (the connected Chrome isn't signed in to Canva). | — |
+| More to buy | Outfits, hoodies and room decorations for Theo's apartment (Pizza, Bakery and Sneakers shops are in) | 4.MD.A.2, 4.OA.A.3 |
 | Teacher Hub | Show side-job accuracy (totals, change, sales) per student next to the other evidence | — |
 | Chapter 2: The Big Game (Uptown) | Open the fenced east end: a ball field and a concession stand (change), ticket booth (multiplying rows of seats), groundskeeper (area and perimeter of the field), game schedule (elapsed time) | 4.MD.A.3, 4.MD.A.2, 4.NBT.B.5 |
 | Chapter 3: Grand Opening | Theo's family opens a restaurant: recipes (fractions), shopping list budget, opening hours | 4.NF.B.3–4, 4.MD.A.2 |

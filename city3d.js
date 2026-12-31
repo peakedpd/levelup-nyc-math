@@ -37,7 +37,7 @@ function drawnFacade(label,aw,glow){return ctex(512,512,(c,W,H)=>{c.fillStyle="#
   c.fillStyle="#fff";c.font="900 40px Trebuchet MS";c.textAlign="center";c.fillText(label,W/2,340);
   c.fillStyle=glow;c.fillRect(30,370,170,120);c.fillRect(W-200,370,170,120);c.fillStyle="#3b2d22";c.fillRect(W/2-45,372,90,140);c.fillStyle="#9fd3ff";c.fillRect(W/2-36,382,72,66)})}
 /* Canva AI storefronts that are in tex/ (mk_<name>.webp); any shop not listed uses the drawn storefront */
-const CANVA_FAC=[];
+const CANVA_FAC=["deli","toys","pizza","bakery","laundromat","sneakers"];
 const SHOPS={deli:["DELI","#c8102e","#ffe9b8"],toys:["TOY TOWN","#1f5fd0","#ffe27a"],pizza:["PIZZA","#1d8a3a","#ffb46a"],bakery:["BAKERY","#e46aa0","#ffe0ec"],laundromat:["LAUNDROMAT","#6a3fb0","#dff1ff"],sneakers:["SNEAKERS","#111","#ffffff"]};
 const brickM=mt(0x8d4b3b,{roughness:.95}),roofM=mt(0x4a3b44),stoneM=mt(0xd9cdb8,{roughness:.9}),ironM=mt(0x222222,{metalness:.5,roughness:.5});
 const FACM={};
@@ -74,6 +74,7 @@ function mBuilding(kind,x,side,up){const W=10,D=10,Hh=10;const g=new T.Group();c
 const SOUTH=[["apartment",-40,4],["bakery",-30,6],["deli",-20,3],["apartment",-10,8],["pizza",0,2],["laundromat",10,5],["toys",20,4],["apartment",30,7],["sneakers",40,3]];
 const NORTH=[["sneakers",-40,5],["apartment",-30,2],["laundromat",-20,7],["pizza",-10,4],["apartment",0,6],["bakery",10,3],["apartment",20,9]];
 SOUTH.forEach(([k,x,u])=>mBuilding(k,x,-1,u));NORTH.forEach(([k,x,u])=>mBuilding(k,x,1,u));
+/* corner buildings past both ends so the block never shows a gap */[[-50,-1,5],[-50,1,3],[50,-1,6],[50,1,4]].forEach(([x,sd,u])=>mBuilding("apartment",x,sd,u));
 /* the back wall of the plaza and the closed east end ("Uptown: Chapter 2") */
 box(G,20,4,.6,mt(0x7b4a3a),35,2,19.3);box(G,.6,4,10,mt(0x7b4a3a),25.3,2,14);box(G,.6,4,10,mt(0x7b4a3a),44.7,2,14);
 {const sk=TL.load("tex/skyline.webp");sk.colorSpace=T.SRGBColorSpace;sk.wrapS=T.RepeatWrapping;sk.repeat.x=-3;const cyl=new T.Mesh(new T.CylinderGeometry(95,95,60,48,1,true),new T.MeshBasicMaterial({map:sk,side:T.BackSide,fog:false,toneMapped:false}));cyl.position.y=24;G.add(cyl)}
@@ -321,10 +322,36 @@ function party(){ST.done=true;ST.m=7;save();hud();STAGE.spk.forEach(o=>o.visible
   talk("theo",["We did it! The new speaker is here!",heroL("Every shift, every customer, every penny counted."),"Look, everybody's coming! Even Brock!","Chapter 1 complete. You're officially a Market Street hero!"],()=>{toast("🏆 Chapter 1 complete: Block Party Hero","#ffd23f");try{confetti(P.x,P.fy+2,P.z)}catch(_){}})}
 CITY.party=party;
 
+
+/* ---------- 6. SPEND BLOCK BUCKS: be the customer (you add it up and check your own change) ---------- */
+const STORES={pizza:{name:"Pizza",icon:"🍕",x:0,z:-6.9,items:[["Cheese slice",275,"🍕"],["Pepperoni slice",325,"🍕"],["Garlic knots",190,"🧄"],["Soda",125,"🥤"]]},
+  bakery:{name:"Bakery",icon:"🧁",x:-30,z:-6.9,items:[["Cupcake",185,"🧁"],["Cookie",95,"🍪"],["Black-and-white cookie",240,"🍪"],["Hot cocoa",210,"☕"]]},
+  sneakers:{name:"Sneakers",icon:"👟",x:40,z:-6.9,items:[["Neon laces",350,"🎀"],["Sneaker keychain",425,"🔑"],["Poster of the block",600,"🖼️"],["Wristband",175,"⌚"]]}};
+function openStore(id){if(SH||CITY.ui)return;const st=STORES[id];let cart=[],step="pick",typed="",tries=0,paid=0,msg="";CITY.ui="store";HJ.style.display="flex";try{document.exitPointerLock()}catch(_){}
+  const tot=()=>cart.reduce((a,i)=>a+st.items[i][1],0);
+  const draw=()=>{let h=`<h3>${st.icon} ${esc(st.name)} — you're the customer</h3><div class="sub">You have ${H.money(ST.cash)} in Block Bucks. Pick up to 3 things, then pay.</div>`;
+    if(step==="pick"){h+=`<div class="tray" style="grid-template-columns:1fr 1fr">${st.items.map((it,i)=>`<button data-i="${i}">${it[2]} ${esc(it[0])}<br><b>${H.money(it[1])}</b></button>`).join("")}</div>
+      <div class="hand">${cart.length?cart.map((i,k)=>`<span data-k="${k}">${st.items[i][2]} ${esc(st.items[i][0])}</span>`).join(""):'<i style="opacity:.6">Nothing picked yet</i>'}</div>${msg?`<div class="hint">${msg}</div>`:""}
+      <div class="row"><button class="alt" data-a="x">Leave</button><button class="go" data-a="pay" ${cart.length?"":"disabled"}>Go pay ✔</button></div>`}
+    else{h+=`<div class="rc">${cart.map(i=>`<div><span>${esc(st.items[i][0])}</span><span>${H.money(st.items[i][1])}</span></div>`).join("")}${step==="change"?`<div style="border-top:2px solid #14123a;margin-top:4px;padding-top:4px"><b>TOTAL</b><b>${H.money(tot())}</b></div>`:""}</div>
+      <div class="q">${step==="total"?"The cashier waits: what's your total?":`You pay with ${H.money(paid)}. How much change should you get back?`}</div><div class="scr">$${esc(typed||"0")}</div>${msg?`<div class="hint">${msg}</div>`:""}
+      <div class="kp">${["7","8","9","⌫","4","5","6",".","1","2","3","0"].map(k=>`<button data-n="${k}">${k}</button>`).join("")}</div><div class="row"><button class="alt" data-a="x">Leave</button><button class="go" data-a="ok">Check ✔</button></div>`}
+    PN.innerHTML=h;PN.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{if(cart.length<3)cart.push(+b.dataset.i);msg="";draw()});PN.querySelectorAll(".hand [data-k]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.k,1);draw()});
+    PN.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=b.dataset.n;if(k==="⌫")typed=typed.slice(0,-1);else if(k==="."){if(!typed.includes("."))typed+=(typed?"":"0")+"."}else if(typed.length<7)typed+=k;draw()});
+    const on=(a,f)=>{const b=PN.querySelector(`[data-a=${a}]`);if(b)b.onclick=f};on("x",close);on("pay",()=>{if(tot()>ST.cash){msg=`That's ${H.money(tot())}, but you only have ${H.money(ST.cash)}. Put something back, or work a shift to earn more!`;draw();return}step="total";typed="";tries=0;msg="";draw()});on("ok",check)};
+  const close=()=>{HJ.style.display="none";CITY.ui=null};
+  const check=()=>{const v=H.parseMoney(typed),want=step==="total"?tot():paid-tot();tries++;CITY.log.push({ev:"buy",step,typed:v,want});
+    if(v===want){sfx("ding");if(tries===1)giveXP(4);if(step==="total"){paid=[100,500,1000,2000,5000].find(b=>b>tot())||Math.ceil((tot()+1)/1000)*1000;step="change";typed="";tries=0;msg="";draw()}
+      else{ST.cash-=tot();cart.forEach(i=>{const n=st.items[i][0];ST.bag=ST.bag||{};ST.bag[n]=(ST.bag[n]||0)+1});save();hud();sfx("cash");toast(`🛍️ Bought ${cart.length} thing${cart.length>1?"s":""} at ${st.name}!`);try{confetti(P.x,P.fy+1.6,P.z)}catch(_){}close()}}
+    else{sfx("buzz");typed="";msg=tries<2?(step==="total"?"Add the prices: dollars with dollars, cents with cents.":"Count up from "+H.money(tot())+" to "+H.money(paid)+"."):"It's "+H.money(want)+". Type "+H.money(want)+" to keep going.";draw()}};
+  draw()}
+CITY.openStore=openStore;CITY.STORES=STORES;
+
 /* ---------- interactions: walk-ups for the jobs, the arch, the stage, Theo's news ---------- */
 const _int=interactions;interactions=function(){const L=_int();if(QG||CITY.ui||SH)return L;const add=[];
   if(AREA==="market"){for(const j of ["deli","cart","toys"]){const p=spotPos(j);add.push({type:"city",x:p.x,z:p.z,r:2.1,label:unlocked(j)?JOBSPOT[j].label:"🔒 "+H.JOBS[j].name+" — keep going in the story",fn:()=>startShift(j)})}
     for(const k of ["deli","toys"]){const d=DESK[k];add.push({type:"city",x:d.x+1.4,z:MZ+d.z+1.1,r:1.2,label:"Press E — open the register",fn:()=>registerTouch(k)})}
+    for(const id in STORES){const t=STORES[id];add.push({type:"city",x:t.x,z:MZ+t.z+1.3,r:1.8,label:`Press E — shop at the ${t.name} with your Block Bucks ${t.icon}`,fn:()=>openStore(id)})}
     if(ST.m>=6)add.push({type:"city",x:STAGE.x,z:MZ+STAGE.z-3.6,r:2.6,label:ST.done?"Press E — dance at the Block Party 🎉":"Press E — count the money jar with Theo 🫙",fn:()=>ST.done?dance():talk("theo",["Let's count the jar! We need $60 for the speaker."],openJar)})}
   if(AREA==="clothing"&&(unlocked("clothes"))){const p=spotPos("clothes");add.push({type:"city",x:p.x,z:p.z,r:1.6,label:JOBSPOT.clothes.label,fn:()=>startShift("clothes")})}
   if(AREA==="street"&&ST.m===0&&Math.hypot(P.x-TH.x,P.z-TH.z)<3)add.push({type:"city",x:TH.x,z:TH.z,r:3,label:"Press E — Theo has big news! 📱",fn:newsScene});
@@ -340,7 +367,7 @@ function crossRules(dt,t){SIG.t+=dt;const cyc=SIG.t%16;const walk=cyc>10;if(walk
   const lx=P.x,lz=P.z-MZ,inRoad=Math.abs(lz)<3.7,onCross=Math.abs(lx+6)<1.9;
   for(const c of CARS){/* stop at the line on WALK, and always stop for a person ahead */const ahead=c.v>0?c.x+2.6:c.x-2.6,dir=Math.sign(c.v0),stopX=-6-dir*3.2;
     let want=c.v0;if(SIG.walk&&(dir>0?c.x<stopX&&ahead>stopX-1.2:c.x>stopX&&ahead<stopX+1.2))want=0;
-    const px=(P.x-c.x)*dir;if(Math.abs(lz-c.z)<1.6&&px>0&&px<6.5)want=0;
+    const px=(P.x-c.x)*dir;if(Math.abs(lz-c.z)<1.6&&px>-3&&px<6.5)want=0;
     c.v+=(want-c.v)*Math.min(1,dt*(want===0?6:1.5));c.x+=c.v*dt;if(c.x>62)c.x=-62;if(c.x<-62)c.x=62;c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.v0>0?0:Math.PI}
   if(inRoad&&P.onG){const jay=!onCross;const red=onCross&&!SIG.walk&&CARS.some(c=>Math.abs(c.x-P.x)<14);if((jay||red)&&t-lastJay>9000){lastJay=t;ST.strikes++;save();giveXP(-5);rep(-1,jay?"jaywalking":"crossing on STOP");sfx("whistle");pop("−5 XP","#ff6b3b");
       toast(jay?"🚸 Use the crosswalk! −5 XP":"✋ Wait for WALK! −5 XP","#ff9a6b");CITY.log.push({ev:"jay",jay})}}}
@@ -370,6 +397,7 @@ function phone(open){const show=open!=null?open:PH.style.display!=="block";PH.st
   PH.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>📱 Phone</b><button data-a="x">✕</button></div>
    <h4>Chapter 1 · Block Party</h4>${MISSIONS.map((m,i)=>`<div class="it ${i<ST.m||ST.done&&i<=ST.m?"done":i===ST.m?"now":""}">${i<ST.m||ST.done?"✅":i===ST.m?"▶":"🔒"} <b>${esc(m.title)}</b><br><span style="opacity:.8">${i<=ST.m?esc(m.obj):"???"}</span></div>`).join("")}
    <h4>Side jobs</h4>${Object.values(H.JOBS).map(j=>{const r=ST.jobs[j.id]||{};return `<div class="it">${j.icon} <b>${esc(j.name)}</b><br>${unlocked(j.id)?`Level ${jobLevel(j.id)} · ${r.shifts||0} shifts · best ${r.best||0}/5<br><button data-w="${j.id}">📍 Set waypoint</button>`:"🔒 Opens in the story"}</div>`}).join("")}
+   <h4>My stuff</h4><div class="it">${Object.keys(ST.bag||{}).length?Object.entries(ST.bag).map(([n,c])=>esc(n)+(c>1?" ×"+c:"")).join(", "):"Nothing yet. Spend Block Bucks at the Pizza, Bakery or Sneakers shops on Market Street."}</div>
    <h4>Wallet</h4><div class="it">💵 ${H.money(ST.cash)} Block Bucks · earned ${H.money(ST.earned)} in all<br>Block Rep ${stars(ST.rep)}<br><span style="opacity:.8">Rep goes up for great shifts and missions, down for jaywalking or touching a register that isn't yours.</span></div>`;
   PH.querySelector("[data-a=x]").onclick=()=>phone(false);PH.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{CITY.way={job:b.dataset.w};toast("📍 Waypoint set: "+H.JOBS[b.dataset.w].name);phone(false)})}
 document.addEventListener("keydown",e=>{if(SH||CITY.ui)return;const a=document.activeElement;if(a&&/input|textarea/i.test(a.tagName))return;if(e.key==="j"||e.key==="J"){phone();e.preventDefault()}});

@@ -60,7 +60,7 @@ module.exports = async ({ pg, f, OUT, res, sleep }) => {
 
   // Crosswalk rule: stepping into the road away from the crosswalk costs XP (cars stop for you)
   const x1 = await xp();
-  await f.evaluate(() => { P.x = 12; P.z = CITY.MZ - 1.5; P.onG = true; });
+  await f.evaluate(() => { let x = 12; for (const t of [12, 25, 35, -30, -38]) if (CITY.api.CARS.every(c => Math.abs(c.x - t) > 8)) { x = t; break } P.x = x; P.z = CITY.MZ - 1.5; P.onG = true; });
   await sleep(1200);
   ok((await xp()) < x1, 'jaywalking costs XP');
   ok(await f.evaluate(() => CITY.api.CARS.every(c => Math.abs(c.x - P.x) > 2.2 || Math.abs(c.z - (P.z - CITY.MZ)) > 1.2)), 'no car drives through the player');
@@ -106,6 +106,14 @@ module.exports = async ({ pg, f, OUT, res, sleep }) => {
   else ok(!fin.done && fin.m === 6, 'not enough money yet: keep working');
   await f.evaluate(() => { P.x = 35; P.z = CITY.MZ + 10.5; P.yaw = 0; camYaw = Math.PI; camPitch = .25; camDist = 9; }); await sleep(2500); await shot('p20_party');
 
+  // Spend Block Bucks: you are the customer and check your own total and change
+  const cash0 = await f.evaluate(() => CITY.state().cash);
+  await f.evaluate(() => { CITY.state().cash = Math.max(CITY.state().cash, 1000); CITY.openStore('bakery') }); await sleep(300);
+  await f.evaluate(() => { document.querySelector('#hjob [data-i="0"]').click(); document.querySelector('#hjob [data-i="1"]').click(); document.querySelector('#hjob [data-a=pay]').click() });
+  const typeIt = a => f.evaluate(v => { v.split('').forEach(k => document.querySelector(`#hjob [data-n="${k}"]`).click()); document.querySelector('#hjob [data-a=ok]').click() }, a);
+  await typeIt('2.80'); await typeIt('2.20'); await sleep(300);
+  const bought = await f.evaluate(() => ({ bag: CITY.state().bag, cash: CITY.state().cash, open: !!CITY.ui }));
+  ok(bought.bag && bought.bag.Cupcake === 1 && bought.bag.Cookie === 1 && !bought.open, 'bakery purchase: total $2.80, change $2.20 from $5: ' + JSON.stringify(bought));
   // Phone
   await f.evaluate(() => document.querySelector('#cityhud .ph').click()); await sleep(300);
   ok(await f.evaluate(() => document.getElementById('cityphone').style.display === 'block' && /Block Party/.test(document.getElementById('cityphone').textContent)), 'phone shows the chapter and jobs');

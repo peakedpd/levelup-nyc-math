@@ -34,8 +34,8 @@
 
 Market Street, the four side jobs and Chapter 1 "Block Party" are in. See `docs/open_world.md`. Open items:
 
-1. **Canva storefronts for Market Street.** The six facades are generated in Canva (deli, Toy Town, pizza, bakery, laundromat, sneakers) but not downloaded yet; this needs John's OK. When they are in `tex/mk_<name>.webp`, add the names to `CANVA_FAC` in `city3d.js`.
+1. **Full-size Canva storefronts.** The six Market Street facades are in at 512 px (from Canva's preview). For sharper art, download the full-size images (Canva media MAHfQb9nFy0 deli, MAHfQeu09UA Toy Town, MAHfQZUL2os pizza, MAHfQRxHIJY bakery, MAHfQX05wJ8 laundromat, MAHfQdapp5E sneakers) while signed in to Canva, and replace `tex/mk_*.webp`.
 2. **Real-device check (John):** frame rate on a school Chromebook on Market Street. It draws fewer calls than the first block, but has 4 cars and up to 6 extra characters.
 3. **Side-job results in the Teacher Hub.** They give XP but are not yet recorded as evidence in the learning engine.
-4. **Spending Block Bucks**, then Chapter 2 (Uptown, the fenced-off east end). The roadmap is in `docs/open_world.md`.
+4. **More to buy** (Pizza, Bakery and Sneakers shops are in), then Chapter 2 (Uptown, the fenced-off east end). The roadmap is in `docs/open_world.md`.
 5. Ms. Marcia and the Arcade Worker play the shopkeepers. New Meshy characters for these jobs would help.
