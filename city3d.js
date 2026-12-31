@@ -354,8 +354,9 @@ const _int=interactions;interactions=function(){const L=_int();if(QG||CITY.ui||S
     for(const id in STORES){const t=STORES[id];add.push({type:"city",x:t.x,z:MZ+t.z+1.3,r:1.8,label:`Press E — shop at the ${t.name} with your Block Bucks ${t.icon}`,fn:()=>openStore(id)})}
     if(ST.m>=6)add.push({type:"city",x:STAGE.x,z:MZ+STAGE.z-3.6,r:2.6,label:ST.done?"Press E — dance at the Block Party 🎉":"Press E — count the money jar with Theo 🫙",fn:()=>ST.done?dance():talk("theo",["Let's count the jar! We need $60 for the speaker."],openJar)})}
   if(AREA==="clothing"&&(unlocked("clothes"))){const p=spotPos("clothes");add.push({type:"city",x:p.x,z:p.z,r:1.6,label:JOBSPOT.clothes.label,fn:()=>startShift("clothes")})}
-  if(AREA==="street"&&ST.m===0&&Math.hypot(P.x-TH.x,P.z-TH.z)<3)add.push({type:"city",x:TH.x,z:TH.z,r:3,label:"Press E — Theo has big news! 📱",fn:newsScene});
-  return add.length?add.concat(L):L};
+  /* Theo's news goes last so it never takes E away from a prop or door next to you */
+  const late=AREA==="street"&&ST.m===0&&Math.hypot(P.x-TH.x,P.z-TH.z)<3?[{type:"city",x:TH.x,z:TH.z,r:3,label:"Press E — Theo has big news! 📱",fn:newsScene}]:[];
+  return add.concat(L,late)};
 const _try=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="city")return d.fn();return _try()};
 /* touching a register that isn't yours (when you're not working) costs XP; the shopkeeper says so */
 function registerTouch(k){const s=KEEP[k];giveXP(-10);rep(-1,"that's not your register");pop("−10 XP","#ff6b3b");sfx("buzz");talk(k==="deli"?"marcia_deli":"worker_toys",["Hey! That's not yours to open. Ask to work a shift and I'll show you how it's done."])}
@@ -457,6 +458,6 @@ const _gc=gameCam;gameCam=function(dt){const jc=jobCam();if(jc&&!document.body.c
 const _blk=BLOCKIN;BLOCKIN=()=>_blk()||!!SH||!!CITY.ui;
 hud();
 /* first time in the city: the story starts by itself (skipped in automated browsers unless a test asks) */
-if(ST.m===0&&!ST.seen.intro&&!(navigator.webdriver&&!window.__cityTest))setTimeout(()=>{if(ST.m===0&&!ST.seen.intro&&AREA==="street"&&!QG){ST.seen.intro=1;save();toast("📱 New mission: Big News — talk to Theo!")}},6000);
+if(ST.m===0&&!ST.seen.intro&&!(navigator.webdriver&&!window.__cityTest))setTimeout(()=>{if(ST.m===0&&!ST.seen.intro&&AREA==="street"&&!QG){ST.seen.intro=1;save();toast("📱 New mission: Big News — Theo has something to tell you!");setTimeout(()=>{if(ST.m===0&&AREA==="street"&&!QG&&!CITY.ui&&!document.body.classList.contains("cnOn"))newsScene()},2500)}},6000);
 CITY.api={startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
 })();
