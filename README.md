@@ -56,6 +56,18 @@ real-world problems with Ms. Okafor (teacher), Theo, Ms. Marcia, Mr. Sal (clothi
 
 Works on desktop (WASD/mouse) and phones (touch joystick). Static site — no install, no login; progress saves in the browser.
 
+## What's new (Dec 30, 2026): the open world
+
+LevelUp is growing into an "educational GTA": a bigger map, a story with missions and cutscenes, and side jobs. All of them teach math. Full notes: [docs/open_world.md](docs/open_world.md).
+
+- **Market Street**: walk off the east end of your block onto a second NYC block. It has traffic and a working crosswalk, pedestrians, Marcia's Deli, Toy Town, Theo's family food cart and the Block Party stage.
+- **Walk-in shops**: every Market Street storefront opens into a detailed 3D interior: deli, Toy Town with a toy train, pizza with a brick oven, bakery, a laundromat with spinning washers, and a sneaker store. Press E on things and they do something, and most ask a quick math question about what you see.
+- **Side jobs**: work the register at the deli, the food cart, Toy Town and Mr. Sal's clothing store. Ring up the order, then count back the change with bills and coins. Sale prices (½ and ¼ off) come in at Mr. Sal's. There are 6 levels per job. Pay is Block Bucks and XP. Answer key: `tools/verify_hustle.js`.
+- **Chapter 1, "Block Party"**: 8 missions with cutscenes to raise $60 for the DJ's new speaker. It ends with a word problem about the money jar and a party.
+- **Spend Block Bucks**: at the Pizza, Bakery and Sneakers shops you're the customer. You add up your own total and check your change.
+- **HUD**: minimap, mission marker, objective line, Block Bucks, Block Rep stars, and a 📱 phone (J) with missions, jobs and a wallet.
+- **Kid-safe rules**: jaywalking or opening a register that isn't yours costs XP and Rep. Cars always stop for you.
+
 ## What's new (Nov 28, 2026)
 
 Today's update is live at [peakedpd.github.io/levelup-nyc-math](https://peakedpd.github.io/levelup-nyc-math/). All 18 characters are now rigged 3D models, every major area has real 3D detail you can interact with, and the character picker shows the same heroes that walk the street — including a hoodie color you can change.
@@ -122,6 +134,9 @@ GitHub Actions (`.github/workflows/test.yml`) now runs the browser play-tests as
 | `tools/verify_reteach.js` | reteach content for all 13 misconceptions + 9 standards, every equation in lessons (eqcheck) and every exit-ticket answer (independent key), ranking/ties/groups/samples vs brute force on 150 simulated classes, empty state, no invented data |
 | `tools/verify_challenge.js` | challenge selection (building blocks first, biggest gap, repeated misconceptions, Memory Check due, teacher assigned, cool-down, stretch), adaptive difficulty, 3,200 simulated battles, rewards/streaks/badges, gap report, kid-appropriate Brock text |
 | `test/p6reteach.js`, `test/p7challenge.js` | Reteach Plan and Weakness Challenge end-to-end in the browser |
+| `tools/verify_hustle.js` | side jobs: 4 jobs × 6 levels × 3,000 orders — totals, sales, change, fewest coins (checked by dynamic programming), count-up hints, hint wording |
+| `test/p21shops.js` | shop interiors: every door leads in, every prop works, math moments, counters sell, back out the same door |
+| `test/p20city.js` | open world: Market Street, Marcia's cutscene, all four side jobs (wrong then right), crosswalk and register rules, Count the Jar, Block Party, phone; desktop + phone |
 | `tools/check_dist.js` | shipped files match their sources, scripts wired in order, no file over 95 MB |
 | `test/play.js` (+ `test/p1diag.js`) | headless play-test: hero → 3D street → rooms → games, then a full Placement Quest, pause/resume, Check-Up and dashboard (`p1diag.js`), Tower Climb evidence, Memory Checks and mastery (`p2mastery.js`); fails on any console error or failed request |
 

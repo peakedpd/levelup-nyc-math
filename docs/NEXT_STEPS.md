@@ -29,3 +29,13 @@
 6. **Upset faces for other characters** exist in the code (`ACTING.mood(key,"upset")`) but only Ms. Okafor's scene uses one.
 7. **Console noise**: `MeshBasicMaterial` is given `roughness`/`metalness` in a few prop materials (harmless warnings).
 8. **Student privacy review and a small pilot** before real classroom use (John).
+
+## Open world (Dec 30, 2026)
+
+Market Street, the four side jobs and Chapter 1 "Block Party" are in. See `docs/open_world.md`. Open items:
+
+1. **Full-size Canva storefronts.** The six Market Street facades are in at 512 px (from Canva's preview). For sharper art, download the full-size images (Canva media MAHfQb9nFy0 deli, MAHfQeu09UA Toy Town, MAHfQZUL2os pizza, MAHfQRxHIJY bakery, MAHfQX05wJ8 laundromat, MAHfQdapp5E sneakers) while signed in to Canva, and replace `tex/mk_*.webp`.
+2. **Real-device check (John):** frame rate on a school Chromebook on Market Street. It draws fewer calls than the first block, but has 4 cars and up to 6 extra characters.
+3. **Side-job results in the Teacher Hub.** They give XP but are not yet recorded as evidence in the learning engine.
+4. **More to buy** (Pizza, Bakery and Sneakers shops are in), then Chapter 2 (Uptown, the fenced-off east end). The roadmap is in `docs/open_world.md`.
+5. Ms. Marcia and the Arcade Worker play the shopkeepers. New Meshy characters for these jobs would help.
