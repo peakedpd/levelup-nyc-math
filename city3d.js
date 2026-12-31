@@ -88,7 +88,7 @@ sign(G,"UPTOWN · OPENS IN CHAPTER 2",MW/2-1.3,2.6,0,6,.7,"#ff7a1a","#14123a",-M
 /* street lamps + trees + benches + hydrants (cheap shapes, shared materials) */
 {const pole=mt(0x1d3b2a,{metalness:.4,roughness:.5}),bulb=mt(0xfff2c0,{emissive:0xffc66b,emissiveIntensity:1.4}),trunk=mt(0x5a3d26),leaf=mt(0x3f8f3a,{roughness:.9}),wood=mt(0x7a5236),red=mt(0xc8102e,{roughness:.5});
  for(let x=-44;x<=44;x+=12)[-4.6,4.6].forEach(z=>{box(G,.18,4.6,.18,pole,x,2.3,z,1);const b=new T.Mesh(new T.SphereGeometry(.28,10,8),bulb);b.position.set(x,4.7,z+(z<0?.3:-.3));G.add(b)});
- [[-35,-8.2],[-25,-8.2],[-13,-8.2],[-3,-8.2],[7,-8.2],[14,-8.2],[27,-8.2],[36,-8.2],[-35,8.2],[-25,8.2],[-14,8.2],[-6,8.2],[9,8.2],[16,8.2]].forEach(([x,z])=>{box(G,.3,2.2,.3,trunk,x,1.1,z,1);const l=new T.Mesh(new T.SphereGeometry(1.4,10,8),leaf);l.position.set(x,3.2,z);l.castShadow=true;G.add(l)});
+ [[-35,-8.2],[-31,-8.2],[-13,-8.2],[-3,-8.2],[7,-8.2],[14,-8.2],[31,-8.2],[37,-8.2],[-35,8.2],[-25,8.2],[-14,8.2],[-6,8.2],[9,8.2],[16,8.2]].forEach(([x,z])=>{box(G,.3,2.2,.3,trunk,x,1.1,z,1);const l=new T.Mesh(new T.SphereGeometry(1.4,10,8),leaf);l.position.set(x,3.2,z);l.castShadow=true;G.add(l)});
  [[-15,-7.8],[14,7.8],[-34,7.8]].forEach(([x,z])=>{box(G,2.2,.12,.6,wood,x,.55,z,1);box(G,2.2,.5,.12,wood,x,.85,z+(z<0?-.28:.28),0)});
  [[-25,-4.6],[16,4.6]].forEach(([x,z])=>{const h=new T.Mesh(new T.CylinderGeometry(.2,.24,.8,12),red);h.position.set(x,.52,z);h.userData.solid=1;G.add(h)})}
 /* traffic signal: one pole each side of the crosswalk with a WALK / STOP light */
@@ -103,7 +103,7 @@ const CART={x:2,z:6.2};
  const um=new T.Mesh(new T.ConeGeometry(1.9,.7,12,1,true),mt(0xffd23f,{side:T.DoubleSide}));um.position.set(0,3.1,0);c.add(um);box(c,.06,1.8,.06,ironM,0,2.2,0,0);
  sign(c,"🌭 HOT DOGS · PRETZELS",0,1.75,-.66,2.6,.38,"#c8102e","#ffffff",Math.PI);sign(c,"🌭 HOT DOGS · PRETZELS",0,1.75,.66,2.6,.38,"#c8102e","#ffffff",0)}
 /* walk-up counters for the deli and Toy Town (sidewalk window with a register) */
-const DESK={deli:{x:-20,z:-6.9},toys:{x:20,z:-6.9}};
+const DESK={deli:{x:-23.4,z:-6.9},toys:{x:23.4,z:-6.9}};
 for(const k in DESK){const d=DESK[k],c=new T.Group();c.position.set(d.x,0,d.z);G.add(c);box(c,3.2,1.05,.8,mt(k==="deli"?0x8a5a32:0x2b5fb0,{roughness:.7}),0,.65,0);box(c,3.3,.08,.9,mt(0xe9e0cf),0,1.2,0,0);
   const reg=new T.Group();reg.position.set(.9,1.24,0);c.add(reg);box(reg,.55,.3,.4,mt(0x2c2f33),0,.15,0,0);box(reg,.45,.25,.06,mt(0x17ff9a,{emissive:0x0a6a40,emissiveIntensity:.8}),0,.42,-.12,0);d.reg=reg;
   sign(c,k==="deli"?"ORDER HERE":"CHECK OUT",-.5,.75,.41,1.8,.36,k==="deli"?"#c8102e":"#1f5fd0","#ffffff",0)}
@@ -147,7 +147,7 @@ const CARS=[];{const cols=[0xffc81e,0x2b6fd8,0xd93a3a,0xf2f2f2,0x2e9b57];
 const CROWD=[];const POOL=["hero02","hero05","hero09","hero11"];let crowdLoading=false;
 function loadCrowd(){if(crowdLoading)return;crowdLoading=true;let i=0;const next=()=>{if(i>=POOL.length)return;const n=POOL[i++];loadChar(CHAR3D(n),1.75).then(a=>{if(a){S.remove(a.g);G.add(a.g);const lane=CROWD.length%2?-6.2:6.2;CROWD.push({a,n,x:-30+CROWD.length*17,z:lane,d:CROWD.length%2?1:-1,busy:null})}setTimeout(next,600)})};next()}
 /* shopkeepers in Market Street: Ms. Marcia at the deli, the Arcade Worker at Toy Town */
-const KEEP={deli:{url:()=>window.MARCIA3D_URL,h:2.35,x:-21.7,z:-8.0,a:null,name:"Ms. Marcia",voice:"marcia"},toys:{url:()=>window.WORKER3D_URL,h:1.9,x:18.3,z:-8.0,a:null,name:"the Arcade Worker",voice:"worker"}};
+const KEEP={deli:{url:()=>window.MARCIA3D_URL,h:2.35,x:-25.1,z:-8.0,a:null,name:"Ms. Marcia",voice:"marcia"},toys:{url:()=>window.WORKER3D_URL,h:1.9,x:21.7,z:-8.0,a:null,name:"the Arcade Worker",voice:"worker"}};
 function loadKeepers(){for(const k in KEEP){const s=KEEP[k];if(s.loading)continue;s.loading=1;loadChar(s.url(),s.h).then(a=>{if(!a)return;S.remove(a.g);G.add(a.g);a.g.position.set(s.x,.12,s.z);s.a=a})}}
 const wpos=(x,z)=>({x,z:MZ+z});
 if(window.CINEMA){const reg=(key,s,voice)=>CINEMA.register(key,{name:s.name.replace(/^the /,"The "),key:voice,pos:()=>wpos(s.x,s.z),head:()=>s.a&&window.boneHead?boneHead(s.a,new V3(s.x,1.9,MZ+s.z)):new V3(s.x,1.9,MZ+s.z),act:()=>s.a});
@@ -161,9 +161,9 @@ CITY.toMarket=toMarket;CITY.toBlock=toBlock;
 {const a=new T.Group();a.position.set(57.6,0,0);S.add(a);[-4.4,4.4].forEach(z=>box(a,.4,5.4,.4,ironM,0,2.7,z,0));box(a,.4,.5,9.2,ironM,0,5.4,0,0);sign(a,"MARKET ST →",0,4.7,0,4.2,.6,"#c8102e","#ffffff",-Math.PI/2);CITY.arch=a}
 
 /* ---------- 2. HUSTLES (side jobs) ---------- */
-const JOBSPOT={deli:{area:"market",x:-20,z:-5.6,label:"Press E — work the deli counter for Ms. Marcia 🥪"},
+const JOBSPOT={deli:{area:"market",x:-23.4,z:-5.6,label:"Press E — work the deli counter for Ms. Marcia 🥪"},
   cart:{area:"market",x:CART.x,z:CART.z-1.5,label:"Press E — run Theo's family food cart 🌭"},
-  toys:{area:"market",x:20,z:-5.6,label:"Press E — work the Toy Town register 🧸"},
+  toys:{area:"market",x:23.4,z:-5.6,label:"Press E — work the Toy Town register 🧸"},
   clothes:{area:"clothing",label:"Press E — work Mr. Sal's register (side job) 👕"}};
 function spotPos(j){const s=JOBSPOT[j];if(s.area==="market")return{x:s.x,z:MZ+s.z};const CL=ROOMS.clothing;return{x:CL.cx+2.6,z:CL.cz-4.6}}
 /* each finished shift moves that job up a level; Mr. Sal's store starts at level 3, where the sales begin */
@@ -242,8 +242,8 @@ function endShift(again){const j=SH&&SH.job;SH0job=j;if(SH&&SH.step!=="done"&&SH
   releaseCustomer(true);if(CITY.back){P.x=CITY.back.x;P.z=CITY.back.z;CITY.back=null}SH=null;CITY.ui=null;HJ.style.display="none";CITY.cam=null;if(!again)storyEvent("shiftClosed",j)}
 /* where you stand, where the customer stands, and the camera, for each job (world coordinates) */
 function layout(j){const CL=ROOMS.clothing,w=(x,z)=>({x,z:MZ+z});
-  if(j==="deli")return{me:{...w(-19.6,-7.9),yaw:0},cust:w(-19.6,-5.2),cam:[-15.2,2.7,MZ-3.3],look:[-20.3,1.35,MZ-6.9],buddy:w(-17.5,-8.0)};
-  if(j==="toys")return{me:{...w(20.4,-7.9),yaw:0},cust:w(20.4,-5.2),cam:[24.8,2.7,MZ-3.3],look:[19.7,1.35,MZ-6.9],buddy:w(22.5,-8.0)};
+  if(j==="deli")return{me:{...w(-23.0,-7.9),yaw:0},cust:w(-23.0,-5.2),cam:[-28.4,2.7,MZ-3.3],look:[-22.7,1.35,MZ-6.9],buddy:w(-20.4,-8.0)};
+  if(j==="toys")return{me:{...w(23.8,-7.9),yaw:0},cust:w(23.8,-5.2),cam:[28.2,2.7,MZ-3.3],look:[23.1,1.35,MZ-6.9],buddy:w(26.3,-8.0)};
   if(j==="cart")return{me:{...w(2.5,7.55),yaw:Math.PI},cust:w(2.5,4.85),cam:[6.6,2.7,MZ+3.0],look:[1.9,1.35,MZ+6.3],buddy:w(.7,7.55)};
   return{me:{x:CL.cx-1.4,z:CL.cz-6.25,yaw:0},cust:{x:CL.cx-1.4,z:CL.cz-3.85},cam:[CL.cx+2.8,2.55,CL.cz-2.1],look:[CL.cx-1.3,1.25,CL.cz-5.3],buddy:{x:CL.cx+2.4,z:CL.cz-4.2}}}
 CITY.layout=layout;
@@ -275,7 +275,7 @@ window.HUSTLEUI={start:startShift,state:()=>SH,key,enterTotal,giveChange,give:d=
 const GOAL=6000;/* the new speaker costs $60 */
 const MISSIONS=[
  {id:"news",title:"Big News",obj:"Talk to Theo on your block",at:()=>({area:"street",x:TH.x,z:TH.z,who:"theo"})},
- {id:"walk",title:"Market Street",obj:"Walk east to Market Street and find Marcia's Deli",at:()=>({area:"market",x:-20,z:MZ-4.9})},
+ {id:"walk",title:"Market Street",obj:"Walk east to Market Street and find Marcia's Deli",at:()=>({area:"market",x:-23.4,z:MZ-4.9})},
  {id:"deli",title:"Lunch Rush",obj:"Work a shift at Marcia's Deli",at:()=>({area:"market",...spotPos("deli")}),job:"deli"},
  {id:"cart",title:"Cart Crew",obj:"Run Theo's family food cart",at:()=>({area:"market",...spotPos("cart")}),job:"cart"},
  {id:"toys",title:"Toy Town",obj:"Work the Toy Town register",at:()=>({area:"market",...spotPos("toys")}),job:"toys"},
@@ -296,7 +296,7 @@ function storyEvent(ev,arg){
 function onArrive(a){if(a==="market"&&ST.m===1)setTimeout(()=>toast("👋 Ms. Marcia is waving at you from the deli!"),1200)}
 /* story beats that start when you walk up to someone (so the camera is close, like a real cutscene) */
 function proximityBeats(){if(CITY.ui||SH||QG||document.body.classList.contains("cnOn"))return;
-  if(AREA==="market"&&ST.m===1&&!ST.seen.marcia&&Math.hypot(P.x+20,P.z-(MZ-5.2))<4.5){ST.seen.marcia=1;save();storyEvent("arrive","market")}
+  if(AREA==="market"&&ST.m===1&&!ST.seen.marcia&&Math.hypot(P.x+23.4,P.z-(MZ-5.2))<4.5){ST.seen.marcia=1;save();storyEvent("arrive","market")}
   if(AREA==="clothing"&&ST.m===5&&!ST.seen.sal){const p=spotPos("clothes");if(Math.hypot(P.x-p.x,P.z-p.z)<4.5){ST.seen.sal=1;save();talk("sal",["Welcome back! Today is my big sale.","Some things are half off, some are a quarter off. Can you work the register?",heroL("Fractions of money? I can do that!"),"Find the sale price first, then count back the change."])}}}
 /* mission 1: Theo tells you about the party (when you walk up to him, or right away the first time the city is opened) */
 function newsScene(){talk("theo",["Did you hear? Saturday is the Market Street Block Party!","But the DJ's speaker broke. A new one costs $60.","If we work some side jobs on Market Street, we can raise the money!",heroL("Let's do it! Where's Market Street?"),"Just walk east, past the arcade. Follow the yellow marker!"],()=>{advance(1)})}
@@ -351,7 +351,6 @@ CITY.openStore=openStore;CITY.STORES=STORES;
 const _int=interactions;interactions=function(){const L=_int();if(QG||CITY.ui||SH)return L;const add=[];
   if(AREA==="market"){for(const j of ["deli","cart","toys"]){const p=spotPos(j);add.push({type:"city",x:p.x,z:p.z,r:2.1,label:unlocked(j)?JOBSPOT[j].label:"🔒 "+H.JOBS[j].name+" — keep going in the story",fn:()=>startShift(j)})}
     for(const k of ["deli","toys"]){const d=DESK[k];add.push({type:"city",x:d.x+1.4,z:MZ+d.z+1.1,r:1.2,label:"Press E — open the register",fn:()=>registerTouch(k)})}
-    for(const id in STORES){const t=STORES[id];add.push({type:"city",x:t.x,z:MZ+t.z+1.3,r:1.8,label:`Press E — shop at the ${t.name} with your Block Bucks ${t.icon}`,fn:()=>openStore(id)})}
     if(ST.m>=6)add.push({type:"city",x:STAGE.x,z:MZ+STAGE.z-3.6,r:2.6,label:ST.done?"Press E — dance at the Block Party 🎉":"Press E — count the money jar with Theo 🫙",fn:()=>ST.done?dance():talk("theo",["Let's count the jar! We need $60 for the speaker."],openJar)})}
   if(AREA==="clothing"&&(unlocked("clothes"))){const p=spotPos("clothes");add.push({type:"city",x:p.x,z:p.z,r:1.6,label:JOBSPOT.clothes.label,fn:()=>startShift("clothes")})}
   /* Theo's news goes last so it never takes E away from a prop or door next to you */
@@ -431,7 +430,7 @@ function drawMap(t){const W=300,c=MC,sc=AREA==="market"||AREA==="street"?2.3:6;c
   c.save();c.translate(150,150);c.rotate(-(P.yaw-camYaw-Math.PI)+Math.PI);c.fillStyle="#ffffff";c.strokeStyle="#14123a";c.lineWidth=3;c.beginPath();c.moveTo(0,-14);c.lineTo(10,11);c.lineTo(0,5);c.lineTo(-10,11);c.closePath();c.fill();c.stroke();c.restore();
   /* off-map marker: an arrow on the rim pointing at it */
   if(tg&&tg.area===AREA){const dx=(tg.x-P.x)*sc,dz=(tg.z-P.z)*sc,a=Math.atan2(dz,dx)+camYaw+Math.PI,d=Math.hypot(dx,dz);if(d>130){c.save();c.translate(150+Math.cos(a)*128,150+Math.sin(a)*128);c.rotate(a+Math.PI/2);c.fillStyle="#ffd23f";c.beginPath();c.moveTo(0,-12);c.lineTo(9,6);c.lineTo(-9,6);c.closePath();c.fill();c.restore()}}
-  c.fillStyle="#fff";c.font="900 22px Trebuchet MS";c.textAlign="center";c.fillText(AREA==="market"?"MARKET ST":AREA==="street"?"YOUR BLOCK":(AREA||"").toUpperCase(),150,288)}
+  c.fillStyle="#fff";c.font="900 22px Trebuchet MS";c.textAlign="center";c.fillText(AREA==="market"?"MARKET ST":AREA==="street"?"YOUR BLOCK":((CITY.ROOMDEF&&/^shop_/.test(AREA)&&CITY.ROOMDEF[AREA.slice(5)])?CITY.ROOMDEF[AREA.slice(5)].name:(AREA||"")).toUpperCase(),150,288)}
 
 /* ---------- per-frame ---------- */
 let mapT=0;
@@ -459,5 +458,5 @@ const _blk=BLOCKIN;BLOCKIN=()=>_blk()||!!SH||!!CITY.ui;
 hud();
 /* first time in the city: the story starts by itself (skipped in automated browsers unless a test asks) */
 if(ST.m===0&&!ST.seen.intro&&!(navigator.webdriver&&!window.__cityTest))setTimeout(()=>{if(ST.m===0&&!ST.seen.intro&&AREA==="street"&&!QG){ST.seen.intro=1;save();toast("📱 New mission: Big News — Theo has something to tell you!");setTimeout(()=>{if(ST.m===0&&AREA==="street"&&!QG&&!CITY.ui&&!document.body.classList.contains("cnOn"))newsScene()},2500)}},6000);
-CITY.api={startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
+CITY.api={mergeStatic,mt,ctex,giveXP,toast,sfx,openStore,HJ,PN,esc,rep,stars,SHOPS,SOUTH,NORTH,save:()=>save(),st:()=>ST,startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
 })();

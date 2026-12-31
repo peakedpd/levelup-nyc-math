@@ -19,6 +19,22 @@ All of it lives in `city3d.js` (world, story, HUD) and `hustle_core.js` (the mat
 - Shopkeepers: Ms. Marcia runs the deli, the Arcade Worker runs Toy Town, and Theo's family runs the food cart. The Block Party stage is in a plaza on the north side. The east end is fenced off: "UPTOWN · OPENS IN CHAPTER 2".
 - Chromebooks: static meshes are merged by material, so Market Street draws about 130 calls against the first block's 173.
 
+### Inside the shops (`shops3d.js`)
+Every Market Street storefront has a walk-in interior through its front door: Marcia's Deli, Toy Town, Pizza, Bakery, Laundromat and Sneakers. If the block has two of the same shop, both doors lead to the same room, and you come back out the door you went in.
+
+| Shop | What's inside | Press E on… |
+|---|---|---|
+| Marcia's Deli | Checkered floor, deli case, drink fridges, chip rack, bagel rack, coffee machine, window counter with stools, menu board | Fridge (the doors swing; rows × columns), bagels (sharing), chips and coffee (price × quantity), deli case, and the counter (buy lunch) |
+| Toy Town | Three stocked toy shelves, a toy train on a track, a bouncy-ball bin, a hanging kite, a marble jar, the Arcade Worker at the register | The train (runs faster; elapsed time), the balls (they bounce; sharing), shelves (arrays), the jar, the kite (feet to inches), the counter (buy a toy) |
+| Pizza | Brick oven, counter with whole pies cut in 8, booths, soda fountain, menu board | The oven (roars; elapsed time), the pies (fraction left), a table (sharing), the soda fountain (price), the counter |
+| Bakery | Pastry case, a turning tiered cake, bread shelf, cupcake tray, tables | Cake (fractions), cupcake tray (arrays), bread (sharing), pastry case (price), the counter |
+| Laundromat | 24 washers and dryers with spinning drums, change machine, folding table, price board | Washers and dryers (drums spin; when is it done?), change machine (dollars to quarters), folding table (sharing) |
+| Sneakers | Three sneaker walls, benches, mirror, foot measurer, register | Sneaker wall (arrays), new arrivals (price), foot measurer (cm to mm), mirror, the counter |
+
+- Every room also has wainscoting, a clock, posters and hanging lamps. It is merged by material, so each room draws about 50 calls.
+- The questions are `HUSTLE.moment(kind)`: rows, share, price, quarters, pizza, time, mm and feet. First-try right answers give +3 XP once a day per prop, and wrong answers get a hint. They are checked by `tools/verify_hustle.js` (24,000 questions).
+- Test: `test/p21shops.js`.
+
 ### Side jobs (hustles)
 | Job | Where | Boss | Math |
 |---|---|---|---|

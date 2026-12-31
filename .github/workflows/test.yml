@@ -39,7 +39,7 @@ jobs:
         run: node tools/verify_cabinets.js
       - name: Universe math moments (13 generators x 3000 seeds, independent key)
         run: node tools/verify_universe.js
-      - name: Side jobs answer key (4 jobs x 6 levels x 3000 orders - totals, sales, change, fewest coins by DP, count-up hints)
+      - name: Side jobs answer key (4 jobs x 6 levels x 3000 orders + 8 shop math moments x 3000 - totals, sales, change, fewest coins by DP, count-up hints)
         run: node tools/verify_hustle.js
       - name: Ms. Okafor lessons (every problem kind in the game maps to a lesson; every lesson video + poster exists)
         run: node tools/verify_lessons.js
@@ -168,6 +168,8 @@ jobs:
           exit 1
       - name: Open world e2e (walk into Market Street, Marcia's cutscene, deli/cart/Toy Town/Mr. Sal shifts with wrong-then-right answers, crosswalk + register rules, Count the Jar, Block Party, phone)
         run: TAG=ci_city HOOK=./p20city.js node test/play.js
+      - name: Market Street shop interiors e2e (every door leads inside, every prop does something, math moments answer-checked, counters sell, back out the same door)
+        run: TAG=ci_shops HOOK=./p21shops.js node test/play.js
       - name: Open world on a phone (390x844, touch)
         run: TAG=ci_city_phone W=390 H=844 TOUCH=1 HOOK=./p20city.js node test/play.js
       - uses: actions/upload-artifact@v4

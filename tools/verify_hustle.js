@@ -59,9 +59,28 @@ for (const job of Object.keys(H.JOBS)) for (let lv = 1; lv <= 6; lv++) for (let 
   // same seed gives the same order (shifts can be replayed)
   if (seed % 500 === 0 && JSON.stringify(H.makeOrder(job, lv, seed)) !== JSON.stringify(o)) bad(`${tag}: not repeatable`);
 }
+// math moments in the shops: recompute each answer from the numbers in the question
+let mom = 0;
+const mins = t => { const [h, m] = t.split(':').map(Number); return (h % 12) * 60 + m };
+for (const kind of ['rows', 'share', 'price', 'quarters', 'pizza', 'time', 'mm', 'feet']) for (let seed = 1; seed <= 3000; seed++) {
+  const m = H.moment(kind, seed, { thing: 'things' }); mom++; const tag = `moment ${kind} seed ${seed}`;
+  const n = (m.q.match(/\d+(\.\d+)?/g) || []).map(Number);
+  let want;
+  if (kind === 'rows') want = String(n[0] * n[1]);
+  else if (kind === 'share') { if (n[0] % n[1]) bad(`${tag}: ${n[0]} does not share equally by ${n[1]}`); want = String(n[0] / n[1]) }
+  else if (kind === 'price') { const c = Math.round(n[1] * 100); want = money(n[0] * c) }
+  else if (kind === 'quarters') want = String(n[n.length - 1] * 4);
+  else if (kind === 'pizza') want = (n[0] - n[1]) + '/' + n[0];
+  else if (kind === 'time') { const t = /starts at (\d+:\d\d) and runs for (\d+) minutes/.exec(m.q); const e = (mins(t[1]) + +t[2]) % 720; const h = Math.floor(e / 60) || 12; want = h + ':' + String(e % 60).padStart(2, '0') }
+  else if (kind === 'mm') want = String(n[0] * 10);
+  else if (kind === 'feet') want = String(n[0] * 12);
+  if (m.ans !== want) bad(`${tag}: answer ${m.ans}, key ${want} (${m.q})`);
+  if (m.ch.length !== 4 || new Set(m.ch).size !== 4 || m.ch.filter(c => c === m.ans).length !== 1) bad(`${tag}: choices ${m.ch}`);
+  if (!m.hint || !m.std) bad(`${tag}: no hint or standard`);
+}
 // money parsing
 for (const [s, c] of [['7.85', 785], ['$12', 1200], ['0.5', 50], ['.25', 25], ['3.', 300], ['10.10', 1010]]) if (H.parseMoney(s) !== c) bad(`parseMoney(${s}) = ${H.parseMoney(s)}, want ${c}`);
 for (const s of ['', '.', '1.234', 'abc', '1..2']) if (H.parseMoney(s) !== null) bad(`parseMoney(${s}) should be null`);
 if (!seen.sale || !seen.qty || !seen.odd) bad('coverage: sales ' + seen.sale + ', quantities ' + seen.qty + ', odd payments ' + seen.odd);
-console.log(JSON.stringify({ check: 'hustle', orders: n, sales: seen.sale, quantity: seen.qty, oddPay: seen.odd, fails }, null, 1));
+console.log(JSON.stringify({ check: 'hustle', orders: n, moments: mom, sales: seen.sale, quantity: seen.qty, oddPay: seen.odd, fails }, null, 1));
 process.exit(fails.length ? 1 : 0);

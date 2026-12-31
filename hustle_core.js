@@ -89,6 +89,29 @@ function checkChange(o,given){const g=sum(given);if(g===o.change)return{ok:true,
 function reward(job,first){const J=JOBS[job];return{cents:Math.round(J.wage/1)+(first.total&&first.change?50:0)+(first.pro?25:0),xp:(first.total?6:2)+(first.change?6:2)+(first.pro?3:0)}}
 /* parse "$7.85", "7.85", "785" (cents only if no point and the job prices need cents? no: plain number means dollars) */
 function parseMoney(s){s=String(s).replace(/[$\s,]/g,"");if(!/^\d*(\.\d{0,2})?$/.test(s)||s===""||s===".")return null;const [d,c=""]=s.split(".");return (parseInt(d||"0",10)*100)+parseInt((c+"00").slice(0,2),10)}
-const API={DENOMS,DNAME,JOBS,LEVELS,SALES,money,rng,makeOrder,fewest,countUp,checkTotal,checkChange,reward,parseMoney,sum};
+
+
+/* ---------- math moments inside the Market Street shops (one question per prop) ----------
+   moment(kind, seed, opt) -> {q, a, ch:[4 choices as text], ans (text), hint, std}. Kinds:
+   rows (r x c on a shelf), share (n shared equally), price (q at a unit price), quarters ($ to quarters),
+   pizza (fraction left), time (start + minutes), mm (cm to mm), feet (feet to inches) */
+const pad=n=>String(n).padStart(2,"0");
+const clock=m=>{m=((m%720)+720)%720;let h=Math.floor(m/60);if(h===0)h=12;return h+":"+pad(m%60)};
+function choices(r,a,wrong,fmt){const out=[a];for(const w of wrong){if(out.length>=4)break;if(w!==a&&!out.includes(w)&&(typeof w!=="number"||w>0))out.push(w)}
+  let k=1;while(out.length<4){const w=typeof a==="number"?a+k*(k%2?1:-1)*(1+Math.floor(r()*3)):a+"?"+k;if(!out.includes(w)&&(typeof w!=="number"||w>0))out.push(w);k++}
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out.map(fmt||String)}
+function moment(kind,seed,o){o=o||{};const r=rng(seed*104729+kind.length*7);const R=(a,b)=>a+Math.floor(r()*(b-a+1));const thing=o.thing||"items";let q,a,wr,fmt,hint,std;
+  if(kind==="rows"){const x=R(3,8),y=R(4,12);q=`This ${o.where||"shelf"} has ${x} rows with ${y} ${thing} in each row. How many ${thing} in all?`;a=x*y;wr=[x+y,a+x,a-y,(x+1)*y];hint=`${x} rows of ${y} is ${x} × ${y}.`;std="4.NBT.B.5"}
+  else if(kind==="share"){const k=R(3,8),e=R(3,9);a=e;const n=k*e;q=`${n} ${thing} are shared equally by ${k} friends. How many does each friend get?`;wr=[n-k,e+1,e-1,k];hint=`Divide: ${n} ÷ ${k}. Think: ${k} × ? = ${n}.`;std="4.NBT.B.6"}
+  else if(kind==="price"){const n=R(2,4),u=o.price||[125,175,225,135,85][R(0,4)];a=n*u;q=`${n} ${thing} cost ${money(u)} each. How much for all ${n}?`;wr=[n+u,a+100,a-u,u*(n+1)];fmt=money;hint=`Multiply ${money(u)} × ${n}, or add ${money(u)} ${n} times.`;std="4.MD.A.2"}
+  else if(kind==="quarters"){const d=R(2,10);a=d*4;q=`The change machine turns dollar bills into quarters. How many quarters do you get for $${d}?`;wr=[d*2,d*10,d+4,a-4];hint=`Each dollar is 4 quarters: ${d} × 4.`;std="4.MD.A.2"}
+  else if(kind==="pizza"){const n=[6,8,10,12][R(0,3)],k=R(1,n-2);a=(n-k)+"/"+n;q=`A pizza is cut into ${n} equal slices. ${k} slices are eaten. What fraction of the pizza is left?`;wr=[k+"/"+n,(n-k)+"/"+k,"1/"+(n-k),(n-k+1)+"/"+n];hint=`${n} slices make the whole. ${n} − ${k} = ${n-k} are left, out of ${n}.`;std="4.NF.B.3"}
+  else if(kind==="time"){const st=R(9,16)*60+[0,5,10,15,20,25,30,35,40,45,50][R(0,10)],d=[25,30,35,40,45,50,55,65,75][R(0,8)];a=clock(st+d);q=`${o.what||"The washer"} starts at ${clock(st)} and runs for ${d} minutes. What time is it done?`;wr=[clock(st+d-10),clock(st+d+10),clock(st+100*Math.floor(d/60)+d%60+(d>=60?0:40)),clock(st+60)];hint=`Count on from ${clock(st)}: first to the next hour, then the minutes that are left.`;std="4.MD.A.2"}
+  else if(kind==="mm"){const c=R(12,38);a=c*10;q=`This ${thing} is ${c} centimeters long. How many millimeters is that?`;wr=[c*100,c+10,c,c*10+10];hint=`1 cm = 10 mm, so multiply by 10.`;std="4.MD.A.1"}
+  else if(kind==="feet"){const f=R(2,9);a=f*12;q=`The ${thing} is ${f} feet long. How many inches is that?`;wr=[f*10,f+12,a-12,f*3];hint=`1 foot = 12 inches: ${f} × 12.`;std="4.MD.A.1"}
+  else throw new Error("unknown moment "+kind);
+  const ch=choices(r,a,wr,fmt);return{kind,q,a,ans:fmt?fmt(a):String(a),ch,hint,std}}
+
+const API={clock,moment,DENOMS,DNAME,JOBS,LEVELS,SALES,money,rng,makeOrder,fewest,countUp,checkTotal,checkChange,reward,parseMoney,sum};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.HUSTLE=API;
 })(typeof window!=="undefined"?window:globalThis);
