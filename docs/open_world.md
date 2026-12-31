@@ -62,7 +62,7 @@ Every Market Street storefront has a walk-in interior through its front door: Ma
 Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face close-ups and voices. A yellow GTA-style mission marker (ring, beam and arrow) always shows the next place to go. If the target is in another area, it points to the way there.
 
 ### Spending Block Bucks (you are the customer)
-- The Pizza, Bakery and Sneakers shops on Market Street sell things for Block Bucks.
+- The counters inside Marcia's Deli, Toy Town, Pizza, Bakery and Sneakers sell things for Block Bucks.
 - Pick up to 3 items. Then you tell the cashier your total, and say how much change you should get back from the bill you pay with.
 - You can't spend more than you have: the store tells you what you can afford. What you buy shows in the phone under **My stuff**.
 
@@ -82,14 +82,14 @@ Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face clo
 
 ### Tests
 - `tools/verify_hustle.js` (node job).
-- `test/p20city.js`: desktop and phone, in the new **open world** CI job.
+- `test/p20city.js` (desktop and phone) and `test/p21shops.js`, in the **open world** CI job.
 
 ## Roadmap toward the full "educational GTA"
 
 | Next | What | Math |
 |---|---|---|
 | Full-size Canva storefronts | The six facades are in at 512 px. Full-size files need a Canva login in Chrome (the connected Chrome isn't signed in to Canva). | — |
-| More to buy | Outfits, hoodies and room decorations for Theo's apartment (Pizza, Bakery and Sneakers shops are in) | 4.MD.A.2, 4.OA.A.3 |
+| More to buy | Outfits, hoodies and room decorations for Theo's apartment (5 shop counters already sell food, toys and accessories) | 4.MD.A.2, 4.OA.A.3 |
 | Teacher Hub | Show side-job accuracy (totals, change, sales) per student next to the other evidence | — |
 | Chapter 2: The Big Game (Uptown) | Open the fenced east end: a ball field and a concession stand (change), ticket booth (multiplying rows of seats), groundskeeper (area and perimeter of the field), game schedule (elapsed time) | 4.MD.A.3, 4.MD.A.2, 4.NBT.B.5 |
 | Chapter 3: Grand Opening | Theo's family opens a restaurant: recipes (fractions), shopping list budget, opening hours | 4.NF.B.3–4, 4.MD.A.2 |
