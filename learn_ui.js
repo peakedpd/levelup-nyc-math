@@ -172,7 +172,7 @@ addEventListener("message",e=>{const d=e.data;if(!d||!d.lv3d)return;const f=docu
   if(d.lv3d!=="skillres")return;
   if(d.src==="turn"&&RL.turn){const T=RL.turn;RL.turn=null;if(d.skipped){document.getElementById("modal").classList.add("open");toast("Finish what you're doing on the street first!");return}
     const ok=d.tries===1;if(!ok&&T.opt.firstWrong)T.opt.firstWrong(d.why||T.it.hint);T.opt.done(ok,performance.now()-T.t0,null,{hinted:false,real3d:true});return}
-  if(d.src==="city"&&d.sk&&LN.SK[d.sk]){try{const ok=d.tries===1;const ev=record(d.sk,d.lv||3,ok,0,ok?null:(d.why||null),"city",{rep:"context",ind:true,transfer:true,ctx:d.ctx,q:d.q});save();if(ev==="up")toast("⬆️ Level up! "+LN.SK[d.sk].name+" L"+L().m[d.sk].lv)}catch(err){console.error(err)}return}
+  if(d.src==="city"&&d.sk&&LN.SK[d.sk]){try{const ok=d.tries===1;const ev=record(d.sk,d.lv||1,ok,0,ok?null:(d.why||null),"city",{rep:"context",ind:!!d.typed,ctx:d.ctx,q:d.q});save();if(ev==="up")toast("⬆️ Level up! "+LN.SK[d.sk].name+" L"+L().m[d.sk].lv)}catch(err){console.error(err)}return}
   if(d.src==="street"&&!d.skipped&&d.sk){const ok=d.tries===1,s=LN.SK[d.sk];const ev=record(d.sk,d.lv,ok,d.ms||0,ok?null:(d.why||null),"street",{rep:"visual",ind:false});
     const r=award(d.xp||10,ok?2:1,"street");save();if(ev==="up")toast("⬆️ Level up! "+s.name+" L"+L().m[d.sk].lv);else toast(s.icon+" "+s.name+": +"+r.xp+" XP")}});
 window.LUI={sprint,openPath,startDiag,startLesson,practice,teachMe,dashData,dashCSV,openSkills,vis,_:{L,record,runItem,WHO,lvTag,show}};

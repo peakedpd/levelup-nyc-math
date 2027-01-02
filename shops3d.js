@@ -15,10 +15,10 @@ const W=16,D=12,HT=4.4;
 const ROOMDEF={
  deli:{cz:1100,name:"Marcia's Deli",wall:0xf2e6cf,floor:["#f4f1ea","#2c2f33"],sign:"#c8102e"},
  toys:{cz:1130,name:"Toy Town",wall:0xdcecff,floor:["#ffd23f","#2bd9ff"],sign:"#1f5fd0"},
- pizza:{cz:1160,name:"Pizza",wall:0xf6ead2,floor:["#f4f1ea","#c8102e"],sign:"#1d8a3a"},
- bakery:{cz:1190,name:"Bakery",wall:0xffeef4,floor:["#fff7ef","#f2b7cf"],sign:"#e46aa0"},
+ pizza:{cz:1160,name:"Pizza Shop",wall:0xf6ead2,floor:["#f4f1ea","#c8102e"],sign:"#1d8a3a"},
+ bakery:{cz:1190,name:"Corner Bakery",wall:0xffeef4,floor:["#fff7ef","#f2b7cf"],sign:"#e46aa0"},
  laundromat:{cz:1220,name:"Laundromat",wall:0xe8f2ff,floor:["#dfe6ee","#b9c3cf"],sign:"#6a3fb0"},
- sneakers:{cz:1250,name:"Sneakers",wall:0x2c2f36,floor:["#3a3f4b","#2a2f3a"],sign:"#111111"}};
+ sneakers:{cz:1250,name:"Sneaker Store",wall:0x2c2f36,floor:["#3a3f4b","#2a2f3a"],sign:"#111111"}};
 CITY.ROOMDEF=ROOMDEF;
 const TICK={};/* per-room animations */
 const PROPS={};/* per-room interactive spots */
@@ -56,7 +56,7 @@ function ask(id,kind,opt,after){const ST=A.st();ST.mom=ST.mom||{};const day=new 
     ${msg?`<div class="hint">${msg}</div>`:""}<div class="tray" style="grid-template-columns:1fr 1fr">${m.ch.map(c=>`<button data-c="${A.esc(c)}">${A.esc(c)}</button>`).join("")}</div><div class="row"><button class="alt" data-a="x">Close</button></div>`;
     QPN.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>pick(b.dataset.c));QPN.querySelector("[data-a=x]").onclick=close};
   const close=()=>{QHJ.style.display="none";CITY.ui=null;if(after)after()};
-  const pick=c=>{tries++;if(tries===1&&A.evid)A.evid(({rows:"mult",share:"divide",price:"multistep",quarters:"fractions",pizza:"fractions",time:"addsub",mm:"multistep",feet:"mult"})[kind]||"multistep",c===m.ans,((ROOMDEF[String(AREA).replace("shop_","")]||{}).name||"Shop")+" · "+id,m.q+" → "+m.ans,m.hint);CITY.log.push({ev:"moment",id,kind,c,want:m.ans,tries});if(c===m.ans){A.sfx("ding");if(tries===1&&fresh){A.giveXP(3);ST.mom[id]=day;A.save()}QPN.innerHTML=`<h3>✔ ${A.esc(m.ans)}</h3><div class="say">${A.esc(m.hint)}</div><div class="row"><button class="go" data-a="x">Nice! ✔</button></div>`;QPN.querySelector("[data-a=x]").onclick=close}
+  const pick=c=>{tries++;if(tries===1&&A.evid)A.evid(({rate:"mult",round:"rounding",hits:"fractions",sides:"mult",yards:"mult",area:"mult",perim:"addsub",elapsed:"addsub",budget:"divide",rows:"mult",share:"divide",price:"mult",quarters:"mult",pizza:"fractions",time:"addsub",mm:"mult",feet:"mult",area:"mult",perim:"multistep",elapsed:"addsub",budget:"divide"})[kind]||"multistep",c===m.ans,((ROOMDEF[String(AREA).replace("shop_","")]||{}).name||(AREA==="uptown"?"Uptown ballfield":AREA==="market"?"Market Street":"Shop"))+" · "+id,m.q+" → "+m.ans,m.hint,2);CITY.log.push({ev:"moment",id,kind,c,want:m.ans,tries});if(c===m.ans){A.sfx("ding");if(tries===1&&fresh){A.giveXP(3);ST.mom[id]=day;A.save()}QPN.innerHTML=`<h3>✔ ${A.esc(m.ans)}</h3><div class="say">${A.esc(m.hint)}</div><div class="row"><button class="go" data-a="x">Nice! ✔</button></div>`;QPN.querySelector("[data-a=x]").onclick=close}
     else{A.sfx("buzz");draw(tries<2?A.esc(m.hint):"The answer is "+A.esc(m.ans)+". "+A.esc(m.hint))}};
   draw()}
 CITY.ask=ask;
@@ -109,7 +109,7 @@ let TRAIN=null;
  const jar=new T.Mesh(new T.CylinderGeometry(.22,.22,.45,16),new T.MeshStandardMaterial({color:0xdff6ff,transparent:true,opacity:.35}));jar.position.set(2.4,1.36,-4.2);g.add(jar);for(let i=0;i<18;i++)ball(g,.05,[0xc8102e,0x2b6fd8,0xffd23f,0x1d8a3a][i%4],2.4+(rnd()-.5)*.28,1.18+rnd()*.3,-4.2+(rnd()-.5)*.28);
  menuBoard(g,4.6,2.3,-D/2+.24,4,1.4,"TODAY'S TOYS",H.JOBS.toys.menu.slice(0,5).map(m=>[m[0],H.money(m[1])]),"#1f5fd0","#ffffff");
  let trainOn=0;
- prop(k,0,3.3,"Press E — run the toy train 🚂",()=>{trainOn=now();A.sfx("whistle");ask("toys_train","time",{what:"The toy train",title:"Toy train",icon:"🚂"})},1.8);
+ prop(k,0,3.3,"Press E — run the toy train 🚂",()=>{trainOn=now();A.sfx("whistle");ask("toys_train","time",{dur:[5,10,15,20,25],what:"The toy train",title:"Toy train",icon:"🚂"})},1.8);
  prop(k,-4,2.6,"Press E — bounce the balls 🔴",()=>{balls.forEach(b=>b.userData.vy=2+rnd()*2);ask("toys_balls","share",{thing:"bouncy balls",title:"Bouncy ball bin",icon:"🔴"})});
  prop(k,-5.6,-1,"Press E — look at the toy shelf 🤖",()=>ask("toys_shelf","rows",{thing:"toys",title:"Toy shelf",icon:"🤖"}));
  prop(k,-2,-4.6,"Press E — check the back wall 🧸",()=>ask("toys_wall","rows",{thing:"teddy bears",title:"Back wall",icon:"🧸"}));
@@ -127,7 +127,7 @@ let TRAIN=null;
  for(const [x,z] of [[-4.5,1],[-1,2.6],[3,1.6],[5.6,3.6]])table(g,x,z,3,0xf4f1ea);
  const fount=new T.Group();fount.position.set(6.4,1.13,-3.6);g.add(fount);bx(fount,.9,.8,.5,0xc9ced4,0,.4,0,0,{metalness:.6});[-.25,0,.25].forEach((x,i)=>bx(fount,.18,.2,.06,[0xc8102e,0x2b6fd8,0xff9a1a][i],x,.55,.27,0));
  let roar=0;
- prop(k,-4.4,-3.8,"Press E — fire up the pizza oven 🔥",()=>{roar=now();A.sfx("whistle");ask("pizza_oven","time",{what:"A pizza in the oven",title:"Pizza oven",icon:"🔥"})},1.8);
+ prop(k,-4.4,-3.8,"Press E — fire up the pizza oven 🔥",()=>{roar=now();A.sfx("whistle");ask("pizza_oven","time",{dur:[10,12,15,18,20],what:"A pizza in the oven",title:"Pizza oven",icon:"🔥"})},1.8);
  prop(k,2.1,-2.6,"Press E — look at the pizzas 🍕",()=>ask("pizza_pies","pizza",{title:"Fresh pies",icon:"🍕"}));
  prop(k,-1,1.6,"Press E — sit with friends 🪑",()=>ask("pizza_table","share",{thing:"slices",title:"Pizza party",icon:"🪑"}));
  prop(k,6.4,-2.6,"Press E — fill a soda 🥤",()=>ask("pizza_soda","price",{thing:"sodas",price:125,title:"Soda fountain",icon:"🥤"}));
@@ -142,7 +142,7 @@ let TRAIN=null;
  menuBoard(g,0,2.3,-D/2+.24,6,1.5,"FRESH TODAY",[["Cupcake","$1.85"],["Cookie","$0.95"],["Black-and-white cookie","$2.40"],["Hot cocoa","$2.10"],["Birthday cake (12 slices)","$24.00"]],"#ffffff","#e46aa0");
  const tray=new T.Group();tray.position.set(-4,0,2.4);g.add(tray);bx(tray,1.6,.9,1,0x8a5a32,0,.45,0);for(let r=0;r<3;r++)for(let c=0;c<5;c++)ball(tray,.08,[0xff6bb0,0x9fd3ff,0xfff3c4][r],-.6+c*.3,.98,-.3+r*.3);
  for(const [x,z] of [[1,2.4],[3.8,3.4]])table(g,x,z,2,0xffffff);
- prop(k,-5.2,-3.5,"Press E — look at the birthday cake 🎂",()=>ask("bakery_cake","pizza",{title:"Birthday cake",icon:"🎂"}));
+ prop(k,-5.2,-3.5,"Press E — look at the birthday cake 🎂",()=>ask("bakery_cake","pizza",{dish:"cake",title:"Birthday cake",icon:"🎂"}));
  prop(k,-4,1.5,"Press E — count the cupcake tray 🧁",()=>ask("bakery_tray","rows",{thing:"cupcakes",where:"tray",title:"Cupcake tray",icon:"🧁"}));
  prop(k,5.6,1.6,"Press E — look at the bread shelf 🍞",()=>ask("bakery_bread","share",{thing:"rolls",title:"Bread shelf",icon:"🍞"}));
  prop(k,-1.5,-1.4,"Press E — look in the pastry case 🍪",()=>ask("bakery_case","price",{thing:"cookies",price:95,title:"Pastry case",icon:"🍪"}));
@@ -172,7 +172,7 @@ let TRAIN=null;
  sign(g,"NEW KICKS",-5,2.9,-D/2+.3,2.4,.45,"#c8102e","#ffffff");
  prop(k,-5.6,-.5,"Press E — look at the sneaker wall 👟",()=>ask("sneak_wall","rows",{thing:"pairs",where:"wall",title:"Sneaker wall",icon:"👟"}),2);
  prop(k,0,-4.6,"Press E — check the new arrivals 👟",()=>ask("sneak_new","price",{thing:"pairs of laces",price:350,title:"New arrivals",icon:"🎀"}));
- prop(k,2.4,1.8,"Press E — measure your foot 📏",()=>ask("sneak_foot","mm",{thing:"sneaker",title:"Foot measurer",icon:"📏"}));
+ prop(k,2.4,1.8,"Press E — measure your foot 📏",()=>ask("sneak_foot","mm",{thing:"sneaker",cm:[18,29],title:"Foot measurer",icon:"📏"}));
  prop(k,-3,2.9,"Press E — buy something with Block Bucks 💵",()=>A.openStore("sneakers"));
  prop(k,4.6,4.8,"Press E — check your fit in the mirror 🪞",()=>{A.toast("Looking fresh! 😎");A.sfx("ding")})}
 /* the deli and Toy Town counters inside sell food and toys */
@@ -189,7 +189,7 @@ function enterShop(d){CITY.lastDoor=d;const sp=ROOMS.market.spawns;sp["from_"+d.
   const K=CITY.api.KEEP;if(d.kind==="deli"&&K.deli.a){CITY.inside={a:K.deli.a,x:4.8,z:-3.2}}else if(d.kind==="toys"&&K.toys.a){CITY.inside={a:K.toys.a,x:3.4,z:-5}}else CITY.inside=null}
 CITY.enterShop=enterShop;
 const _int=interactions;interactions=function(){const L=_int();if(QG||CITY.ui)return L;const add=[];
-  if(AREA==="market")for(const d of DOORS2)add.push({type:"city",x:d.x,z:d.z,r:1.5,label:`Press E — go inside the ${ROOMDEF[d.kind].name} 🚪`,fn:()=>enterShop(d)});
+  if(AREA==="market")for(const d of DOORS2)add.push({type:"city",x:d.x,z:d.z,r:1.5,label:`Press E — go inside ${ROOMDEF[d.kind].name.replace(/^(Laundromat|Pizza Shop|Corner Bakery|Sneaker Store)$/,"the $1")} 🚪`,fn:()=>enterShop(d)});
   const m=/^shop_(.+)$/.exec(AREA);if(m&&PROPS[m[1]]){const R=ROOMDEF[m[1]];for(const p of PROPS[m[1]])add.push({type:"city",x:p.x,z:R.cz+p.z,r:p.r,label:p.label,fn:p.fn})}
   if(!add.length)return L;const near=add.filter(d=>Math.hypot(d.x-P.x,d.z-P.z)<d.r).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));
   return near.concat(L.filter(d=>d.type==="exit2"),add.filter(d=>!near.includes(d)),L.filter(d=>d.type!=="exit2"))};
