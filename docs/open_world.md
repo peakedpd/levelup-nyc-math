@@ -96,6 +96,9 @@ The gate at the east end of Market Street opens after the Block Party. Captain R
 - **Life skills**: pick up 10 pieces of litter and recycle them, save $1.00 at a time at the savings machine, push the crosswalk button and wait, read a bus schedule.
 - **10 Golden Tokens** hidden around the map, counted as tenths.
 
+### Held items (`hold3d.js`, Jan 2, 2027)
+Anything you pick up rides on the hero's RightHand bone. Call `HOLD.hand(mesh, "palm" or "hang", name)` every frame while it is held; let go by not calling it. `HOLD.toss` throws a copy into a can, `HOLD.front` gives a spot on the floor in front of you, `HOLD.bat` puts both hands on a bat. Never pin a held item to `P.x + something`. Test: `test/p24hold.js`.
+
 ### Teacher Hub
 The first try on every order, change, purchase and shop question is saved as evidence. Teacher Hub → "City jobs & shops" shows each student's count, first-try percent, where, and the last miss.
 

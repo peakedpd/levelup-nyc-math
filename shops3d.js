@@ -105,7 +105,7 @@ let TRAIN=null;
  /* toy train on a loop of track in the middle */const trk=new T.Group();trk.position.set(0,0,1);g.add(trk);for(let i=0;i<48;i++){const a=i/48*Math.PI*2;bx(trk,.5,.03,.12,0x5a3d26,Math.cos(a)*2.4,.02,Math.sin(a)*1.4,0).rotation.y=-a}
  TRAIN=new T.Group();g.add(TRAIN);const cars=[];for(let i=0;i<4;i++){const c=new T.Group();bx(c,.5,.3,.3,[0xc8102e,0x2b6fd8,0xffd23f,0x1d8a3a][i],0,.22,0,0);if(i===0)cyl(c,.06,.22,0x222222,.12,.48,0);[-.15,.15].forEach(x=>[-.16,.16].forEach(z=>{const w=cyl(c,.08,.04,0x111111,x,.09,z,{},10);w.rotation.x=Math.PI/2}));TRAIN.add(c);cars.push(c)}KEEPIN.add(TRAIN);
  /* bouncy ball bin */const bin=new T.Group();bin.position.set(-4,0,3.6);g.add(bin);cyl(bin,.7,.6,0x2bd9ff,0,.3,0,{roughness:.5},20);const balls=[];for(let i=0;i<14;i++)balls.push(ball(bin,.12,[0xc8102e,0xffd23f,0x1d8a3a,0xff3bd4,0x2b6fd8][i%5],(rnd()-.5)*.8,.62+rnd()*.12,(rnd()-.5)*.8));KEEPIN.add(bin);
- /* kite hanging from the ceiling + a jar of marbles on the counter */const kite=new T.Mesh(new T.ConeGeometry(.6,.9,4),mt(0xff3bd4));kite.rotation.z=Math.PI;kite.position.set(2,3.4,1);g.add(kite);KEEPIN.add(kite);
+ /* kite hanging from the ceiling + a jar of marbles on the counter */const kite=new T.Mesh(new T.ConeGeometry(.6,.9,4),mt(0xff3bd4));kite.rotation.z=Math.PI;kite.position.set(2,3.4,1);g.add(kite);KEEPIN.add(kite);cyl(g,.008,HT-3.84,0xffffff,2,(HT+3.84)/2,1,{},5);
  const jar=new T.Mesh(new T.CylinderGeometry(.22,.22,.45,16),new T.MeshStandardMaterial({color:0xdff6ff,transparent:true,opacity:.35}));jar.position.set(2.4,1.36,-4.2);g.add(jar);for(let i=0;i<18;i++)ball(g,.05,[0xc8102e,0x2b6fd8,0xffd23f,0x1d8a3a][i%4],2.4+(rnd()-.5)*.28,1.18+rnd()*.3,-4.2+(rnd()-.5)*.28);
  menuBoard(g,4.6,2.3,-D/2+.24,4,1.4,"TODAY'S TOYS",H.JOBS.toys.menu.slice(0,5).map(m=>[m[0],H.money(m[1])]),"#1f5fd0","#ffffff");
  let trainOn=0;
@@ -137,7 +137,7 @@ let TRAIN=null;
 {const g=RM("bakery"),k="bakery";
  glassCase(g,-1.5,-2.4,6,(gg,x,y,z)=>{const t=Math.floor(rnd()*3);if(t===0){cyl(gg,.12,.12,0xf2d98a,x,y+.06,z,{},12);ball(gg,.11,[0xff6bb0,0x9fd3ff,0xfff3c4][Math.floor(rnd()*3)],x,y+.16,z)}else if(t===1){cyl(gg,.17,.1,0x8a5a32,x,y+.05,z,{},14)}else bx(gg,.32,.12,.22,0xf4e6c8,x,y+.06,z,0)});
  counter(g,4.4,-2.4,2.6,mt(0xe46aa0));
- /* tiered cake on a stand */const cake=new T.Group();cake.position.set(-5.2,0,-4.6);g.add(cake);cyl(cake,.5,1,0xe9e0cf,0,.5,0);[[.5,.3,0xffffff],[.38,.26,0xff9ac8],[.26,.22,0xffffff]].forEach(([r,h,c],i)=>cyl(cake,r,h,c,0,1+i*.26+h/2,0,{},20));ball(cake,.06,0xc8102e,0,1.95,0);
+ /* tiered cake on a stand */const cake=new T.Group();cake.position.set(-5.2,0,-4.6);g.add(cake);cyl(cake,.5,1,0xe9e0cf,0,.5,0);[[.5,.3,0xffffff],[.38,.26,0xff9ac8],[.26,.22,0xffffff]].forEach(([r,h,c],i)=>cyl(cake,r,h,c,0,1+i*.26+h/2,0,{},20));ball(cake,.06,0xc8102e,0,1.79,0);
  shelf(g,6.6,1.6,4,-Math.PI/2,4,5,(s,x,y)=>{const m=new T.Mesh(new T.CapsuleGeometry(.08,.22,4,8),mt(0xc9894a,{roughness:.8}));m.rotation.z=Math.PI/2;m.position.set(x,y+.1,0);s.add(m)});/* bread */
  menuBoard(g,0,2.3,-D/2+.24,6,1.5,"FRESH TODAY",[["Cupcake","$1.85"],["Cookie","$0.95"],["Black-and-white cookie","$2.40"],["Hot cocoa","$2.10"],["Birthday cake (12 slices)","$24.00"]],"#ffffff","#e46aa0");
  const tray=new T.Group();tray.position.set(-4,0,2.4);g.add(tray);bx(tray,1.6,.9,1,0x8a5a32,0,.45,0);for(let r=0;r<3;r++)for(let c=0;c<5;c++)ball(tray,.08,[0xff6bb0,0x9fd3ff,0xfff3c4][r],-.6+c*.3,.98,-.3+r*.3);

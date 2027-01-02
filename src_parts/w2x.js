@@ -70,16 +70,16 @@ function binLid(g,x,z,col,label,area,what){const grp=new T.Group();grp.position.
  k.add(rbox(3.4,1.4,.25,.05),UM(0x14141c),0,5.6,zb+.15);const sb=new T.Mesh(new T.PlaneGeometry(3.2,1.25),new T.MeshBasicMaterial({map:sbTex,toneMapped:false}));sb.position.set(0,5.6,zb+.29);g.add(sb);U.flatOK.add(sb);
  [["CHAMPS 2024","#24407a"],["ALL-STARS","#2e7d32"],["DISTRICT CUP","#c8102e"],["FAIR PLAY","#6a1b9a"]].forEach(([t,c],i)=>{const x=[-8,-5,5,8][i];const p=new T.Group();p.position.set(x,4.6,zb+.05);g.add(p);sign(p,t,0,0,0,1.3,1.6,c,"#ffd23f");k.add(cy(.03,.03,1.5,6),UM(0xc9a227,{metalness:.8}),x,5.45,zb+.07,0,0,Math.PI/2)});
  /* ball rack with balls */
- const rx=9.6,rz=-2;k.add(bx(.06,1,.06),steel,rx-.5,.5,rz-.9);k.add(bx(.06,1,.06),steel,rx-.5,.5,rz+.9);k.add(bx(.06,1,.06),steel,rx+.2,.5,rz-.9);k.add(bx(.06,1,.06),steel,rx+.2,.5,rz+.9);[.3,.75].forEach(y=>{k.add(bx(.06,.06,1.85),steel,rx-.5,y,rz);k.add(bx(.06,.06,1.85),steel,rx+.2,y,rz)});
+ const rx=9.6,rz=-2;k.add(bx(.06,1,.06),steel,rx-.5,.5,rz-.9);k.add(bx(.06,1,.06),steel,rx-.5,.5,rz+.9);k.add(bx(.06,1,.06),steel,rx+.2,.5,rz-.9);k.add(bx(.06,1,.06),steel,rx+.2,.5,rz+.9);[.3,.75].forEach(y=>{k.add(bx(.06,.06,1.85),steel,rx-.5,y,rz);k.add(bx(.06,.06,1.85),steel,rx+.2,y,rz);k.add(bx(.7,.03,1.85),steel,rx-.15,y+.015,rz)});
  for(let r=0;r<2;r++)for(let i=0;i<4;i++)k.add(sp(.12,12),UM(0xe8742c,{roughness:.6}),rx-.15,.45+r*.45,rz-.66+i*.44);usolid(rx-.55,rx+.25,cz+rz-.95,cz+rz+.95,1);
  /* bleachers get seat planks, risers and a hand rail */
  for(let i=0;i<3;i++){const x=-11+.8+i*1.2,h=.5+i*.5;k.add(rbox(1.0,.06,11.8,.02),UM(0xd9a066,{roughness:.5}),x+.1,h+.03,1);k.add(bx(.04,.25,11.8),UM(0x1d2a5a),x+.6,h-.12,1)}
- [ -4.9,0,4.9,6.9].forEach(z=>k.add(cy(.03,.03,1.2,6),steel,-11+.8+2*1.2+.4,1.5+.6,1+z*.98));k.add(cy(.03,.03,11.8,6),steel,-11+.8+2*1.2+.4,2.1,1,Math.PI/2);
+ [ -5.7,0,5.7].forEach(z=>k.add(cy(.03,.03,1.2,6),steel,-11+.8+2*1.2+.4,1.5+.6,1+z*.98));k.add(cy(.03,.03,11.8,6),steel,-11+.8+2*1.2+.4,2.1,1,Math.PI/2);
  k.build(g,{name:"u_gym"});
  /* free throws now fly at the 3D hoop and count on the scoreboard */
  const ball=new T.Mesh(sp(.12,14),UM(0xe8742c,{roughness:.6}));ball.visible=false;g.add(ball);let fly=null;
- const ft=TAPS.find(t=>t.area==="gym"&&/free throw/.test(t.label));if(ft){ft.x=0;ft.z=cz-2.5;ft.r=2.6;ft.fn=()=>{if(fly)return;const ok=Math.random()<.6;fly={t:0,ok,from:new T.Vector3(P.x-R.cx,1.6,P.z-cz)};ball.visible=true}}
- U.anims.push(dt=>{if(!fly)return;fly.t+=dt/1.1;const t=Math.min(1,fly.t),to=new T.Vector3(fly.ok?0:.28,3.5,zb+1.5);ball.position.lerpVectors(fly.from,to,t);ball.position.y+=Math.sin(t*Math.PI)*1.6;
+ const ft=TAPS.find(t=>t.area==="gym"&&/free throw/.test(t.label));if(ft){ft.x=0;ft.z=cz-2.5;ft.r=2.6;ft.fn=()=>{if(fly)return;const ok=Math.random()<.6;fly={t:0,ok,hold:.7,from:null};P.yaw=Math.atan2(R.cx-P.x,cz+zb+1.5-P.z);ball.position.set(P.x-R.cx,.9,P.z-cz);ball.visible=true}}
+ U.anims.push(dt=>{if(!fly)return;if(fly.hold>0){fly.hold-=dt;HOLD.hand(ball,"palm","basketball");return}if(!fly.from){const w=HOLD.palm();fly.from=new T.Vector3(w.x-R.cx,w.y+.25,w.z-cz);try{charPose(ACT.hero,"cheer",700)}catch(_){}}fly.t+=dt/1.1;const t=Math.min(1,fly.t),to=new T.Vector3(fly.ok?0:.28,3.5,zb+1.5);ball.position.lerpVectors(fly.from,to,t);ball.position.y+=Math.sin(t*Math.PI)*1.6;
    if(t>=1){ball.visible=false;const ok=fly.ok;fly=null;if(ok){home+=2;drawSB();ubeep(880,.15,"triangle",.05,200);uoffer("🏀","Swish! HOME has "+home+" points now.","mult","hoop")}else{ubeep(150,.2,"square",.04);bub("🏀","Clank! Off the rim. Try again!")}}});
  utap("gym",0,zb+5.2,"Press E to look at the scoreboard 🏟️",()=>uoffer("🏟️","HOME "+home+" · GUEST "+guest+". Each basket is 2 points.","mult","scoreboard"),1)}
 /* ---------- CAFETERIA: steel serving line with real food, sneeze guard, milk cooler, menu board, windows, bins ---------- */
