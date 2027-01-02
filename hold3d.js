@@ -66,5 +66,7 @@ function palm(){const H=ACT.hero;if(!H||!H.g.visible||!bones(H).RightHand)return
 const _ug=updateGame;updateGame=function(dt,t0){/* owners may run inside or after this wrapper, so an item is released when a whole frame went by without anyone holding it */
   if(cur){if(!cur.seen){let_go(cur);cur=null}else cur.seen=false}_ug(dt,t0);
   for(let i=FLY.length-1;i>=0;i--){const f=FLY[i],u=Math.min(1,(now()-f.t)/480);f.g.position.lerpVectors(f.f,f.to,u);f.g.position.y+=Math.sin(u*Math.PI)*.45;f.g.rotation.x+=dt*5;if(u>=1){S.remove(f.g);FLY.splice(i,1)}}};
-window.HOLD={hand,front,toss,bat,palm,cur:()=>cur,bones};
+/* call when the player puts the item down: its own size and rotation come back at once */
+function release(){if(cur){let_go(cur);cur=null}}
+window.HOLD={hand,release,front,toss,bat,palm,cur:()=>cur,bones};
 })();

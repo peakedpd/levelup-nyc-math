@@ -646,7 +646,7 @@ let HELD=null;const xpMsg=(t,xp)=>{POP.textContent=t;POP.style.opacity=1;setTime
 const fw=f=>({x:f.at.x,z:f.at.z+f.cz});
 function freeHome(){let b=null,bd=1.3;for(const f of FRUIT){const h={x:f.home.x,z:f.home.z+f.cz};if(FRUIT.some(o=>o.state==="tray"&&o.at.distanceTo(f.home)<.05))continue;const d=Math.hypot(P.x-h.x,P.z-h.z);if(d<bd){bd=d;b=f.home}}return b}
 function nearFruit(){if(AREA!=="cafeteria"||QG)return null;let b=null,bd=1.2;for(const f of FRUIT){if(f.state==="held"||f.state==="eaten")continue;const w=fw(f),d=Math.hypot(P.x-w.x,P.z-w.z);if(d<bd){bd=d;b=f}}return b}
-function fruitE(){if(HELD){const h=freeHome(),f=HELD;HELD=null;
+function fruitE(){if(HELD){const h=freeHome(),f=HELD;HELD=null;HOLD.release();
     if(h){f.at.copy(h);f.state="tray";if(f.pen){f.pen=false;theoSays("Nice! Way to clean up.");xpMsg("🍎 Thanks for cleaning up! +5 XP back",5)}else say("🍎","Back on the tray.",P.x,2.4,P.z)}
     else{const o=HOLD.front();f.at.set(o.x,.07,o.z-f.cz);f.state="floor";say("🍎","Oops, it's on the floor! Pick it up before you walk away.",P.x,2.4,P.z)}
     f.m.position.copy(f.at);try{BUBW.t=performance.now()}catch(_){}return}
@@ -662,7 +662,7 @@ const _ug13=updateGame;updateGame=function(dt,now){_ug13(dt,now);
 /* 14. MS. OKAFOR'S DESK: items can be picked up, but you never touch a teacher's desk. Put it back within 4 s = no penalty; keep it longer = -10 XP. */
 const DESKI=[];{const g=ROOMS.school.g;[["mug",0xffffff,-1.1,new T.CylinderGeometry(.09,.08,.18,14)],["apple",0xd92b2b,-.5,new T.SphereGeometry(.09,12,10)],["stapler",0x222222,.9,new T.BoxGeometry(.32,.08,.1)],["grade book",0x3d7be0,1.4,new T.BoxGeometry(.4,.05,.3)]].forEach(([n,c,x,geo])=>{const m=new T.Mesh(geo,M(c));if(n==="mug"){const h=new T.Mesh(new T.TorusGeometry(.055,.014,8,16),m.material);h.position.x=.1;m.add(h);const c2=new T.Mesh(new T.CircleGeometry(.078,16),M(0x5a3418));c2.rotation.x=-Math.PI/2;c2.position.y=.0905;m.add(c2)}m.position.set(x,1.06,-5.2);g.add(m);DESKI.push({n,m,home:m.position.clone()})})}
 let DH=null;const dskD=()=>Math.hypot(P.x,P.z-(ROOMS.school.cz-5.2));
-function deskE(){if(DH){if(dskD()<2.4){DH.it.m.position.copy(DH.it.home);try{ACTING.mood("okafor","")}catch(_){}if(!DH.pen){okaforSays("Thank you. Good choice.");}else okaforSays("Thank you... next time, don't touch.");DH=null}else say("✋","Put it back on Ms. Okafor's desk!",P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}return}
+function deskE(){if(DH){if(dskD()<2.4){HOLD.release();DH.it.m.position.copy(DH.it.home);try{ACTING.mood("okafor","")}catch(_){}if(!DH.pen){okaforSays("Thank you. Good choice.");}else okaforSays("Thank you... next time, don't touch.");DH=null}else say("✋","Put it back on Ms. Okafor's desk!",P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}return}
   let b=null,bd=1.6;for(const it of DESKI){const d=Math.hypot(P.x-it.home.x,P.z-(it.home.z+ROOMS.school.cz));if(d<bd){bd=d;b=it}}if(b){DH={it:b,t:performance.now(),pen:false};okaforSays("Please put that back.")}}
 const _int14=interactions;interactions=function(){const L=_int14();if(AREA!=="school"||QG)return L;
   if(DH)return [{type:"deskitem",x:P.x,z:P.z,r:9,label:"Press E to put Ms. Okafor's "+DH.it.n+" back"}].concat(L);
@@ -748,7 +748,7 @@ const _int15=interactions;interactions=function(){const L=_int15();if(QG||HELD||
   const c=nearCarry();if(c)return [{type:"carry",c,x:P.x,z:P.z,r:9,label:"Press E to pick up the "+c.name}].concat(L);
   const t=nearTap();if(t)return [{type:"tap",t,x:P.x,z:P.z,r:9,label:t.label}].concat(L);return L};
 const _try15=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="tap")return d.t.fn();
-  if(d&&d.type==="carry"){if(CH){const c=CH;CH=null;const tg=atTarget(c);if(tg){if(!c.steal)HOLD.toss(c.m,tg.x,.9,tg.z);return c.done(c)}const o=HOLD.front();c.m.position.set(o.x-c.R.cx,c.home.y,o.z-c.R.cz);c.state="down";return}CH=d.c;CH.state="held";if(CH.steal)bub("👕","Trying it on? Put it back on the rack before you leave!");return}_try15()};
+  if(d&&d.type==="carry"){if(CH){const c=CH;CH=null;const tg=atTarget(c);if(tg){if(!c.steal)HOLD.toss(c.m,tg.x,.9,tg.z);HOLD.release();return c.done(c)}HOLD.release();const o=HOLD.front();c.m.position.set(o.x-c.R.cx,c.home.y,o.z-c.R.cz);c.state="down";return}CH=d.c;CH.state="held";if(CH.steal)bub("👕","Trying it on? Put it back on the rack before you leave!");return}_try15()};
 const _ug15=updateGame;updateGame=function(dt,now){_ug15(dt,now);if(!CH)return;
   if(AREA!==CH.area){const c=CH;CH=null;c.m.position.copy(c.home);c.state="home";if(c.steal){setTimeout(()=>theoSays("Dude... you didn't pay for that!",true),250);xpMsg("🚫 You left the store with a shirt you didn't pay for! -10 XP",-10)}else c.m.position.copy(c.home);return}
   HOLD.hand(CH.m,CH.steal?"hang":"palm",CH.name)};
