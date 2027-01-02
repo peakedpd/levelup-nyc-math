@@ -41,7 +41,7 @@ function freeHome(){let b=null,bd=1.3;for(const f of FRUIT){const h={x:f.home.x,
 function nearFruit(){if(AREA!=="cafeteria"||QG)return null;let b=null,bd=1.2;for(const f of FRUIT){if(f.state==="held"||f.state==="eaten")continue;const w=fw(f),d=Math.hypot(P.x-w.x,P.z-w.z);if(d<bd){bd=d;b=f}}return b}
 function fruitE(){if(HELD){const h=freeHome(),f=HELD;HELD=null;
     if(h){f.at.copy(h);f.state="tray";if(f.pen){f.pen=false;theoSays("Nice! Way to clean up.");xpMsg("🍎 Thanks for cleaning up! +5 XP back",5)}else say("🍎","Back on the tray.",P.x,2.4,P.z)}
-    else{f.at.set(P.x,.07,P.z-f.cz);f.state="floor";say("🍎","Oops, it's on the floor! Pick it up before you walk away.",P.x,2.4,P.z)}
+    else{const o=HOLD.front();f.at.set(o.x,.07,o.z-f.cz);f.state="floor";say("🍎","Oops, it's on the floor! Pick it up before you walk away.",P.x,2.4,P.z)}
     f.m.position.copy(f.at);try{BUBW.t=performance.now()}catch(_){}return}
   const f=nearFruit();if(f){HELD=f;f.state="held"}}
 addEventListener("keydown",e=>{if(e.key.toLowerCase()==="f"&&HELD){const f=HELD;HELD=null;f.state="eaten";f.g.remove(f.m);xpMsg("😋 Yum! Healthy snack +3 XP",3)}});
@@ -50,10 +50,10 @@ const _int13=interactions;interactions=function(){const L=_int13();if(AREA!=="ca
   const f=nearFruit();return f?[{type:"fruit",x:P.x,z:P.z,r:9,label:"Press E to pick up the "+(f.state==="floor"?"fruit on the floor":"fruit")}].concat(L):L};
 const _try13=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="fruit")return fruitE();_try13()};
 const _ug13=updateGame;updateGame=function(dt,now){_ug13(dt,now);
-  if(HELD){if(AREA!=="cafeteria"){HELD.at.set(P.x,.07,0);HELD.state="floor";HELD.m.position.copy(HELD.at);HELD=null}else HELD.m.position.set(P.x+.35,P.fy+1.1,P.z-HELD.cz)}
+  if(HELD){if(AREA!=="cafeteria"){HELD.at.set(P.x,.07,0);HELD.state="floor";HELD.m.position.copy(HELD.at);HELD=null}else HOLD.hand(HELD.m,"palm","fruit")}
   for(const f of FRUIT)if(f.state==="floor"&&!f.pen){const w=fw(f);if(AREA!=="cafeteria"||Math.hypot(P.x-w.x,P.z-w.z)>4){f.pen=true;theoSays("Hey! You can't just leave food on the floor!",true);xpMsg("🗑️ You left fruit on the floor! -5 XP",-5)}}};
 /* 14. MS. OKAFOR'S DESK: items can be picked up, but you never touch a teacher's desk. Put it back within 4 s = no penalty; keep it longer = -10 XP. */
-const DESKI=[];{const g=ROOMS.school.g;[["mug",0xffffff,-1.1,new T.CylinderGeometry(.09,.08,.18,14)],["apple",0xd92b2b,-.5,new T.SphereGeometry(.09,12,10)],["stapler",0x222222,.9,new T.BoxGeometry(.32,.08,.1)],["grade book",0x3d7be0,1.4,new T.BoxGeometry(.4,.05,.3)]].forEach(([n,c,x,geo])=>{const m=new T.Mesh(geo,M(c));m.position.set(x,1.06,-5.2);g.add(m);DESKI.push({n,m,home:m.position.clone()})})}
+const DESKI=[];{const g=ROOMS.school.g;[["mug",0xffffff,-1.1,new T.CylinderGeometry(.09,.08,.18,14)],["apple",0xd92b2b,-.5,new T.SphereGeometry(.09,12,10)],["stapler",0x222222,.9,new T.BoxGeometry(.32,.08,.1)],["grade book",0x3d7be0,1.4,new T.BoxGeometry(.4,.05,.3)]].forEach(([n,c,x,geo])=>{const m=new T.Mesh(geo,M(c));if(n==="mug"){const h=new T.Mesh(new T.TorusGeometry(.055,.014,8,16),m.material);h.position.x=.1;m.add(h);const c2=new T.Mesh(new T.CircleGeometry(.078,16),M(0x5a3418));c2.rotation.x=-Math.PI/2;c2.position.y=.0905;m.add(c2)}m.position.set(x,1.06,-5.2);g.add(m);DESKI.push({n,m,home:m.position.clone()})})}
 let DH=null;const dskD=()=>Math.hypot(P.x,P.z-(ROOMS.school.cz-5.2));
 function deskE(){if(DH){if(dskD()<2.4){DH.it.m.position.copy(DH.it.home);try{ACTING.mood("okafor","")}catch(_){}if(!DH.pen){okaforSays("Thank you. Good choice.");}else okaforSays("Thank you... next time, don't touch.");DH=null}else say("✋","Put it back on Ms. Okafor's desk!",P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}return}
   let b=null,bd=1.6;for(const it of DESKI){const d=Math.hypot(P.x-it.home.x,P.z-(it.home.z+ROOMS.school.cz));if(d<bd){bd=d;b=it}}if(b){DH={it:b,t:performance.now(),pen:false};okaforSays("Please put that back.")}}
@@ -63,7 +63,7 @@ const _int14=interactions;interactions=function(){const L=_int14();if(AREA!=="sc
 const _try14=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="deskitem")return deskE();_try14()};
 const _ug14=updateGame;updateGame=function(dt,now){_ug14(dt,now);if(!DH)return;
   if(AREA!=="school"){DH.it.m.position.copy(DH.it.home);if(!DH.pen)xpMsg("🚫 You walked off with a teacher's things! -10 XP",-10);DH=null;return}
-  DH.it.m.position.set(P.x+.35,P.fy+1.1,P.z-ROOMS.school.cz);if(!DH.pen&&now-DH.t>4000){DH.pen=true;okaforSays("Are you serious?",true);try{ACTING.mood("okafor","upset",9000)}catch(_){}xpMsg("🚫 Never take things from a teacher's desk! -10 XP",-10)}};
+  HOLD.hand(DH.it.m,"palm",DH.it.n);if(!DH.pen&&now-DH.t>4000){DH.pen=true;okaforSays("Are you serious?",true);try{ACTING.mood("okafor","upset",9000)}catch(_){}xpMsg("🚫 Never take things from a teacher's desk! -10 XP",-10)}};
 /* 15. MORE INTERACTIVES across the Universe.
    CARRY: pick up with E, bring to the right spot, E again. TAP: press E for a reaction (some pay a one-time XP find). */
 const CARRY=[],TAPS=[];let CH=null;const ONCE=new Set(JSON.parse(localStorage.getItem("lu3d_once")||"[]"));
@@ -73,9 +73,17 @@ function mkTap(area,x,z,label,fn,r=1.5){const R=roomOf(area);TAPS.push({area,x:R
 function onceXP(id,xp,msg){if(ONCE.has(id))return false;objShot(new T.Vector3(P.x+Math.sin(P.yaw||0)*-.9,1,P.z+Math.cos(P.yaw||0)*-.9),"✨ Lucky find",{bench:"A shiny coin under the bench!",couch:"Coins in the couch? Jackpot!",cab3L:"A token stuck in the coin return!"}[id]||"Look what you found!",1.6);ONCE.add(id);localStorage.setItem("lu3d_once",JSON.stringify([...ONCE]));xpMsg(msg,xp);try{confetti(P.x,P.fy+1.6,P.z)}catch(_){}return true}
 const bub=(e,t)=>{say(e,t,P.x,2.4,P.z);try{BUBW.t=performance.now()}catch(_){}};
 /* --- STREET: litter clean-up (+5 XP each into a trash can), mailbox, hydrant, hidden coin under a bench --- */
+/* litter that looks like litter: a crumpled chip bag with crimped silver ends, and a drink can with rims. Shared by life3d.js. */
+const LITTER3D=window.LITTER3D=(()=>{const tx=(bg,fg,word,icon)=>{const c=document.createElement("canvas");c.width=256;c.height=160;const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,256,160);g.fillStyle=fg;g.beginPath();g.ellipse(128,80,92,48,-.12,0,7);g.fill();g.fillStyle=bg;g.font="900 46px Arial";g.textAlign="center";g.fillText(word,128,96);g.fillStyle="#dfe3e8";g.fillRect(0,0,16,160);g.fillRect(240,0,16,160);g.strokeStyle="rgba(0,0,0,.18)";for(let i=0;i<9;i++){g.beginPath();g.moveTo(20+i*26,0);g.lineTo(8+i*30,160);g.stroke()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+  let wm=null,cans={};
+  const wrapper=()=>{wm=wm||new T.MeshStandardMaterial({map:tx("#f2b705","#c8102e","CHIPS"),roughness:.38,metalness:.25,side:T.DoubleSide});const geo=new T.BoxGeometry(.24,.05,.15,12,1,8),p=geo.attributes.position;
+    for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=1-Math.pow(Math.abs(x)/.12,3);const n=Math.sin(x*53+z*43)*.003+Math.sin(z*97-x*31)*.003;p.setY(i,y*(.12+.88*u)+n*(.4+u));p.setZ(i,z*(.9+.1*Math.cos(x*40)))}geo.computeVertexNormals();return new T.Mesh(geo,wm)};
+  const can=(bg="#c0392b")=>{const m=cans[bg]=cans[bg]||[new T.MeshStandardMaterial({map:tx(bg,"#ffffff","FIZZ"),roughness:.3,metalness:.55}),new T.MeshStandardMaterial({color:0xcfd6dd,roughness:.25,metalness:.8})];
+    const g=new T.Mesh(new T.LatheGeometry([[0,-.1],[.05,-.1],[.064,-.084],[.066,-.07],[.066,.07],[.056,.092],[.056,.1],[.05,.094],[0,.094]].map(q=>new T.Vector2(q[0],q[1])),20),m[1]);const lab=new T.Mesh(new T.CylinderGeometry(.0668,.0668,.136,20,1,true),m[0]);g.add(lab);return g};
+  return{wrapper,can}})();
 const CANS=[[-12,6.4],[12,-6.4],[34,6.4],[-34,-6.4]];CANS.forEach(([x,z])=>{box(S,.8,1.1,.8,M(0x2f6b3a),x,.55,z);box(S,.9,.08,.9,M(0x1f4a28),x,1.12,z,0);sign(S,"♻ TRASH",x,1.35,z+(z>0?-.46:.46),.8,.22,"#1f4a28","#fff",z>0?Math.PI:0)});
-[[-20,5.8],[-8,-6],[6,6.1],[22,5.9],[40,5.9],[-40,6.1]].forEach(([x,z],k)=>{const m=k%2?new T.Mesh(new T.CylinderGeometry(.07,.07,.22,10),M(0xc0392b,{metalness:.6})):new T.Mesh(new T.BoxGeometry(.28,.04,.2),M(0xf1c40f));if(k%2)m.rotation.z=Math.PI/2;
-  mkCarry("street",m,x,.1,z,{name:k%2?"soda can":"snack wrapper",targets:CANS.map(([a,b])=>({x:a,z:b,r:1.7})),tlabel:"trash can",done:c=>{c.R.g.remove(c.m);c.state="gone";if(!window._lit){window._lit=1;theoSays("You picked up trash? That's what real heroes do!")}xpMsg("♻ Great citizen! You cleaned up the street. +5 XP",5)}})});
+[[-22.6,5.7],[-8,-6],[6,6.1],[28.4,5.7],[40,5.9],[-40,6.1]].forEach(([x,z],k)=>{const m=k%2?LITTER3D.can(["#c0392b","#1f6fd0","#1d8a3a"][k>>1]):LITTER3D.wrapper();if(k%2)m.rotation.z=Math.PI/2;m.rotation.y=k*.9;
+  mkCarry("street",m,x,k%2?.19:.15,z,{name:k%2?"soda can":"snack wrapper",targets:CANS.map(([a,b])=>({x:a,z:b,r:1.7})),tlabel:"trash can",done:c=>{c.R.g.remove(c.m);c.state="gone";if(!window._lit){window._lit=1;theoSays("You picked up trash? That's what real heroes do!")}xpMsg("♻ Great citizen! You cleaned up the street. +5 XP",5)}})});
 box(S,.7,1.2,.6,M(0x1f4aa8),-26,.6,6.6);sign(S,"US MAIL",-26,1.05,6.28,.6,.18,"#1f4aa8","#fff",Math.PI);
 mkTap("street",-26,5.8,"Press E to mail a letter",()=>bub("📬","Letter mailed to Grandma! Fun fact: a stamp costs about 78¢."));
 mkTap("street",-12,-6.2,"Press E to check under the bench",()=>{if(!onceXP("bench",10,"🪙 You found a lucky coin under the bench! +10 XP"))bub("🪑","Nothing else under here.")});
@@ -104,7 +112,7 @@ ARCADE_GAMES.forEach(g=>mkTap("arcade",g.x,g.z,g.fn?"Press E to play Neon Coin R
 /* Neon Coin Rush 3D cabinet (with Canva start-screen art) is built in street3d.html at this same (-7.55, 1.4) spot. */
 /* --- APARTMENT (home): pick up toys into the toy box (+5 XP each), fridge with a snack, lamp switch, couch cushion coin --- */
 {const A=ROOMS.apartment,g=A.g;box(g,1.4,.7,.9,M(0xffb52e),-6.5,.35,1.8);sign(g,"TOYS",-6.5,.55,2.26,.8,.25,"#c8102e","#fff");
- [[-2,.5],[-4.2,-.2],[-1.5,-1.8],[1,0.6]].forEach(([x,z],k)=>{const m=k%2?new T.Mesh(new T.SphereGeometry(.15,14,10),M([0xe23b3b,0x3d7be0][k>>1])):new T.Mesh(new T.BoxGeometry(.25,.25,.25),M([0x6dff6b,0xffd23f][k>>1]));
+ [[-2,.5],[-4.4,1.9],[-1.5,-1.8],[1,0.6]].forEach(([x,z],k)=>{const m=k%2?new T.Mesh(new T.SphereGeometry(.15,14,10),M([0xe23b3b,0x3d7be0][k>>1])):new T.Mesh(new T.BoxGeometry(.25,.25,.25),M([0x6dff6b,0xffd23f][k>>1]));
    mkCarry("apartment",m,x,.15,z,{name:k%2?"toy ball":"toy block",targets:[{x:-6.5,z:A.cz+1.8,r:1.8}],tlabel:"toy box",done:c=>{c.R.g.remove(c.m);c.state="gone";xpMsg("🧸 Room cleaned! Chores done. +5 XP",5)}})});
  box(g,1.3,2.4,1.1,M(0xe8eef2),6.6,1.2,2.5);const pv=new T.Group();pv.position.set(6.6-.65,0,2.5+.56);g.add(pv);box(pv,1.3,2.38,.06,M(0xf5f8fa),.65,1.2,0,0);box(pv,.06,.5,.06,M(0x999999),1.15,1.4,.05,0);
  const milk=new T.Mesh(new T.BoxGeometry(.2,.35,.2),M(0xffffff));milk.position.set(6.6,1.2,2.5);g.add(milk);
@@ -133,10 +141,10 @@ const _int15=interactions;interactions=function(){const L=_int15();if(QG||HELD||
   const c=nearCarry();if(c)return [{type:"carry",c,x:P.x,z:P.z,r:9,label:"Press E to pick up the "+c.name}].concat(L);
   const t=nearTap();if(t)return [{type:"tap",t,x:P.x,z:P.z,r:9,label:t.label}].concat(L);return L};
 const _try15=tryDoor;tryDoor=function(){const d=nearDoor;if(d&&d.type==="tap")return d.t.fn();
-  if(d&&d.type==="carry"){if(CH){const c=CH;CH=null;if(atTarget(c))return c.done(c);c.m.position.set(P.x-c.R.cx,.12,P.z-c.R.cz);c.state="down";return}CH=d.c;CH.state="held";if(CH.steal)bub("👕","Trying it on? Put it back on the rack before you leave!");return}_try15()};
+  if(d&&d.type==="carry"){if(CH){const c=CH;CH=null;const tg=atTarget(c);if(tg){if(!c.steal)HOLD.toss(c.m,tg.x,.9,tg.z);return c.done(c)}const o=HOLD.front();c.m.position.set(o.x-c.R.cx,c.home.y,o.z-c.R.cz);c.state="down";return}CH=d.c;CH.state="held";if(CH.steal)bub("👕","Trying it on? Put it back on the rack before you leave!");return}_try15()};
 const _ug15=updateGame;updateGame=function(dt,now){_ug15(dt,now);if(!CH)return;
   if(AREA!==CH.area){const c=CH;CH=null;c.m.position.copy(c.home);c.state="home";if(c.steal){setTimeout(()=>theoSays("Dude... you didn't pay for that!",true),250);xpMsg("🚫 You left the store with a shirt you didn't pay for! -10 XP",-10)}else c.m.position.copy(c.home);return}
-  CH.m.position.set(P.x+.35-CH.R.cx,P.fy+1.1,P.z-CH.R.cz)};
+  HOLD.hand(CH.m,CH.steal?"hang":"palm",CH.name)};
 
 /* 16. CINEMATIC ZOOM-IN MOMENTS: letterbox bars + slow push-in on a face or object, with a spoken line. */
 const CB=document.createElement("div");CB.innerHTML='<div id="cbT"></div><div id="cbB"><div id="cbW"></div><div id="cbS"></div></div>';document.body.appendChild(CB);

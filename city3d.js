@@ -120,6 +120,8 @@ const MKKEEP=new T.Group();/* placeholder so the merge list can name dynamic thi
 /* lights: soft sky light for the open block, a warm fill like the first street */
 const HEMI=new T.HemisphereLight(0xcfe6ff,0x8a6a4a,1.05);G.add(HEMI);const FILL=new T.PointLight(0xfff1d8,12,140);FILL.position.set(0,30,0);G.add(FILL);FILL.userData.hemi=HEMI;
 G.updateMatrixWorld(true);solidsOf(G);
+/* the sidewalks are 12 cm above the road: give them a walkable top so shoes stand on them, not in them */
+[-1,1].forEach(s=>SOL.push({x0:-MW/2,x1:MW/2,z0:MZ+(s<0?-9:4.2),z1:MZ+(s<0?-4.2:9),y0:0,top:.12}));
 /* Chromebooks: merge every static single-material mesh by material (hundreds of draw calls become a few dozen) */
 function mergeStatic(root,keep){const inv=new T.Matrix4().copy(root.matrixWorld).invert(),by=new Map(),dead=[];
   const put=(k,g,sh)=>{if(!by.has(k))by.set(k,{gs:[],shadow:false});const e=by.get(k);e.gs.push(g);e.shadow=e.shadow||sh};
@@ -159,7 +161,7 @@ function toMarket(){if(AREA==="market")return;try{RET={x:54,z:-1}}catch(_){}goRo
 function toBlock(){RET={x:54.5,z:-.6};leaveRoom();onArrive("street")}
 CITY.toMarket=toMarket;CITY.toBlock=toBlock;
 /* street east end: a sign + arch that says where you're going */
-{const a=new T.Group();a.position.set(57.6,0,0);S.add(a);[-4.4,4.4].forEach(z=>box(a,.4,5.4,.4,ironM,0,2.7,z,0));box(a,.4,.5,9.2,ironM,0,5.4,0,0);sign(a,"MARKET ST →",0,4.7,0,4.2,.6,"#c8102e","#ffffff",-Math.PI/2);CITY.arch=a}
+{const a=new T.Group();a.position.set(57.6,0,0);S.add(a);[-4.4,4.4].forEach(z=>box(a,.4,5.4,.4,ironM,0,2.7,z,0));box(a,.4,.5,9.2,ironM,0,5.4,0,0);sign(a,"MARKET ST →",-.22,4.9,0,4.2,.6,"#c8102e","#ffffff",-Math.PI/2);CITY.arch=a}
 
 /* ---------- 2. HUSTLES (side jobs) ---------- */
 const JOBSPOT={deli:{area:"market",x:-23.4,z:-5.6,label:"Press E — work the deli counter for Ms. Marcia 🥪"},
@@ -450,7 +452,7 @@ const _ug=updateGame;updateGame=function(dt,t){_ug(dt,t);
     if(ST.done){CROWD.forEach((c,i)=>{if(!c.busy||c.busy.party)c.busy={party:1,x:STAGE.x-3+i*2,z:STAGE.z-4.2-(i%2)*1.2}});CROWD.forEach(c=>{if(c.busy&&c.busy.party&&Math.hypot(c.busy.x-c.x,c.busy.z-c.z)<.2&&typeof charPose==="function")charPose(c.a,"cheer",300)})}
     if(CITY.partyT){const k=(t-CITY.partyT)/1000;STAGE.lights.forEach((b,i)=>b.material.emissiveIntensity=1+Math.sin(k*6+i)*.8);STAGE.spk.forEach((o,i)=>o.scale.setScalar(1+Math.max(0,Math.sin(k*12+i))*.05))}}
   if(SH){const L=layout(SH.job);P.x=L.me.x;P.z=L.me.z;P.yaw=L.me.yaw;if(L.buddy){TH.x=L.buddy.x;TH.z=L.buddy.z}try{PR.style.display="none"}catch(_){}
-    const c=SH.cl;if(c&&c.a){const a=c.a;a.g.visible=AREA===(SH.job==="clothes"?"clothing":SH.job==="concession"?"uptown":"market");if(!a.g.parent||a.g.parent!==S)S.add(a.g);const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz),mv=d>.12;if(mv){const k=Math.min(1.8*dt,d);c.x+=dx/d*k;c.z+=dz/d*k}a.g.position.set(c.x,0,c.z);turn(a,mv?Math.atan2(dx,dz):Math.atan2(P.x-c.x,P.z-c.z),dt);step(a,mv,dt,1.8*1.6);if(c.leave&&!mv)a.g.visible=false}}
+    const c=SH.cl;if(c&&c.a){const a=c.a;a.g.visible=AREA===(SH.job==="clothes"?"clothing":SH.job==="concession"?"uptown":"market");if(!a.g.parent||a.g.parent!==S)S.add(a.g);const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz),mv=d>.12;if(mv){const k=Math.min(1.8*dt,d);c.x+=dx/d*k;c.z+=dz/d*k}a.g.position.set(c.x,supportAt(c.x,c.z,.2),c.z);turn(a,mv?Math.atan2(dx,dz):Math.atan2(P.x-c.x,P.z-c.z),dt);step(a,mv,dt,1.8*1.6);if(c.leave&&!mv)a.g.visible=false}}
   else if(SHOPPER)SHOPPER.g.visible=false;
   /* yellow marker */
   const tg=(ST.done&&!CITY.way)?null:target();MK.visible=!!tg&&!SH&&!CITY.ui&&!document.body.classList.contains("cnOn");if(MK.visible){MK.position.set(tg.x,0,tg.z);MK.userData.arr.position.y=3.1+Math.sin(t/300)*.25;MK.rotation.y=t/900}

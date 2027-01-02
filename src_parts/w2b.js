@@ -40,8 +40,10 @@ function regOpen(o){o.cur=0;o.isOpen=false;o.shake=0;OPEN.push(o);
   const sk=TL.load("tex/skyline.webp");sk.colorSpace=T.SRGBColorSpace;sk.wrapS=T.RepeatWrapping;sk.repeat.x=-2;const cyl=new T.Mesh(new T.CylinderGeometry(70,70,44,48,1,true),new T.MeshBasicMaterial({map:sk,side:T.BackSide,fog:false,toneMapped:false}));cyl.position.y=12;g.add(cyl);
   box(g,3,3,2.6,M(0x7b4a3a),0,1.5,-d/2+1.5);doorFrame(g,0,-d/2+2.85,0,"STAIRS ↓",0x7a2bd0);
   for(let i=0;i<4;i++){const x=-8+i*5.3;box(g,3.6,.6,1.2,M(0x8a5a32),x,.3,6.8);for(let k=0;k<5;k++){const p=new T.Mesh(new T.SphereGeometry(.28,10,8),M([0x3f8f3a,0xff6b8a,0xffd23f,0x8a5cff][(i+k)%4]));p.position.set(x-1.4+k*.7,.75,6.8);g.add(p)}}
-  box(g,2.6,.12,.7,M(0xc8915a),-7,.5,-3);box(g,2.6,.12,.7,M(0xc8915a),7,.5,-3);
+  [-7,7].forEach(x=>{box(g,2.6,.12,.7,M(0xc8915a),x,.5,-3);[-1,1].forEach(s=>box(g,.12,.44,.6,M(0x444444),x+s*1.1,.22,-3,0))});
   for(let i=0;i<16;i++){const b=new T.Mesh(new T.SphereGeometry(.09,8,6),M(0xfff2c0,{emissive:0xffd77a,emissiveIntensity:1.6}));b.position.set(-10+i*1.33,3.2-Math.sin(i/15*Math.PI)*.6,0);g.add(b)}
+  /* the wire that holds the string lights, post to post */
+  {const pts=[new T.Vector3(-10.4,3.3,0)];for(let i=0;i<16;i++)pts.push(new T.Vector3(-10+i*1.33,3.29-Math.sin(i/15*Math.PI)*.6,0));pts.push(new T.Vector3(10.4,3.3,0));g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.018,5),M(0x222222)))}
   [-10.4,10.4].forEach(x=>box(g,.12,3.3,.12,M(0x333333),x,1.65,0));
   box(g,8,.3,5,M(0x24407a),0,.15,1.5);sign(g,"FESTIVAL STAGE",0,.32,4.05,6,.5,"#24407a","#ffd23f");
   Object.assign(ROOMS.rooftop,{spawns:{stairs:{x:3.4,z:cz-d/2+3.6,yaw:0}},exits:[{x:0,z:cz-d/2+3.4,to:"hallway",spawn:"roof",label:"Press E — take the stairs back down"}],exit:{x:0,z:cz-d/2+3.4}});solidsOf(g)}
@@ -61,7 +63,7 @@ function regOpen(o){o.cur=0;o.isOpen=false;o.shake=0;OPEN.push(o);
 {const cz=720,w=22,d=20,h=5.6;const g=shell("cafeteria",cz,w,d,h,{wall:0xfff1d6,floorMap:checkerTex("#f4efe3","#e3d6bf",10),doors:[{wall:"front",at:0,w:2.6}],lightI:60});
   artWall(g,"cafeteria",0,3,-d/2+.23,w-2.2,0);
   const top=M(0x3d7be0),bench=M(0xffb52e),leg=M(0x555555),tray=M(0xff6b8a);
-  for(let r=0;r<2;r++)for(let c=0;c<3;c++){const x=-6+c*6,z=-1.5+r*5;box(g,4,.1,1.2,top,x,.78,z);box(g,.15,.74,.9,leg,x-1.6,.37,z);box(g,.15,.74,.9,leg,x+1.6,.37,z);[-1,1].forEach(sd=>box(g,4,.08,.4,bench,x,.45,z+sd*.95));
+  for(let r=0;r<2;r++)for(let c=0;c<3;c++){const x=-6+c*6,z=-1.5+r*5;box(g,4,.1,1.2,top,x,.78,z);box(g,.15,.74,.9,leg,x-1.6,.37,z);box(g,.15,.74,.9,leg,x+1.6,.37,z);[-1,1].forEach(sd=>{box(g,4,.08,.4,bench,x,.45,z+sd*.95);[-1.6,1.6].forEach(lx=>box(g,.1,.41,.3,leg,x+lx,.205,z+sd*.95,0))});
     for(let k=0;k<3;k++){box(g,.45,.03,.32,tray,x-1.2+k*1.2,.85,z,0);const ap=new T.Mesh(new T.SphereGeometry(.07,10,8),M([0xd92b2b,0x6dff6b,0xffd23f][(r+c+k)%3]));ap.position.set(x-1.2+k*1.2,.93,z);g.add(ap);FRUIT.push({m:ap,g,cz,home:ap.position.clone(),at:ap.position.clone(),state:"tray",pen:false})}}
   doorFrame(g,0,d/2-.25,Math.PI,"HALLWAY",0x2a9d8f);
   Object.assign(ROOMS.cafeteria,{spawns:{door:{x:0,z:cz+d/2-2.4,yaw:Math.PI}},exits:[{x:0,z:cz+d/2-.9,to:"hallway",spawn:"cafeDoor",label:"Press E — back to the hallway"}],exit:{x:0,z:cz+d/2-.9}});

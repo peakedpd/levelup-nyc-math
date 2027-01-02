@@ -38,7 +38,7 @@ const bx=(w,h,d,c,x,y,z,solid=1,o)=>box(UG,w,h,d,typeof c==="number"?mt(c,o):c,x
  bx(UW,2.2,.4,fg,0,1.1,UD/2-.2);
  /* west wall with the gate back to Market Street */
  bx(.4,2.6,UD/2-5,mt(0x7b4a3a),-UW/2+.2,1.3,-UD/4-2.5);bx(.4,2.6,UD/2-5,mt(0x7b4a3a),-UW/2+.2,1.3,UD/4+2.5);
- sign(UG,"← BACK TO MARKET STREET",-UW/2+.5,3.4,0,6,.7,"#1f7a72","#ffffff",Math.PI/2);
+ [-3.1,3.1].forEach(z=>bx(.16,3.8,.16,0x3b3f47,-UW/2+.45,1.9,z,0));sign(UG,"← BACK TO MARKET STREET",-UW/2+.5,3.4,0,6,.7,"#1f7a72","#ffffff",Math.PI/2);
  /* skyline + sky ring */
  try{const sk=TL.load("tex/skyline.webp");sk.colorSpace=T.SRGBColorSpace;sk.wrapS=T.RepeatWrapping;sk.repeat.x=-3;const cyl=new T.Mesh(new T.CylinderGeometry(95,95,60,48,1,true),new T.MeshBasicMaterial({map:sk,side:T.BackSide,fog:false,toneMapped:false}));cyl.position.y=24;UG.add(cyl)}catch(_){}
  /* light towers */
@@ -57,15 +57,15 @@ function boardTex(line2){return A.ctex(1024,512,(c,w,h)=>{c.fillStyle="#0d2a1a";
 {bx(.5,7,.5,0x3b3f47,20,3.5,-29);bx(.5,7,.5,0x3b3f47,32,3.5,-29);SB=new T.Mesh(new T.PlaneGeometry(14,7),new T.MeshBasicMaterial({map:boardTex(),toneMapped:false}));SB.position.set(26,8.5,-28.9);UG.add(SB)}
 /* ticket booth near the gate */
 {bx(3.2,2.6,2.4,0xd93a3a,-27,1.3,10);bx(3.6,.3,2.8,0xffffff,-27,2.75,10,0);bx(1.6,.9,.1,mt(0xbfe3ff,{transparent:true,opacity:.6}),-27,1.55,11.22,0);
- sign(UG,"TICKETS",-27,3.35,10,3,.6,"#ffd23f","#14123a",0)}
+ sign(UG,"TICKETS",-27,3.17,10,3,.6,"#ffd23f","#14123a",0)}
 /* snack stand */
 {bx(7,2.8,.3,0xf2e6cf,-20,1.4,-14);bx(.3,2.8,3.2,0xf2e6cf,-23.4,1.4,-12.5);[-23.4,-16.6].forEach(x=>bx(.16,2.8,.16,0xffffff,x,1.4,-10.2));bx(7.6,.25,4.6,0xc8102e,-20,2.95,-12,0);for(let i=0;i<7;i++)bx(.5,.35,.1,i%2?0xffffff:0xc8102e,-23.25+i,2.7,-9.75,0);
- bx(6.6,1.05,.6,0x7a5236,-20,.52,-10.2);sign(UG,"SNACK STAND",-20,3.5,-10.3,5,.7,"#c8102e","#ffffff",0);
+ bx(6.6,1.05,.6,0x7a5236,-20,.52,-10.2);sign(UG,"SNACK STAND",-20,3.4,-10.3,5,.7,"#c8102e","#ffffff",0);
  const menu=A.ctex(512,512,(c,w,h)=>{c.fillStyle="#14123a";c.fillRect(0,0,w,h);c.fillStyle="#ffd23f";c.font="bold 46px Arial";c.textAlign="center";c.fillText("MENU",w/2,60);c.font="30px Arial";c.fillStyle="#fff";c.textAlign="left";
   H.JOBS.concession.menu.forEach((m,i)=>{c.fillText(m[0],30,110+i*38);c.textAlign="right";c.fillText(H.money(m[1]),w-30,110+i*38);c.textAlign="left"})});
  const mb=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:menu,toneMapped:false}));mb.position.set(-18,1.75,-13.82);UG.add(mb)}
 /* dugout bench + water cooler + bat rack */
-{bx(8,.5,1,0x5a3d26,2,.25,16);bx(8,2.2,.2,0x2e3a48,2,1.1,16.7);const cool=new T.Mesh(new T.CylinderGeometry(.35,.35,.8,14),mt(0xff7a1a));cool.position.set(-2.6,.9,16);UG.add(cool)}
+{bx(8,.5,1,0x5a3d26,2,.25,16);bx(8,2.2,.2,0x2e3a48,2,1.1,16.7);const cool=new T.Mesh(new T.CylinderGeometry(.35,.35,.8,14),mt(0xff7a1a));cool.position.set(-1.5,.9,16);UG.add(cool)}
 /* rain tarp rolled beside the infield (the field crew needs its area) */
 {const tarp=new T.Mesh(new T.CylinderGeometry(.45,.45,7,14),mt(0x2b6fd8,{roughness:.6}));tarp.rotation.z=Math.PI/2;tarp.position.set(-3,.45,-.4);tarp.castShadow=true;UG.add(tarp)}
 /* celebration: fireworks (hidden until the big game) */
