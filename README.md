@@ -56,6 +56,12 @@ real-world problems with Ms. Okafor (teacher), Theo, Ms. Marcia, Mr. Sal (clothi
 
 Works on desktop (WASD/mouse) and phones (touch joystick). Static site — no install, no login; progress saves in the browser.
 
+## What's new (Jan 1, 2027): Uptown and the touchable map
+- **Chapter 2, The Big Game**: a ballfield past Market Street with six missions (area, perimeter, rows × seats, remainders, change, elapsed time).
+- **98 more things to press E on**, batting practice, run the bases, recycling, a savings machine and 10 Golden Tokens.
+- **High-res storefronts** and a **City jobs & shops** table in the Teacher Hub.
+- Details: `docs/open_world.md`. Video scripts and costs: `docs/video_scripts.md`.
+
 ## What's new (Dec 30, 2026): the open world
 
 LevelUp is growing into an "educational GTA": a bigger map, a story with missions and cutscenes, and side jobs. All of them teach math. Full notes: [docs/open_world.md](docs/open_world.md).

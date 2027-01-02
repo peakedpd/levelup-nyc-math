@@ -1,0 +1,197 @@
+{
+ "loadMs": 27289,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   32,
+   48,
+   15,
+   36
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   9,
+   12,
+   7,
+   15
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "A rug pattern has 4 rows with 23 squares in each row. Use 4 × 20 and 4 × 3. What is 4 × 23?",
+  "ans": 92,
+  "ch": [
+   92,
+   27,
+   83,
+   69
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "tickets"
+ },
+ "assert": [],
+ "canLabel": "Press E to lift the trash can lid 🗑️",
+ "lid": {
+  "open": true,
+  "rot": 1.6019128125,
+  "items": 7
+ },
+ "closeLabel": "Press E to put the lid back on  ·  Q 💬 talk",
+ "hydrant": {
+  "on": 3.8500000000000005,
+  "parts": 9
+ },
+ "streetTaps": 144,
+ "flatAudit": [
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 3.4,
+   "h": 1,
+   "x": 0,
+   "z": 294.8
+  },
+  {
+   "area": "school",
+   "src": "room_classroom.webp",
+   "w": 9.9,
+   "h": 5.57,
+   "x": 0,
+   "z": 292.4
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 15.6,
+   "h": 1,
+   "x": -8.8,
+   "z": 300
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 15.6,
+   "h": 1,
+   "x": 8.8,
+   "z": 300
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 17.6,
+   "h": 1,
+   "x": 0,
+   "z": 292.2
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 7.2,
+   "h": 1,
+   "x": -5.1,
+   "z": 307.8
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 7.2,
+   "h": 1,
+   "x": 5.1,
+   "z": 307.8
+  },
+  {
+   "area": "school",
+   "src": "oak_diff.webp",
+   "w": 17.36,
+   "h": 2.03,
+   "x": 0.1,
+   "z": 300
+  },
+  {
+   "area": "market",
+   "src": "apartment.webp",
+   "w": 110,
+   "h": 10,
+   "x": 0,
+   "z": 1000
+  },
+  {
+   "area": "market",
+   "src": "mk_bakery.webp",
+   "w": 50,
+   "h": 10,
+   "x": -10,
+   "z": 1000
+  },
+  {
+   "area": "market",
+   "src": "mk_deli.webp",
+   "w": 10,
+   "h": 10,
+   "x": -20,
+   "z": 991
+  },
+  {
+   "area": "market",
+   "src": "mk_pizza.webp",
+   "w": 20,
+   "h": 10,
+   "x": -5,
+   "z": 1000
+  },
+  {
+   "area": "market",
+   "src": "mk_laundromat.webp",
+   "w": 40,
+   "h": 10,
+   "x": -5,
+   "z": 1000
+  },
+  {
+   "area": "market",
+   "src": "mk_toys.webp",
+   "w": 10,
+   "h": 10,
+   "x": 20,
+   "z": 991
+  },
+  {
+   "area": "market",
+   "src": "mk_sneakers.webp",
+   "w": 90,
+   "h": 10,
+   "x": 0,
+   "z": 1000
+  },
+  {
+   "area": "market",
+   "src": "skyline.webp",
+   "w": 190,
+   "h": 60,
+   "x": 0,
+   "z": 1000
+  }
+ ],
+ "parent": {
+  "xp": 33,
+  "coins": 6,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

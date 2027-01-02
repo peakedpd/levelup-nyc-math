@@ -1,0 +1,148 @@
+{
+ "loadMs": 26598,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   48,
+   36,
+   24,
+   32
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   9,
+   15,
+   12,
+   7
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "A school buys 30 boxes of erasers. Each box has 12 erasers. How many erasers is that?",
+  "ans": 360,
+  "ch": [
+   360,
+   300,
+   372,
+   42
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "books"
+ },
+ "assert": [],
+ "arcadeExits": [
+  {
+   "type": "exit2",
+   "to": "street",
+   "label": "Press E to go back outside",
+   "x": 0,
+   "z": 352.1
+  }
+ ],
+ "landed": {
+  "AREA": "street",
+  "x": -45,
+  "z": -5.2,
+  "fy": 0.12,
+  "gnd": 0.12,
+  "blocked": false
+ },
+ "walked": {
+  "dist": 0.42,
+  "after": {
+   "x": -45,
+   "z": -4.779999999999999,
+   "fy": 0.12,
+   "AREA": "street"
+  }
+ },
+ "audit": {
+  "school": {
+   "exits": [
+    "hallway"
+   ],
+   "hasExitObj": true
+  },
+  "arcade": {
+   "exits": [
+    "street"
+   ],
+   "hasExitObj": true
+  },
+  "clothing": {
+   "exits": [
+    "street"
+   ],
+   "hasExitObj": true
+  },
+  "apartment": {
+   "exits": [
+    "street"
+   ],
+   "hasExitObj": true
+  },
+  "lobby": {
+   "exits": [
+    "street",
+    "hallway"
+   ],
+   "hasExitObj": true
+  },
+  "hallway": {
+   "exits": [
+    "lobby",
+    "school",
+    "rooftop",
+    "gym",
+    "cafeteria"
+   ],
+   "hasExitObj": true
+  },
+  "rooftop": {
+   "exits": [
+    "hallway"
+   ],
+   "hasExitObj": true
+  },
+  "gym": {
+   "exits": [
+    "hallway"
+   ],
+   "hasExitObj": true
+  },
+  "cafeteria": {
+   "exits": [
+    "hallway"
+   ],
+   "hasExitObj": true
+  },
+  "market": {
+   "exits": [
+    "street"
+   ],
+   "hasExitObj": true
+  }
+ },
+ "parent": {
+  "xp": 30,
+  "coins": 6,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

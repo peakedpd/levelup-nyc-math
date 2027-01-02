@@ -1,0 +1,85 @@
+{
+ "loadMs": 27826,
+ "fps": 3.5,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   32,
+   15,
+   36,
+   48
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   9,
+   15,
+   7,
+   12
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "Jalen puts 5 hot dogs on each of 8 plates. How many hot dogs are there?",
+  "ans": 40,
+  "ch": [
+   45,
+   35,
+   40,
+   13
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "hotdogs"
+ },
+ "assert": [],
+ "pre": false,
+ "placed": {
+  "spotX": -30,
+  "on": true,
+  "sk": "groups",
+  "title": "Brock the Group-Grabber",
+  "x": -30,
+  "z": -5.6,
+  "vis": true,
+  "prop": true
+ },
+ "near": {
+  "vis": true,
+  "tex": "http://localhost:8790/tex/brock_taunt.webp",
+  "bub": "Brock the Group-Grabber: \"3 times as many as 8? That's 3 + 8 = 11. Times, plus, same thing!\"",
+  "face": true
+ },
+ "start": {
+  "b": "reteach",
+  "sk": "groups",
+  "modal": "⚔️ Brock the Group-Grabber\nStep 1 of 3 · Learn the trick-buster\n✕\n\"3 times as many as 8? That's 3 + 8 = 11. Times, plus, same thing!\"\nMs. Okafor\nDon't fall for "
+ },
+ "friend": {
+  "done": true,
+  "x": -28.3,
+  "tex": "http://localhost:8790/tex/brock_friend.webp",
+  "bub": "Brock: \"Okay, okay — that was really cool. Friends? I'll stop blocking the corner.\" (Press E for a bonus round)"
+ },
+ "noAuto": true,
+ "label": "Press E — Brock (now your friend) has a bonus round!",
+ "parent": {
+  "xp": 30,
+  "coins": 6,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

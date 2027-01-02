@@ -62,7 +62,7 @@ for (const job of Object.keys(H.JOBS)) for (let lv = 1; lv <= 6; lv++) for (let 
 // math moments in the shops: recompute each answer from the numbers in the question
 let mom = 0;
 const mins = t => { const [h, m] = t.split(':').map(Number); return (h % 12) * 60 + m };
-for (const kind of ['rows', 'share', 'price', 'quarters', 'pizza', 'time', 'mm', 'feet']) for (let seed = 1; seed <= 3000; seed++) {
+for (const kind of ['rows', 'share', 'price', 'quarters', 'pizza', 'time', 'mm', 'feet', 'area', 'perim', 'elapsed', 'budget', 'rate', 'round', 'hits', 'sides', 'yards']) for (let seed = 1; seed <= 3000; seed++) {
   const m = H.moment(kind, seed, { thing: 'things' }); mom++; const tag = `moment ${kind} seed ${seed}`;
   const n = (m.q.match(/\d+(\.\d+)?/g) || []).map(Number);
   let want;
@@ -74,8 +74,19 @@ for (const kind of ['rows', 'share', 'price', 'quarters', 'pizza', 'time', 'mm',
   else if (kind === 'time') { const t = /starts at (\d+:\d\d) and runs for (\d+) minutes/.exec(m.q); const e = (mins(t[1]) + +t[2]) % 720; const h = Math.floor(e / 60) || 12; want = h + ':' + String(e % 60).padStart(2, '0') }
   else if (kind === 'mm') want = String(n[0] * 10);
   else if (kind === 'feet') want = String(n[0] * 12);
+  else if (kind === 'rate') want = String(n[0] * n[1]);
+  else if (kind === 'round') { const v = +m.q.split(' ')[0].replace(/,/g, ''); want = (Math.floor((v + 500) / 1000) * 1000).toLocaleString('en-US') }
+  else if (kind === 'hits') want = (n[0] - n[1]) + '/' + n[0];
+  else if (kind === 'sides') want = String(n[0] + n[0] + n[0] + n[0]);
+  else if (kind === 'yards') want = String(n[0] * 3);
+  else if (kind === 'area') want = String(n[0] * n[1]);
+  else if (kind === 'perim') want = String(2 * (n[0] + n[1]));
+  else if (kind === 'elapsed') { const t = /starts at (\d+:\d\d) and ends at (\d+:\d\d)/.exec(m.q); want = String((mins(t[2]) - mins(t[1]) + 720) % 720) }
+  else if (kind === 'budget') { const b = n[0], p = n[1], k = Math.floor(b / p); want = k + (k === 1 ? ' ticket' : ' tickets') + ', $' + (b - k * p) + ' left' }
   if (m.ans !== want) bad(`${tag}: answer ${m.ans}, key ${want} (${m.q})`);
   if (m.ch.length !== 4 || new Set(m.ch).size !== 4 || m.ch.filter(c => c === m.ans).length !== 1) bad(`${tag}: choices ${m.ch}`);
+  if (m.ch.some(c => /\?|NaN|undefined/.test(c))) bad(`${tag}: junk choice ${m.ch}`);
+  { const val = c => { const f = /^(\d+)\/(\d+)$/.exec(c); return f ? f[1] / f[2] : null }; const v = val(m.ans); if (v !== null && m.ch.some(c => c !== m.ans && val(c) !== null && Math.abs(val(c) - v) < 1e-9)) bad(`${tag}: a wrong choice equals the answer ${m.ch}`) }
   if (!m.hint || !m.std) bad(`${tag}: no hint or standard`);
 }
 // money parsing

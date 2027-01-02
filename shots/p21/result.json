@@ -1,0 +1,87 @@
+{
+ "loadMs": 25478,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   15,
+   36,
+   24,
+   48
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   15,
+   12,
+   7,
+   9
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "Each box has 24 crayons. The school buys 4 boxes. How many crayons is that?",
+  "ans": 96,
+  "ch": [
+   96,
+   120,
+   28,
+   84
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "assert": [],
+ "shops": {
+  "deli": {
+   "props": 6,
+   "asked": 5,
+   "shops": 1
+  },
+  "toys": {
+   "props": 7,
+   "asked": 6,
+   "shops": 1
+  },
+  "pizza": {
+   "props": 5,
+   "asked": 4,
+   "shops": 1
+  },
+  "bakery": {
+   "props": 5,
+   "asked": 4,
+   "shops": 1
+  },
+  "laundromat": {
+   "props": 4,
+   "asked": 4,
+   "shops": 0
+  },
+  "sneakers": {
+   "props": 5,
+   "asked": 3,
+   "shops": 1
+  }
+ },
+ "parent": {
+  "xp": 108,
+  "coins": 6,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

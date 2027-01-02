@@ -47,4 +47,13 @@ module.exports = async ({ pg, f, OUT, res, sleep }) => {
   ok(w && /rows|×/.test(w), 'a wrong answer shows a hint: ' + w);
   await f.evaluate(() => { const d = interactions().find(x => x.type === 'exit2'); nearDoor = d; tryDoor() }); await sleep(600);
   await f.evaluate(() => CITY.toBlock()); await sleep(500);
+  // every first-try answer inside the shops reaches the learning record, and the Teacher Hub shows it
+  await sleep(500);
+  const ev = await pg.evaluate(() => { const lg = (S.learn && S.learn.log || []).filter(e => e.src === 'city'); return { n: lg.length, wrong: lg.filter(e => !e.ok).length, ctx: lg.slice(-1)[0] && lg.slice(-1)[0].ctx } });
+  res.cityEvidence = ev;
+  ok(ev.n >= 10, 'shop math moments are recorded as city evidence: ' + JSON.stringify(ev));
+  ok(ev.wrong >= 1, 'a wrong first try is recorded as a miss');
+  const hub = await pg.evaluate(() => { try { CLASSUI.openHub() } catch (e) { } const t = document.getElementById('clCity'); return t ? t.textContent.slice(0, 200) : null });
+  res.hubCity = hub;
+  ok(hub && /Deli|Toy Town|Bakery/.test(hub), 'Teacher Hub lists city jobs & shop answers: ' + hub);
 };

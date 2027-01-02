@@ -21,6 +21,7 @@ let ST=(()=>{try{return Object.assign({},DEF,JSON.parse(localStorage.getItem("lu
 const save=()=>{try{localStorage.setItem("lu_city",JSON.stringify(ST))}catch(_){}};
 CITY.state=()=>ST;CITY.reset=()=>{ST=JSON.parse(JSON.stringify(DEF));save();hud()};
 const post=o=>{try{parent.postMessage(o,"*")}catch(_){}};
+const evid=(sk,ok,ctx,q,why,lv,typed)=>{try{post({lv3d:"skillres",src:"city",sk,lv:lv||1,typed:typed?1:0,tries:ok?1:2,why:ok?null:(why||null),ctx,q:String(q||"").replace(/<[^>]+>/g,"").slice(0,120),xp:0})}catch(_){}};
 const giveXP=(xp,coins=0)=>{if(xp)post({lv3d:"mres",review:true,id:0,idx:0,tries:1,xp,coins})};
 const pop=(t,col)=>{try{POP.textContent=t;POP.style.color=col||"#ffd23f";POP.style.opacity=1;clearTimeout(pop.t);pop.t=setTimeout(()=>{POP.style.opacity=0;POP.style.color=""},1700)}catch(_){}};
 function rep(d,why){const r0=ST.rep;ST.rep=Math.max(0,Math.min(5,ST.rep+d));save();hud();if(ST.rep!==r0)toast((d>0?"⭐ Block Rep up":"⚠️ Block Rep down")+(why?" · "+why:""),d>0?"#6dff6b":"#ff9a6b")}
@@ -165,7 +166,7 @@ const JOBSPOT={deli:{area:"market",x:-23.4,z:-5.6,label:"Press E — work the de
   cart:{area:"market",x:CART.x,z:CART.z-1.5,label:"Press E — run Theo's family food cart 🌭"},
   toys:{area:"market",x:23.4,z:-5.6,label:"Press E — work the Toy Town register 🧸"},
   clothes:{area:"clothing",label:"Press E — work Mr. Sal's register (side job) 👕"}};
-function spotPos(j){const s=JOBSPOT[j];if(s.area==="market")return{x:s.x,z:MZ+s.z};const CL=ROOMS.clothing;return{x:CL.cx+2.6,z:CL.cz-4.6}}
+function spotPos(j){if(CITY.SPOT&&CITY.SPOT[j])return CITY.SPOT[j]();const s=JOBSPOT[j];if(s.area==="market")return{x:s.x,z:MZ+s.z};const CL=ROOMS.clothing;return{x:CL.cx+2.6,z:CL.cz-4.6}}
 /* each finished shift moves that job up a level; Mr. Sal's store starts at level 3, where the sales begin */
 const jobLevel=j=>Math.min(6,(j==="clothes"?3:1)+((ST.jobs[j]&&ST.jobs[j].shifts)||0));
 const unlocked=j=>j==="deli"||ST.m>=3&&j==="cart"||ST.m>=4&&j==="toys"||ST.m>=5&&j==="clothes"||ST.done;
@@ -218,13 +219,13 @@ function render(){if(!SH)return;const o=SH.o,j=J(),lv=H.LEVELS[SH.lv];let h=`<h3
 let SH0job=null;
 function key(k){if(!SH||SH.step!=="total")return;if(k==="⌫")SH.typed=SH.typed.slice(0,-1);else if(k==="."){if(!SH.typed.includes("."))SH.typed+=(SH.typed?"":"0")+"."}else{const p=SH.typed.split(".");if(p[1]!==undefined&&p[1].length>=2)return;if(SH.typed.length<7)SH.typed+=k}render()}
 function enterTotal(){const v=H.parseMoney(SH.typed);if(v==null){SH.hint="Type the total with a decimal point, like 7.85";render();return}
-  const r=H.checkTotal(SH.o,v);SH.tries++;
+  const r=H.checkTotal(SH.o,v);SH.tries++;if(SH.tries===1)evid(SH.o.lines.some(l=>l.math)?"multistep":"addsub",r.ok,SH.job+" · ring up total","Total for "+SH.o.lines.map(l=>l.n||"").join(", ")+" = "+H.money(SH.o.total),r.why,Math.min(3,Math.ceil(SH.lv/2)),1);
   if(r.ok){if(SH.tries===1)SH.firstT=true;SH.say=custLine("paying",SH.o);SH.step="change";SH.tries=0;SH.hint="";sfx("ding")}
   else if(SH.tries<2){SH.hint=r.why;SH.say=custLine("huh");sfx("buzz");SH.typed=""}
   else{SH.hint="The total is "+H.money(SH.o.total)+". "+(SH.o.lines.filter(l=>l.math).map(l=>l.math).join(" · ")||"Add the prices: "+SH.o.lines.map(l=>H.money(l.p)).join(" + ")+" = "+H.money(SH.o.total))+".";SH.say=custLine("paying",SH.o);SH.step="change";SH.tries=0;sfx("buzz")}
   CITY.log.push({ev:"total",ok:r.ok,typed:v,want:SH.o.total});render()}
 function countHint(){const st=H.countUp(SH.o.total,SH.o.paid);SH.hint="Count up from <b>"+H.money(SH.o.total)+"</b> to <b>"+H.money(SH.o.paid)+"</b>:<br>"+st.map(s=>esc(s.say)).join("<br>");SH.usedHint=true;render()}
-function giveChange(){const r=H.checkChange(SH.o,SH.hand);SH.tries++;CITY.log.push({ev:"change",ok:r.ok,given:H.sum(SH.hand),want:SH.o.change});
+function giveChange(){const r=H.checkChange(SH.o,SH.hand);SH.tries++;if(SH.tries===1)evid("addsub",r.ok,SH.job+" · make change","Change from "+H.money(SH.o.paid)+" for "+H.money(SH.o.total)+" = "+H.money(SH.o.change),r.why,Math.min(3,Math.ceil(SH.lv/2)),1);CITY.log.push({ev:"change",ok:r.ok,given:H.sum(SH.hand),want:SH.o.change});
   if(r.ok){if(SH.tries===1)SH.firstC=true;finishCustomer(true,r.pro&&SH.tries===1)}
   else if(SH.tries<2){SH.hint=esc(r.why);SH.say=custLine(r.diff>0?"toomuch":"short");sfx("buzz");render()}
   else{SH.hand=H.fewest(SH.o.change);SH.hint="The change is "+H.money(SH.o.change)+": "+H.money(SH.o.paid)+" − "+H.money(SH.o.total)+". Here it is with the fewest bills and coins.";render();setTimeout(()=>{if(SH&&SH.step==="change")finishCustomer(false,false)},2200)}}
@@ -241,7 +242,7 @@ function summary(){const nl=Math.min(6,SH.lv+1);return `<div class="q">Shift com
 function endShift(again){const j=SH&&SH.job;SH0job=j;if(SH&&SH.step!=="done"&&SH.n>0){/* leaving early: keep the pay for customers already served */ST.cash+=SH.cents;ST.earned+=SH.cents;ST.jar[j]=(ST.jar[j]||0)+SH.cents;save();giveXP(SH.xp);hud()}
   releaseCustomer(true);if(CITY.back){P.x=CITY.back.x;P.z=CITY.back.z;CITY.back=null}SH=null;CITY.ui=null;HJ.style.display="none";CITY.cam=null;if(!again)storyEvent("shiftClosed",j)}
 /* where you stand, where the customer stands, and the camera, for each job (world coordinates) */
-function layout(j){const CL=ROOMS.clothing,w=(x,z)=>({x,z:MZ+z});
+function layout(j){if(CITY.LAYOUT&&CITY.LAYOUT[j])return CITY.LAYOUT[j]();const CL=ROOMS.clothing,w=(x,z)=>({x,z:MZ+z});
   if(j==="deli")return{me:{...w(-23.0,-7.9),yaw:0},cust:w(-23.0,-5.2),cam:[-28.4,2.7,MZ-3.3],look:[-22.7,1.35,MZ-6.9],buddy:w(-20.4,-8.0)};
   if(j==="toys")return{me:{...w(23.8,-7.9),yaw:0},cust:w(23.8,-5.2),cam:[28.2,2.7,MZ-3.3],look:[23.1,1.35,MZ-6.9],buddy:w(26.3,-8.0)};
   if(j==="cart")return{me:{...w(2.5,7.55),yaw:Math.PI},cust:w(2.5,4.85),cam:[6.6,2.7,MZ+3.0],look:[1.9,1.35,MZ+6.3],buddy:w(.7,7.55)};
@@ -256,7 +257,7 @@ function payWords(c){const b=H.fewest(c).filter(d=>d>=100),coins=c%100,cnt={};b.
 let SHOPPER=null;/* the customer inside Mr. Sal's store (one hero model, loaded the first time you work there) */
 function callCustomer(){if(!SH)return;const L=layout(SH.job);
   const free0=CROWD.filter(c=>!c.busy);
-  if(SH.job==="clothes"||!free0.length){const sd=SH.job==="clothes"?1:L.cust.z>MZ?-1:1,go=a=>{if(!SH)return;SH.cl={a,x:L.cust.x+(SH.job==="clothes"?3:6),z:L.cust.z+(SH.job==="clothes"?4.5:.3*sd),tx:L.cust.x,tz:L.cust.z}};if(SHOPPER)go(SHOPPER);else loadChar(CHAR3D(["hero05","hero02","hero09"][Math.floor(Math.random()*3)]),1.75).then(a=>{SHOPPER=a;go(a)});return}
+  if(SH.job==="clothes"||SH.job==="concession"||!free0.length){const sd=SH.job==="clothes"?1:L.cust.z>MZ?-1:1,go=a=>{if(!SH)return;SH.cl={a,x:L.cust.x+(SH.job==="clothes"?3:6),z:L.cust.z+(SH.job==="clothes"?4.5:.3*sd),tx:L.cust.x,tz:L.cust.z}};if(SHOPPER)go(SHOPPER);else loadChar(CHAR3D(["hero05","hero02","hero09"][Math.floor(Math.random()*3)]),1.75).then(a=>{SHOPPER=a;go(a)});return}
   const free=CROWD.filter(c=>!c.busy);if(!free.length)return;const c=free.sort((a,b)=>Math.abs(a.x-L.cust.x)-Math.abs(b.x-L.cust.x))[0];
   /* if they're far away, they come round the corner of the next building so you don't wait */if(Math.abs(c.x-L.cust.x)>9){c.x=L.cust.x+(c.x>L.cust.x?7:-7);c.z=L.cust.z-MZ+(L.cust.z>MZ?.9:-.9)}c.busy={x:L.cust.x,z:L.cust.z-MZ};SH.c=c}
 function releaseCustomer(all){if(SH&&SH.c){SH.c.busy=null;SH.c=null}if(SH&&SH.cl){SH.cl.tx+=4;SH.cl.tz+=5;SH.cl.leave=true}if(all){CROWD.forEach(c=>c.busy=null);if(SHOPPER)SHOPPER.g.visible=false}}
@@ -287,7 +288,7 @@ const cur=()=>MISSIONS[Math.min(ST.m,MISSIONS.length-1)];
 function advance(to){ST.m=Math.max(ST.m,to);save();hud();const m=cur();toast("📱 New mission: "+m.title,"#ffd23f");CITY.log.push({ev:"mission",m:ST.m})}
 function talk(npc,lines,then){CITY.lastTalk={npc,lines:lines.map(l=>typeof l==="string"?l:l.text)};if(window.CINEMA&&CINEMA.talk&&!CITY.noCine){try{if(CINEMA.talk(npc,lines,then))return}catch(_){}}if(then)then()}
 function heroL(t){return{text:t,who:"hero"}}
-function storyEvent(ev,arg){
+function storyEvent(ev,arg){if(CITY.onStory&&CITY.onStory(ev,arg))return;
   if(ev==="shift"){const m=cur();if(m.job===arg){if(arg==="deli")talk("marcia_deli",["You're a natural behind the counter!","Here's your pay. Theo told me about the speaker. Every dollar counts!"],()=>advance(3));
       else if(arg==="cart")talk("theo",["We sold out of pretzels! My mom is going to be so happy.","Next stop: Toy Town. The Arcade Worker runs it now, and he's swamped."],()=>advance(4));
       else if(arg==="toys")talk("worker_toys",["Great counting! Not one penny off.","Mr. Sal is having a big sale back on your block. He'll need a cashier who knows fractions!"],()=>advance(5));
@@ -310,7 +311,7 @@ function openJar(){const J0=jarTask();let i=0,tries=0,typed="";CITY.ui="jar";HJ.
     <div class="kp">${["7","8","9","⌫","4","5","6",".","1","2","3","0"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div><div class="row"><button class="go" data-a="ok">Check ✔</button></div>`;
     PN.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="⌫")typed=typed.slice(0,-1);else if(k==="."){if(!typed.includes("."))typed+=(typed?"":"0")+"."}else if(typed.length<7)typed+=k;draw(msg)});
     PN.querySelector("[data-a=ok]").onclick=check};
-  const check=()=>{const v=H.parseMoney(typed),q=J0.qs[i];tries++;CITY.log.push({ev:"jar",i,typed:v,want:q.a});
+  const check=()=>{const v=H.parseMoney(typed),q=J0.qs[i];tries++;if(tries===1)evid("addsub",v===q.a,"savings jar · budget",(q.q||"")+" = "+H.money(q.a),null,2,1);CITY.log.push({ev:"jar",i,typed:v,want:q.a});
     if(v===q.a){sfx("ding");giveXP(tries===1?15:8);i++;tries=0;typed="";if(i>=J0.qs.length){HJ.style.display="none";CITY.ui=null;
         if(J0.tot>=J0.need){ST.cash-=J0.need;save();hud();party()}else{talk("theo",["We're close! Let's work a few more shifts, then come back to the stage."]);}return}draw("✔ Right! Next question:")}
     else if(tries<2){sfx("buzz");typed="";draw(i===0?"Add the four amounts. Line up the decimal points: dollars under dollars, cents under cents.":"Subtract: "+(J0.tot>=J0.need?H.money(J0.tot)+" − "+H.money(J0.need):H.money(J0.need)+" − "+H.money(J0.tot))+".")}
@@ -340,7 +341,7 @@ function openStore(id){if(SH||CITY.ui)return;const st=STORES[id];let cart=[],ste
     PN.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=b.dataset.n;if(k==="⌫")typed=typed.slice(0,-1);else if(k==="."){if(!typed.includes("."))typed+=(typed?"":"0")+"."}else if(typed.length<7)typed+=k;draw()});
     const on=(a,f)=>{const b=PN.querySelector(`[data-a=${a}]`);if(b)b.onclick=f};on("x",close);on("pay",()=>{if(tot()>ST.cash){msg=`That's ${H.money(tot())}, but you only have ${H.money(ST.cash)}. Put something back, or work a shift to earn more!`;draw();return}step="total";typed="";tries=0;msg="";draw()});on("ok",check)};
   const close=()=>{HJ.style.display="none";CITY.ui=null};
-  const check=()=>{const v=H.parseMoney(typed),want=step==="total"?tot():paid-tot();tries++;CITY.log.push({ev:"buy",step,typed:v,want});
+  const check=()=>{const v=H.parseMoney(typed),want=step==="total"?tot():paid-tot();tries++;if(tries===1)evid("addsub",v===want,st.name+" · shopping "+(step==="total"?"total":"change"),(step==="total"?"Total ":"Change ")+"= "+H.money(want),null,2,1);CITY.log.push({ev:"buy",step,typed:v,want});
     if(v===want){sfx("ding");if(tries===1)giveXP(4);if(step==="total"){paid=[100,500,1000,2000,5000].find(b=>b>tot())||Math.ceil((tot()+1)/1000)*1000;step="change";typed="";tries=0;msg="";draw()}
       else{ST.cash-=tot();cart.forEach(i=>{const n=st.items[i][0];ST.bag=ST.bag||{};ST.bag[n]=(ST.bag[n]||0)+1});save();hud();sfx("cash");toast(`🛍️ Bought ${cart.length} thing${cart.length>1?"s":""} at ${st.name}!`);try{confetti(P.x,P.fy+1.6,P.z)}catch(_){}close()}}
     else{sfx("buzz");typed="";msg=tries<2?(step==="total"?"Add the prices: dollars with dollars, cents with cents.":"Count up from "+H.money(tot())+" to "+H.money(paid)+"."):"It's "+H.money(want)+". Type "+H.money(want)+" to keep going.";draw()}};
@@ -405,7 +406,8 @@ document.addEventListener("keydown",e=>{if(SH||CITY.ui)return;const a=document.a
 function target(){let t;if(CITY.way&&!(ST.m<6&&cur().job===CITY.way.job)){const j=CITY.way.job,p=spotPos(j);t={area:JOBSPOT[j].area,x:p.x,z:p.z};if(AREA===t.area&&Math.hypot(P.x-t.x,P.z-t.z)<2.5)CITY.way=null}else t=cur().at();
   if(!t)return null;if(t.area===AREA)return t;
   if(AREA==="street"){if(t.area==="market")return{area:"street",x:56.5,z:0,via:1};if(t.area==="clothing"){const d=DOORS.filter(d=>d.kind==="clothing").sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];return d?{area:"street",x:d.x,z:d.z,via:1}:null}}
-  if(AREA==="market")return{area:"market",x:-MW/2+1.3,z:MZ,via:1};
+  if(AREA==="street"&&t.area==="uptown")return{area:"street",x:56.5,z:0,via:1};
+  if(AREA==="market")return t.area==="uptown"?{area:"market",x:MW/2-2.2,z:MZ,via:1}:{area:"market",x:-MW/2+1.3,z:MZ,via:1};
   const R0=ROOMS[AREA];if(R0){const ex=(R0.exits||[]).find(e=>e.to==="street")||(R0.exits||[])[0]||R0.exit;return ex?{area:AREA,x:ex.x,z:ex.z,via:1}:null}return null}
 CITY.target=target;
 /* 3D marker: a glowing ring + beam + bobbing arrow */
@@ -448,7 +450,7 @@ const _ug=updateGame;updateGame=function(dt,t){_ug(dt,t);
     if(ST.done){CROWD.forEach((c,i)=>{if(!c.busy||c.busy.party)c.busy={party:1,x:STAGE.x-3+i*2,z:STAGE.z-4.2-(i%2)*1.2}});CROWD.forEach(c=>{if(c.busy&&c.busy.party&&Math.hypot(c.busy.x-c.x,c.busy.z-c.z)<.2&&typeof charPose==="function")charPose(c.a,"cheer",300)})}
     if(CITY.partyT){const k=(t-CITY.partyT)/1000;STAGE.lights.forEach((b,i)=>b.material.emissiveIntensity=1+Math.sin(k*6+i)*.8);STAGE.spk.forEach((o,i)=>o.scale.setScalar(1+Math.max(0,Math.sin(k*12+i))*.05))}}
   if(SH){const L=layout(SH.job);P.x=L.me.x;P.z=L.me.z;P.yaw=L.me.yaw;if(L.buddy){TH.x=L.buddy.x;TH.z=L.buddy.z}try{PR.style.display="none"}catch(_){}
-    const c=SH.cl;if(c&&c.a){const a=c.a;a.g.visible=AREA===(SH.job==="clothes"?"clothing":"market");if(!a.g.parent||a.g.parent!==S)S.add(a.g);const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz),mv=d>.12;if(mv){const k=Math.min(1.8*dt,d);c.x+=dx/d*k;c.z+=dz/d*k}a.g.position.set(c.x,0,c.z);turn(a,mv?Math.atan2(dx,dz):Math.atan2(P.x-c.x,P.z-c.z),dt);step(a,mv,dt,1.8*1.6);if(c.leave&&!mv)a.g.visible=false}}
+    const c=SH.cl;if(c&&c.a){const a=c.a;a.g.visible=AREA===(SH.job==="clothes"?"clothing":SH.job==="concession"?"uptown":"market");if(!a.g.parent||a.g.parent!==S)S.add(a.g);const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz),mv=d>.12;if(mv){const k=Math.min(1.8*dt,d);c.x+=dx/d*k;c.z+=dz/d*k}a.g.position.set(c.x,0,c.z);turn(a,mv?Math.atan2(dx,dz):Math.atan2(P.x-c.x,P.z-c.z),dt);step(a,mv,dt,1.8*1.6);if(c.leave&&!mv)a.g.visible=false}}
   else if(SHOPPER)SHOPPER.g.visible=false;
   /* yellow marker */
   const tg=(ST.done&&!CITY.way)?null:target();MK.visible=!!tg&&!SH&&!CITY.ui&&!document.body.classList.contains("cnOn");if(MK.visible){MK.position.set(tg.x,0,tg.z);MK.userData.arr.position.y=3.1+Math.sin(t/300)*.25;MK.rotation.y=t/900}
@@ -458,5 +460,5 @@ const _blk=BLOCKIN;BLOCKIN=()=>_blk()||!!SH||!!CITY.ui;
 hud();
 /* first time in the city: the story starts by itself (skipped in automated browsers unless a test asks) */
 if(ST.m===0&&!ST.seen.intro&&!(navigator.webdriver&&!window.__cityTest))setTimeout(()=>{if(ST.m===0&&!ST.seen.intro&&AREA==="street"&&!QG){ST.seen.intro=1;save();toast("📱 New mission: Big News — Theo has something to tell you!");setTimeout(()=>{if(ST.m===0&&AREA==="street"&&!QG&&!CITY.ui&&!document.body.classList.contains("cnOn"))newsScene()},2500)}},6000);
-CITY.api={mergeStatic,mt,ctex,giveXP,toast,sfx,openStore,HJ,PN,esc,rep,stars,SHOPS,SOUTH,NORTH,save:()=>save(),st:()=>ST,startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
+CITY.api={evid,cur,advance,talk,heroL,jobLevel,unlocked,layout,mergeStatic,mt,ctex,giveXP,toast,sfx,openStore,HJ,PN,esc,rep,stars,SHOPS,SOUTH,NORTH,save:()=>save(),st:()=>ST,startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
 })();

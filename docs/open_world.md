@@ -77,6 +77,28 @@ Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face clo
 - **Rep goes up** for great shifts (4 or more of 5 perfect) and for finishing the chapter.
 - These sit alongside the existing rules on your block (litter, Ms. Okafor's desk, shirts, fruit).
 
+### Chapter 2 "The Big Game" (`uptown3d.js`, Jan 1, 2027)
+The gate at the east end of Market Street opens after the Block Party. Captain Rivera's Uptown Tigers need help before Saturday:
+
+| Mission | What you do | Math |
+|---|---|---|
+| The Big Game | Meet Captain Rivera | story |
+| Fix the Field | Tarp the infield, fence the bullpen with Jade | area and perimeter (4.MD.A.3) |
+| Ticket Booth | Count the seats, plan a family's tickets | rows × seats, a remainder (4.NBT.B.5, 4.OA.A.3) |
+| Snack Stand | Work the register | totals and change (4.MD.A.2) |
+| Game Time | Post the schedule | elapsed time (4.MD.A.2) |
+| Play Ball! | Watch the Tigers win | +120 XP, fireworks |
+
+### Touchable map (`life3d.js`, Jan 1, 2027)
+98 more things answer the E key: every lamp, tree, bench, hydrant, meter and buzzer on Market Street, the crosswalk buttons, mailbox, newspaper box, bus stop, hopscotch, drums and DJ booth; 20 spots at the ballfield; the clock and poster in every shop; two rooftop spots. Neighbors say hi.
+- **Batting practice**: swing on time at 5 pitches, then name the fraction you missed (uses your real hits).
+- **Run the bases**: touch 1st, 2nd, 3rd and home, then find the distance around the diamond.
+- **Life skills**: pick up 10 pieces of litter and recycle them, save $1.00 at a time at the savings machine, push the crosswalk button and wait, read a bus schedule.
+- **10 Golden Tokens** hidden around the map, counted as tenths.
+
+### Teacher Hub
+The first try on every order, change, purchase and shop question is saved as evidence. Teacher Hub → "City jobs & shops" shows each student's count, first-try percent, where, and the last miss.
+
 ### Saved state
 `localStorage.lu_city`: mission, Block Bucks, Rep, shifts per job, money jar. `CITY.reset()` clears it.
 
@@ -88,10 +110,7 @@ Cutscenes use the existing cinematic system (`CINEMA.talk`): letterbox, face clo
 
 | Next | What | Math |
 |---|---|---|
-| Full-size Canva storefronts | The six facades are in at 512 px. Full-size files need a Canva login in Chrome (the connected Chrome isn't signed in to Canva). | — |
 | More to buy | Outfits, hoodies and room decorations for Theo's apartment (5 shop counters already sell food, toys and accessories) | 4.MD.A.2, 4.OA.A.3 |
-| Teacher Hub | Show side-job accuracy (totals, change, sales) per student next to the other evidence | — |
-| Chapter 2: The Big Game (Uptown) | Open the fenced east end: a ball field and a concession stand (change), ticket booth (multiplying rows of seats), groundskeeper (area and perimeter of the field), game schedule (elapsed time) | 4.MD.A.3, 4.MD.A.2, 4.NBT.B.5 |
 | Chapter 3: Grand Opening | Theo's family opens a restaurant: recipes (fractions), shopping list budget, opening hours | 4.NF.B.3–4, 4.MD.A.2 |
 | Chapter 4: Subway Series | Subway map, travel times, train patterns | 4.MD.A.2, 4.OA.C.5 |
 | Daily hustles | A rotating "job of the day" with a bonus | — |
