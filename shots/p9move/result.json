@@ -1,0 +1,272 @@
+{
+ "loadMs": 25719,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   36,
+   24,
+   32,
+   15
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   15,
+   9,
+   12,
+   7
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "50 cookies are packed 6 to a box. How many full boxes can be filled, and how many cookies are left over?",
+  "ans": "8 boxes, 2 left over",
+  "ch": [
+   "8 boxes, 2 left over",
+   "8 boxes, 0 left over",
+   "9 boxes, 4 left over",
+   "7 boxes, 8 left over"
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "coins"
+ },
+ "assert": [],
+ "mv": {
+  "parent focus W": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.7700000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "parent focus ArrowUp": {
+   "d": 0.84,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.5600000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "after Today popup": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.7700000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "after challenge greeting": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -50.230000000000004,
+    "z": -6.4
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo w": {
+   "d": 0.84,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.5600000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo a": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -48.97,
+    "z": -6.4
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo s": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -7.03
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo d": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -50.230000000000004,
+    "z": -6.4
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo ArrowUp": {
+   "d": 0.84,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.5600000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "next to Theo ArrowDown": {
+   "d": 0.63,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -7.03
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "after quitting Brock (walk away)": {
+   "d": 0.42,
+   "a": {
+    "x": -28.680000000000007,
+    "z": -5.6
+   },
+   "b": {
+    "x": -28.260000000000005,
+    "z": -5.6
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "after clicking the street": {
+   "d": 0.84,
+   "a": {
+    "x": -49.6,
+    "z": -6.4
+   },
+   "b": {
+    "x": -49.6,
+    "z": -5.5600000000000005
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "from the old spawn spot (Ms. Okafor)": {
+   "d": 0.63,
+   "a": {
+    "x": -52,
+    "z": -6.5
+   },
+   "b": {
+    "x": -52.63,
+    "z": -6.5
+   },
+   "focus": "street3d",
+   "held": []
+  },
+  "after Go to": {
+   "d": 0.84,
+   "a": {
+    "x": 16.291719999999533,
+    "z": -6
+   },
+   "b": {
+    "x": 16.844863870609093,
+    "z": -5.367835576446222
+   },
+   "focus": "street3d",
+   "held": []
+  }
+ },
+ "greet": true,
+ "brockStart": true,
+ "reTrig": false,
+ "goto_arcade": {
+  "area": "street",
+  "d": 2.2
+ },
+ "goto_shop": {
+  "area": "street",
+  "d": 2.2
+ },
+ "goto_apt": {
+  "area": "street",
+  "d": 3.04
+ },
+ "goto_school": {
+  "area": "street",
+  "d": 3.04
+ },
+ "goto_square": {
+  "area": "street",
+  "d": 2.7
+ },
+ "no2d": {
+  "toggle": false,
+  "canvas": true,
+  "txt": false,
+  "flat": false,
+  "map2dHidden": true,
+  "drawer": false
+ },
+ "nogl3d": "The 3D city needs WebGL. Turn on hardware acceleration in your browser settings and reload.",
+ "noglParent": "🏙️ The 3D city needs a little help\n\nYour browser couldn't start 3D graphics (WebGL), so the city street can't open right now.\n\nTurn on hardware acceleration in your browser settings, then reload.\nOr try the latest Chrome, Edge, Safari or Firefox.\n\nYou can still play: open My Path, Missions or ⚔️ Challenge from the top bar.",
+ "parent": {
+  "xp": 30,
+  "coins": 6,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

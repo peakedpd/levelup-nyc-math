@@ -21,6 +21,7 @@ let ST=(()=>{try{return Object.assign({},DEF,JSON.parse(localStorage.getItem("lu
 const save=()=>{try{localStorage.setItem("lu_city",JSON.stringify(ST))}catch(_){}};
 CITY.state=()=>ST;CITY.reset=()=>{ST=JSON.parse(JSON.stringify(DEF));save();hud()};
 const post=o=>{try{parent.postMessage(o,"*")}catch(_){}};
+const evid=(sk,ok,ctx,q,why)=>{try{post({lv3d:"skillres",src:"city",sk,lv:3,tries:ok?1:2,why:ok?null:(why||null),ctx,q:String(q||"").replace(/<[^>]+>/g,"").slice(0,120),xp:0})}catch(_){}};
 const giveXP=(xp,coins=0)=>{if(xp)post({lv3d:"mres",review:true,id:0,idx:0,tries:1,xp,coins})};
 const pop=(t,col)=>{try{POP.textContent=t;POP.style.color=col||"#ffd23f";POP.style.opacity=1;clearTimeout(pop.t);pop.t=setTimeout(()=>{POP.style.opacity=0;POP.style.color=""},1700)}catch(_){}};
 function rep(d,why){const r0=ST.rep;ST.rep=Math.max(0,Math.min(5,ST.rep+d));save();hud();if(ST.rep!==r0)toast((d>0?"⭐ Block Rep up":"⚠️ Block Rep down")+(why?" · "+why:""),d>0?"#6dff6b":"#ff9a6b")}
@@ -218,13 +219,13 @@ function render(){if(!SH)return;const o=SH.o,j=J(),lv=H.LEVELS[SH.lv];let h=`<h3
 let SH0job=null;
 function key(k){if(!SH||SH.step!=="total")return;if(k==="⌫")SH.typed=SH.typed.slice(0,-1);else if(k==="."){if(!SH.typed.includes("."))SH.typed+=(SH.typed?"":"0")+"."}else{const p=SH.typed.split(".");if(p[1]!==undefined&&p[1].length>=2)return;if(SH.typed.length<7)SH.typed+=k}render()}
 function enterTotal(){const v=H.parseMoney(SH.typed);if(v==null){SH.hint="Type the total with a decimal point, like 7.85";render();return}
-  const r=H.checkTotal(SH.o,v);SH.tries++;
+  const r=H.checkTotal(SH.o,v);SH.tries++;if(SH.tries===1)evid(SH.o.lines.some(l=>l.math)?"multistep":"addsub",r.ok,SH.job+" · ring up total","Total for "+SH.o.lines.map(l=>l.n||"").join(", ")+" = "+H.money(SH.o.total),r.why);
   if(r.ok){if(SH.tries===1)SH.firstT=true;SH.say=custLine("paying",SH.o);SH.step="change";SH.tries=0;SH.hint="";sfx("ding")}
   else if(SH.tries<2){SH.hint=r.why;SH.say=custLine("huh");sfx("buzz");SH.typed=""}
   else{SH.hint="The total is "+H.money(SH.o.total)+". "+(SH.o.lines.filter(l=>l.math).map(l=>l.math).join(" · ")||"Add the prices: "+SH.o.lines.map(l=>H.money(l.p)).join(" + ")+" = "+H.money(SH.o.total))+".";SH.say=custLine("paying",SH.o);SH.step="change";SH.tries=0;sfx("buzz")}
   CITY.log.push({ev:"total",ok:r.ok,typed:v,want:SH.o.total});render()}
 function countHint(){const st=H.countUp(SH.o.total,SH.o.paid);SH.hint="Count up from <b>"+H.money(SH.o.total)+"</b> to <b>"+H.money(SH.o.paid)+"</b>:<br>"+st.map(s=>esc(s.say)).join("<br>");SH.usedHint=true;render()}
-function giveChange(){const r=H.checkChange(SH.o,SH.hand);SH.tries++;CITY.log.push({ev:"change",ok:r.ok,given:H.sum(SH.hand),want:SH.o.change});
+function giveChange(){const r=H.checkChange(SH.o,SH.hand);SH.tries++;if(SH.tries===1)evid("addsub",r.ok,SH.job+" · make change","Change from "+H.money(SH.o.paid)+" for "+H.money(SH.o.total)+" = "+H.money(SH.o.change),r.why);CITY.log.push({ev:"change",ok:r.ok,given:H.sum(SH.hand),want:SH.o.change});
   if(r.ok){if(SH.tries===1)SH.firstC=true;finishCustomer(true,r.pro&&SH.tries===1)}
   else if(SH.tries<2){SH.hint=esc(r.why);SH.say=custLine(r.diff>0?"toomuch":"short");sfx("buzz");render()}
   else{SH.hand=H.fewest(SH.o.change);SH.hint="The change is "+H.money(SH.o.change)+": "+H.money(SH.o.paid)+" − "+H.money(SH.o.total)+". Here it is with the fewest bills and coins.";render();setTimeout(()=>{if(SH&&SH.step==="change")finishCustomer(false,false)},2200)}}
@@ -310,7 +311,7 @@ function openJar(){const J0=jarTask();let i=0,tries=0,typed="";CITY.ui="jar";HJ.
     <div class="kp">${["7","8","9","⌫","4","5","6",".","1","2","3","0"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div><div class="row"><button class="go" data-a="ok">Check ✔</button></div>`;
     PN.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==="⌫")typed=typed.slice(0,-1);else if(k==="."){if(!typed.includes("."))typed+=(typed?"":"0")+"."}else if(typed.length<7)typed+=k;draw(msg)});
     PN.querySelector("[data-a=ok]").onclick=check};
-  const check=()=>{const v=H.parseMoney(typed),q=J0.qs[i];tries++;CITY.log.push({ev:"jar",i,typed:v,want:q.a});
+  const check=()=>{const v=H.parseMoney(typed),q=J0.qs[i];tries++;if(tries===1)evid("addsub",v===q.a,"savings jar · budget",(q.q||"")+" = "+H.money(q.a));CITY.log.push({ev:"jar",i,typed:v,want:q.a});
     if(v===q.a){sfx("ding");giveXP(tries===1?15:8);i++;tries=0;typed="";if(i>=J0.qs.length){HJ.style.display="none";CITY.ui=null;
         if(J0.tot>=J0.need){ST.cash-=J0.need;save();hud();party()}else{talk("theo",["We're close! Let's work a few more shifts, then come back to the stage."]);}return}draw("✔ Right! Next question:")}
     else if(tries<2){sfx("buzz");typed="";draw(i===0?"Add the four amounts. Line up the decimal points: dollars under dollars, cents under cents.":"Subtract: "+(J0.tot>=J0.need?H.money(J0.tot)+" − "+H.money(J0.need):H.money(J0.need)+" − "+H.money(J0.tot))+".")}
@@ -340,7 +341,7 @@ function openStore(id){if(SH||CITY.ui)return;const st=STORES[id];let cart=[],ste
     PN.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=b.dataset.n;if(k==="⌫")typed=typed.slice(0,-1);else if(k==="."){if(!typed.includes("."))typed+=(typed?"":"0")+"."}else if(typed.length<7)typed+=k;draw()});
     const on=(a,f)=>{const b=PN.querySelector(`[data-a=${a}]`);if(b)b.onclick=f};on("x",close);on("pay",()=>{if(tot()>ST.cash){msg=`That's ${H.money(tot())}, but you only have ${H.money(ST.cash)}. Put something back, or work a shift to earn more!`;draw();return}step="total";typed="";tries=0;msg="";draw()});on("ok",check)};
   const close=()=>{HJ.style.display="none";CITY.ui=null};
-  const check=()=>{const v=H.parseMoney(typed),want=step==="total"?tot():paid-tot();tries++;CITY.log.push({ev:"buy",step,typed:v,want});
+  const check=()=>{const v=H.parseMoney(typed),want=step==="total"?tot():paid-tot();tries++;if(tries===1)evid("addsub",v===want,st.name+" · shopping "+(step==="total"?"total":"change"),(step==="total"?"Total ":"Change ")+"= "+H.money(want));CITY.log.push({ev:"buy",step,typed:v,want});
     if(v===want){sfx("ding");if(tries===1)giveXP(4);if(step==="total"){paid=[100,500,1000,2000,5000].find(b=>b>tot())||Math.ceil((tot()+1)/1000)*1000;step="change";typed="";tries=0;msg="";draw()}
       else{ST.cash-=tot();cart.forEach(i=>{const n=st.items[i][0];ST.bag=ST.bag||{};ST.bag[n]=(ST.bag[n]||0)+1});save();hud();sfx("cash");toast(`🛍️ Bought ${cart.length} thing${cart.length>1?"s":""} at ${st.name}!`);try{confetti(P.x,P.fy+1.6,P.z)}catch(_){}close()}}
     else{sfx("buzz");typed="";msg=tries<2?(step==="total"?"Add the prices: dollars with dollars, cents with cents.":"Count up from "+H.money(tot())+" to "+H.money(paid)+"."):"It's "+H.money(want)+". Type "+H.money(want)+" to keep going.";draw()}};
@@ -458,5 +459,5 @@ const _blk=BLOCKIN;BLOCKIN=()=>_blk()||!!SH||!!CITY.ui;
 hud();
 /* first time in the city: the story starts by itself (skipped in automated browsers unless a test asks) */
 if(ST.m===0&&!ST.seen.intro&&!(navigator.webdriver&&!window.__cityTest))setTimeout(()=>{if(ST.m===0&&!ST.seen.intro&&AREA==="street"&&!QG){ST.seen.intro=1;save();toast("📱 New mission: Big News — Theo has something to tell you!");setTimeout(()=>{if(ST.m===0&&AREA==="street"&&!QG&&!CITY.ui&&!document.body.classList.contains("cnOn"))newsScene()},2500)}},6000);
-CITY.api={mergeStatic,mt,ctex,giveXP,toast,sfx,openStore,HJ,PN,esc,rep,stars,SHOPS,SOUTH,NORTH,save:()=>save(),st:()=>ST,startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
+CITY.api={evid,mergeStatic,mt,ctex,giveXP,toast,sfx,openStore,HJ,PN,esc,rep,stars,SHOPS,SOUTH,NORTH,save:()=>save(),st:()=>ST,startShift,storyEvent,advance,newsScene,hud,drawMap,toMarket,toBlock,crossRules,CARS,SIG,CROWD,KEEP,STAGE,G};
 })();

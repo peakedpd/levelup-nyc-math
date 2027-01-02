@@ -1,0 +1,85 @@
+{
+ "loadMs": 26623,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   36,
+   15,
+   24,
+   32
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   12,
+   15,
+   7,
+   9
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "Notebooks cost $4 each. How many dollars do 7 notebooks cost?",
+  "ans": 28,
+  "ch": [
+   32,
+   11,
+   24,
+   28
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "books"
+ },
+ "assert": [],
+ "theoLabel": "Press E — Theo has a real-life math game for you!",
+ "theoGame": {
+  "badge": "🎮 Real life · Stockroom",
+  "sk": "placevalue",
+  "objects": 13,
+  "pads": 4
+ },
+ "logged": [
+  "placevalue:street"
+ ],
+ "turn": {
+  "text": "Round 57 to the nearest ten.",
+  "src": "turn",
+  "objects": 16
+ },
+ "after": {
+  "open": true,
+  "head": "🎯 Rounding"
+ },
+ "skills": {
+  "groups": 30,
+  "placevalue": 18,
+  "rounding": 16,
+  "addsub": 12,
+  "mult": 3,
+  "divide": 63,
+  "factors": 45,
+  "multistep": 40,
+  "fractions": 32
+ },
+ "parent": {
+  "xp": 45,
+  "coins": 8,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}

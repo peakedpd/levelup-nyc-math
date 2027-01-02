@@ -56,7 +56,7 @@ function ask(id,kind,opt,after){const ST=A.st();ST.mom=ST.mom||{};const day=new 
     ${msg?`<div class="hint">${msg}</div>`:""}<div class="tray" style="grid-template-columns:1fr 1fr">${m.ch.map(c=>`<button data-c="${A.esc(c)}">${A.esc(c)}</button>`).join("")}</div><div class="row"><button class="alt" data-a="x">Close</button></div>`;
     QPN.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>pick(b.dataset.c));QPN.querySelector("[data-a=x]").onclick=close};
   const close=()=>{QHJ.style.display="none";CITY.ui=null;if(after)after()};
-  const pick=c=>{tries++;CITY.log.push({ev:"moment",id,kind,c,want:m.ans,tries});if(c===m.ans){A.sfx("ding");if(tries===1&&fresh){A.giveXP(3);ST.mom[id]=day;A.save()}QPN.innerHTML=`<h3>✔ ${A.esc(m.ans)}</h3><div class="say">${A.esc(m.hint)}</div><div class="row"><button class="go" data-a="x">Nice! ✔</button></div>`;QPN.querySelector("[data-a=x]").onclick=close}
+  const pick=c=>{tries++;if(tries===1&&A.evid)A.evid(({rows:"mult",share:"divide",price:"multistep",quarters:"fractions",pizza:"fractions",time:"addsub",mm:"multistep",feet:"mult"})[kind]||"multistep",c===m.ans,((ROOMDEF[String(AREA).replace("shop_","")]||{}).name||"Shop")+" · "+id,m.q+" → "+m.ans,m.hint);CITY.log.push({ev:"moment",id,kind,c,want:m.ans,tries});if(c===m.ans){A.sfx("ding");if(tries===1&&fresh){A.giveXP(3);ST.mom[id]=day;A.save()}QPN.innerHTML=`<h3>✔ ${A.esc(m.ans)}</h3><div class="say">${A.esc(m.hint)}</div><div class="row"><button class="go" data-a="x">Nice! ✔</button></div>`;QPN.querySelector("[data-a=x]").onclick=close}
     else{A.sfx("buzz");draw(tries<2?A.esc(m.hint):"The answer is "+A.esc(m.ans)+". "+A.esc(m.hint))}};
   draw()}
 CITY.ask=ask;

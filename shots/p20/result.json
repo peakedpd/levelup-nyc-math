@@ -1,0 +1,129 @@
+{
+ "loadMs": 26728,
+ "fps": 4,
+ "pos": {
+  "x": -50.14114309244649,
+  "z": -7.766771434255728
+ },
+ "g1_marcia": {
+  "q": "Ms. Okafor buys 3 packs of pencils. Each pack has 12 pencils. How many pencils is that?",
+  "ans": 36,
+  "ch": [
+   24,
+   32,
+   36,
+   48
+  ],
+  "level": 1,
+  "mode": "none",
+  "kind": "pencils"
+ },
+ "g2_okafor": {
+  "q": "There are 4 bags with 3 apples in each bag. How many apples are there in all?",
+  "ans": 12,
+  "ch": [
+   15,
+   9,
+   12,
+   7
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "apples"
+ },
+ "g3_arcade": {
+  "q": "A poster has 6 rows of 8 stickers. Which equation tells the total?",
+  "ans": "6 × 8 = 48",
+  "ch": [
+   "6 + 8 = 14",
+   "6 × 8 = 48",
+   "8 − 6 = 2",
+   "48 ÷ 6 = 8"
+  ],
+  "level": 1,
+  "mode": "groups",
+  "kind": "tickets"
+ },
+ "assert": [],
+ "marketSpawn": {
+  "AREA": "market",
+  "x": -45.5,
+  "z": -6.189999999999941,
+  "blocked": false,
+  "gnd": 0
+ },
+ "jar": {
+  "amts": [
+   1300,
+   1375,
+   1625,
+   1875
+  ],
+  "tot": 6175,
+  "need": 6000,
+  "qs": [
+   {
+    "q": "You earned $13.00, $13.75, $16.25, $18.75 at the four jobs. How much is in the jar altogether?",
+    "a": 6175
+   },
+   {
+    "q": "The speaker costs $60.00. How much money is left over after you buy it?",
+    "a": 175
+   }
+  ]
+ },
+ "city": {
+  "state": {
+   "v": 1,
+   "m": 7,
+   "cash": 720,
+   "earned": 6175,
+   "rep": 5,
+   "jobs": {
+    "deli": {
+     "shifts": 1,
+     "best": 4,
+     "perfect": 0
+    },
+    "cart": {
+     "shifts": 1,
+     "best": 5,
+     "perfect": 1
+    },
+    "toys": {
+     "shifts": 1,
+     "best": 5,
+     "perfect": 1
+    },
+    "clothes": {
+     "shifts": 1,
+     "best": 5,
+     "perfect": 1
+    }
+   },
+   "seen": {
+    "marcia": 1
+   },
+   "strikes": 1,
+   "done": true,
+   "jar": {
+    "deli": 1300,
+    "cart": 1375,
+    "toys": 1625,
+    "clothes": 1875
+   },
+   "bag": {
+    "Cupcake": 1,
+    "Cookie": 1
+   }
+  },
+  "log": 61
+ },
+ "parent": {
+  "xp": 442,
+  "coins": 93,
+  "m1": "{\"progress\":{\"idx\":1,\"res\":[{\"tries\":2}]}}"
+ },
+ "errors": [],
+ "failed": []
+}
